@@ -1,0 +1,31 @@
+# Electro Depo
+
+Repo: https://github.com/kazakov-anton/electricity-dashboard · Site: https://kazakov-anton.github.io/electricity-dashboard/
+
+An independent personal account for household electricity customers in Germany. It makes the monthly routine take about one minute: **submit a reading → see it accepted → know what to pay**.
+
+## What it does (MVP)
+
+- **Meter readings:** single-rate and multi-zone meters, with plausibility checks. Readings go straight to connected suppliers with live status (`Sent → Accepted`); for other suppliers, the app generates a ready-to-send confirmation.
+- **Amount due and payments:** works with both German contract models (monthly Abschlag + yearly settlement with a live forecast, or a monthly actual bill). Payment options include SEPA direct debit, bank payment, card, PayPal, Apple Pay / Google Pay, and bank transfer with a GiroCode QR.
+- **Consumption insights:** monthly and yearly trends, comparison with last year, and a plain-language answer to "why is it higher?"
+
+Later: scheduled outages and several homes per user (parents, holiday home).
+
+## For whom
+
+Apartment and house owners and tenants aged 25–65 who want clarity and peace of mind.
+
+## Artifacts
+
+| Artifact | What it is |
+|---|---|
+| [Site home](https://kazakov-anton.github.io/electricity-dashboard/) · [`index.html`](./index.html) | Landing page with the navigator and a product summary |
+| [`CLAUDE.md`](./CLAUDE.md) | Full product brief and working rules (navigator, names) |
+| [`_nav/tree.js`](./_nav/tree.js) | Page tree — the single source for the navigator |
+| [`_nav/nav.js`](./_nav/nav.js) · [`_nav/nav.css`](./_nav/nav.css) | Navigator script and styles |
+| [`research/`](./research/) · [`research/screens/`](./research/screens/) | Research artifacts (empty for now) |
+
+## Status
+
+Research stage. A clickable desktop-first prototype (React + TypeScript + Vite, mock data, English and German) comes next.

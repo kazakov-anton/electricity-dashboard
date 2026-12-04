@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Electro Depo</title>
+  <link rel="stylesheet" href="./_nav/nav.css">
+  <style>
+    :root {
+      --bg: #ffffff;
+      --text: #1d1d1b;
+      --muted: #6b6b66;
+      --line: #e6e6e2;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root { --bg: #121211; --text: #ecece8; --muted: #9a9a94; --line: #2c2c2a; }
+    }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font: 16px/1.6 ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+    }
+    main {
+      max-width: 720px;
+      padding: 48px 32px 80px;
+    }
+    h1 { font-size: 32px; line-height: 1.2; margin: 0 0 8px; }
+    h2 { font-size: 18px; margin: 36px 0 8px; }
+    .lede { font-size: 18px; color: var(--muted); margin: 0 0 8px; }
+    ul { padding-left: 20px; }
+    li { margin: 4px 0; }
+    hr { border: 0; border-top: 1px solid var(--line); margin: 40px 0 16px; }
+    .foot { color: var(--muted); font-size: 14px; }
+    a { color: inherit; }
+    @media (max-width: 760px) { main { padding: 32px 16px 64px; } }
+  </style>
+</head>
+<body data-root="./">
+  <main>
+    <h1>Electro Depo</h1>
+    <p class="lede">An independent personal account for residential electricity customers in Germany.</p>
+    <p>Submit a meter reading, see it accepted, know what to pay — in about a minute, with no lingering questions:
+      “Was my reading accepted?”, “How much do I pay, and by when?”, “Why is the amount this high?”</p>
+
+    <h2>Who it’s for</h2>
+    <p>Owners and tenants of apartments and houses, aged 25–65, who value clarity and peace of mind. Some also look after a parent’s home or a holiday home.</p>
+
+    <h2>MVP</h2>
+    <ul>
+      <li><strong>Meter readings</strong> — single-rate and multi-zone meters, plausibility checks, direct submission to connected suppliers with a visible <em>Sent → Accepted</em> status, and a ready-to-send confirmation for the rest.</li>
+      <li><strong>Amount due &amp; payments</strong> — both German contract models (monthly Abschlag with a live year-end forecast, or a monthly bill); SEPA direct debit, bank payment, card, PayPal, Apple/Google Pay, or transfer with GiroCode.</li>
+      <li><strong>Consumption insights</strong> — monthly and yearly trends, comparison with last year, and a plain-language answer to “why is it higher?”</li>
+    </ul>
+    <p>Later: scheduled outages and several homes per account.</p>
+
+    <h2>Status</h2>
+    <p>Research stage. Desktop-first clickable prototype (React + TypeScript + Vite, mock data, English / German) comes next.</p>
+
+    <hr>
+    <p class="foot">Full brief: <a href="https://github.com/kazakov-anton/electricity-dashboard/blob/main/CLAUDE.md">CLAUDE.md</a> · Repository: <a href="https://github.com/kazakov-anton/electricity-dashboard">kazakov-anton/electricity-dashboard</a></p>
+  </main>
+
+  <script src="./_nav/tree.js"></script>
+  <script src="./_nav/nav.js"></script>
+</body>
+</html>

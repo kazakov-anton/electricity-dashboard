@@ -1,0 +1,113 @@
+/* Repository navigator — neutral tooling styles, scoped to .ednav. */
+
+:root {
+  --ednav-width: 232px;
+  --ednav-bg: #f6f6f5;
+  --ednav-border: #e2e2df;
+  --ednav-text: #3b3b38;
+  --ednav-muted: #8a8a85;
+  --ednav-hover: #ebebe8;
+  --ednav-current-bg: #e1e1dd;
+  --ednav-current-text: #111110;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ednav-bg: #1b1b1a;
+    --ednav-border: #2e2e2c;
+    --ednav-text: #c9c9c4;
+    --ednav-muted: #7c7c77;
+    --ednav-hover: #262624;
+    --ednav-current-bg: #31312e;
+    --ednav-current-text: #f4f4f1;
+  }
+}
+
+html.has-ednav body {
+  margin-left: var(--ednav-width);
+}
+
+.ednav {
+  position: fixed;
+  inset: 0 auto 0 0;
+  width: var(--ednav-width);
+  box-sizing: border-box;
+  overflow-y: auto;
+  padding: 16px 10px 24px;
+  background: var(--ednav-bg);
+  border-right: 1px solid var(--ednav-border);
+  font: 13px/1.4 ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  color: var(--ednav-text);
+  z-index: 1000;
+}
+
+.ednav__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 8px 10px;
+}
+.ednav__label {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ednav-muted);
+}
+.ednav__toggle { display: none; }
+
+.ednav__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.ednav__list--nested {
+  margin-left: 12px;
+  padding-left: 6px;
+  border-left: 1px solid var(--ednav-border);
+}
+
+.ednav__link {
+  display: block;
+  padding: 5px 8px;
+  border-radius: 5px;
+  color: inherit;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+.ednav__link:hover { background: var(--ednav-hover); }
+.ednav__link:focus-visible {
+  outline: 2px solid var(--ednav-muted);
+  outline-offset: 1px;
+}
+.ednav__link.is-current {
+  background: var(--ednav-current-bg);
+  color: var(--ednav-current-text);
+  font-weight: 600;
+}
+
+/* Narrow screens: collapse into a top bar with a toggle. */
+@media (max-width: 760px) {
+  html.has-ednav body { margin-left: 0; }
+  .ednav {
+    position: sticky;
+    top: 0;
+    width: auto;
+    max-height: 100vh;
+    padding: 8px 10px;
+    border-right: 0;
+    border-bottom: 1px solid var(--ednav-border);
+  }
+  .ednav__head { padding: 0 6px; }
+  .ednav__toggle {
+    display: inline-block;
+    font: inherit;
+    color: inherit;
+    background: transparent;
+    border: 1px solid var(--ednav-border);
+    border-radius: 5px;
+    padding: 4px 10px;
+    cursor: pointer;
+  }
+  .ednav > .ednav__list { display: none; padding-top: 8px; }
+  .ednav.is-open > .ednav__list { display: block; }
+}
