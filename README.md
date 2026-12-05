@@ -24,7 +24,9 @@ Apartment and house owners and tenants aged 25–65 who want clarity and peace o
 | [`CLAUDE.md`](./CLAUDE.md) | Full product brief and working rules (navigator, names) |
 | [`_nav/tree.js`](./_nav/tree.js) | Page tree — the single source for the navigator |
 | [`_nav/nav.js`](./_nav/nav.js) · [`_nav/nav.css`](./_nav/nav.css) | Navigator script and styles |
-| [`research/`](./research/) · [`research/screens/`](./research/screens/) | Research artifacts (empty for now) |
+| [`research/notes/03-competitors.md`](./research/notes/03-competitors.md) | Competitor analysis: hard, soft and aspirational, including what's visible without login |
+| [`research/notes/04-matrix.md`](./research/notes/04-matrix.md) | Competitor matrix: five competitors compared on first screen, key task, amount due, completion and language |
+| [`research/screens/`](./research/screens/) | Screen captures of competitors' public pages (`04-*.png`); `own/` is for redacted captures from our own accounts |
 
 ## Status
 

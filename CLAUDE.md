@@ -117,6 +117,7 @@ Users can:
 - Use Playwright (MCP) to check pages visually at desktop and mobile widths.
 - Keep this brief current. Record decisions and their reasons here.
 - **Create only what is needed now.** Add a directory or registry only when the current lesson or step requires it — never in advance.
+- **OpenAI Codex is for graphics only.** It runs with the API key through the AUTO1 Delorean gateway. Use it only for graphic work: images, illustrations, icons and other visual assets. Don't use it for code, research, copy or analysis; that work stays with Claude.
 
 ## 11. Repository
 
@@ -128,6 +129,7 @@ _nav/tree.js        page tree — single source for the navigator
 _nav/nav.js         renders the sidebar from tree.js
 _nav/nav.css        navigator styles (neutral tooling, not product UI)
 research/           research artifacts
+research/notes/     research write-ups, numbered by step (03-competitors.md, …)
 research/screens/   screen research (references, captures)
 .nojekyll           lets Pages serve _nav/
 CLAUDE.md           this brief
