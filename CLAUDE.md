@@ -138,6 +138,9 @@ README.md           summary + index of artifacts
 
 ## 12. Navigator
 
+Research conclusions: `research/research.md` (synthesis of 03–06) and `research/research.html`.
+
+
 The navigator is the left sidebar that appears on every HTML page in the repository. It is a tool for working on the project, not part of the product, so its styling stays neutral.
 
 - Wiring: the page sets its depth to the repo root on `<body data-root="…">` (`./` at the root, `../` one level down, `../../` two levels down), links `_nav/nav.css`, and loads `_nav/tree.js` and then `_nav/nav.js` at the end of `<body>`, all through that root.

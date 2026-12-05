@@ -25,7 +25,8 @@ Apartment and house owners and tenants aged 25–65 who want clarity and peace o
 | [`_nav/tree.js`](./_nav/tree.js) | Page tree — the single source for the navigator |
 | [`_nav/nav.js`](./_nav/nav.js) · [`_nav/nav.css`](./_nav/nav.css) | Navigator script and styles |
 | [Research index](https://kazakov-anton.github.io/electricity-dashboard/research/) · [`research/index.html`](./research/index.html) | Research landing page (links to notes and captures) |
-| [`research/research.md`](./research/research.md) | Synthesis of steps 03–06: competitors, benchmark, patterns, conclusions |
+| [Research synthesis (HTML)](https://kazakov-anton.github.io/electricity-dashboard/research/research.html) · [`research/research.html`](./research/research.html) | One-page synthesis (dark layout): competitors, benchmark, patterns, conclusions + screens |
+| [`research/research.md`](./research/research.md) | Synthesis of steps 03–06 (markdown source) |
 | [`research/notes/03-competitors.md`](./research/notes/03-competitors.md) | Competitor analysis: hard, soft and aspirational, including what's visible without login |
 | [`research/notes/04-matrix.md`](./research/notes/04-matrix.md) | Competitor matrix: five competitors compared on first screen, key task, amount due, completion and language |
 | [`research/notes/05-benchmark.md`](./research/notes/05-benchmark.md) | Benchmark on submission-status transparency: criteria, cross-niche exemplars, MVP takeaways |

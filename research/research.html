@@ -1,0 +1,429 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Research synthesis — Electro Depo</title>
+  <link rel="stylesheet" href="../_nav/nav.css">
+  <style>
+    :root {
+      --bg: #111210; --bg2: #181a17; --bg3: #1f221e;
+      --text: #ececea; --muted: #a3a8a0; --line: #2e332d;
+      --accent: #d7a86e; --accent2: #8fbf9a; --warn: #e3b86f;
+      --link: #9bc2ff; --bad: #e08a7a;
+    }
+    * { box-sizing: border-box; }
+    body { margin:0; background:var(--bg); color:var(--text); font:15px/1.65 ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif; -webkit-font-smoothing:antialiased; }
+    main { max-width: 1180px; padding: 44px 32px 88px; }
+    h1 { font-size: 30px; line-height:1.2; margin:0 0 6px; letter-spacing:-0.01em; }
+    h2 { font-size: 20px; margin: 44px 0 14px; padding-top: 18px; border-top: 1px solid var(--line); letter-spacing:-0.01em; }
+    h3 { font-size: 15px; margin: 22px 0 8px; color: var(--accent); font-weight: 650; }
+    p { margin: 0 0 12px; }
+    .lede { color: var(--muted); max-width: 820px; margin-bottom: 6px; }
+    .meta { color: var(--muted); font-size: 13px; }
+    a { color: var(--link); text-underline-offset: 2px; }
+    code { font-size: 0.92em; background: #252825; padding: 1px 5px; border-radius: 4px; color: #d9ddd7; }
+    .pill { display:inline-block; font-size:11px; font-weight:700; letter-spacing:.04em; text-transform:uppercase; padding:3px 8px; border-radius:999px; background:#2a2d28; color:var(--muted); border:1px solid var(--line); vertical-align:middle; }
+    .pill.pub { color: var(--accent2); border-color:#36503d; background:#1a2a1f; }
+    .pill.own { color: var(--warn); border-color:#5a4a2a; background:#2a2216; }
+    .note { background: var(--bg2); border: 1px solid var(--line); border-left: 3px solid var(--accent); padding: 12px 14px; border-radius: 6px; color: var(--muted); margin: 14px 0 18px; font-size: 14px; }
+    .note strong { color: var(--text); }
+    .grid { display:grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 14px; margin: 14px 0; }
+    .card { background: var(--bg2); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; }
+    .card h4 { margin:0 0 6px; font-size: 14px; color: var(--text); }
+    .card p { margin:0; color: var(--muted); font-size: 14px; }
+    .card .n { color: var(--accent); font-weight: 700; margin-right: 6px; }
+    .table-wrap { overflow-x:auto; margin: 14px 0 10px; border:1px solid var(--line); border-radius: 10px; background: var(--bg2); }
+    table { width:100%; border-collapse: collapse; font-size: 13px; line-height: 1.55; min-width: 920px; }
+    th, td { padding: 10px 12px; vertical-align: top; border-bottom: 1px solid var(--line); border-right: 1px solid #262926; }
+    th:last-child, td:last-child { border-right: 0; }
+    tr:last-child td { border-bottom: 0; }
+    th { text-align:left; font-size: 12px; color: var(--muted); font-weight: 650; background: #1b1e1a; position: sticky; top: 0; }
+    td { color: #d7dad5; }
+    td strong { color: var(--text); }
+    .axis { color: var(--accent); font-weight: 650; min-width: 170px; }
+    .good { color: #b9dbbf; }
+    .bad { color: #e6b3a8; }
+    ul.clean { margin: 8px 0 0; padding-left: 18px; color: #d7dad5; }
+    ul.clean li { margin: 8px 0; }
+    ul.clean li span.muted, .muted { color: var(--muted); }
+    .kpi { display:flex; gap:14px; flex-wrap:wrap; margin: 16px 0 4px; }
+    .kpi .box { background:var(--bg2); border:1px solid var(--line); border-radius:10px; padding:12px 16px; min-width: 220px; flex:1; }
+    .kpi .label { font-size:12px; color:var(--muted); display:block; margin-bottom:4px; }
+    .kpi .val { font-size:15px; color:var(--text); font-weight:600; }
+    .screens { display:grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 14px; margin: 14px 0; }
+    figure.shot { margin:0; background:var(--bg2); border:1px solid var(--line); border-radius:10px; overflow:hidden; }
+    figure.shot a.imglink { display:block; background:#0c0d0c; aspect-ratio: 16/10; overflow:hidden; border-bottom:1px solid var(--line); }
+    figure.shot img { width:100%; height:100%; object-fit: cover; object-position: top left; display:block; filter: saturate(0.72) brightness(0.92); transition: filter .15s ease, transform .15s ease; }
+    figure.shot a.imglink:hover img { filter: saturate(0.95) brightness(1); transform: scale(1.01); }
+    figure.shot figcaption { padding: 10px 12px; font-size: 12px; color: var(--muted); line-height: 1.5; }
+    figure.shot figcaption strong { color: #d7dad5; display:block; font-size: 13px; margin-bottom: 2px; }
+    .src { font-size: 12px; color: var(--muted); margin-top: 10px; }
+    .src a { color: #8aabda; }
+    .tag-no { color: #e6b3a8; font-weight: 600; }
+    .tag-yes { color: #b9dbbf; font-weight: 600; }
+    .tag-maybe { color: #e8d3a0; font-weight: 600; }
+    footer { margin-top: 40px; padding-top: 16px; border-top: 1px solid var(--line); color: var(--muted); font-size: 13px; }
+    @media (max-width: 980px) { .screens { grid-template-columns: repeat(2, minmax(0,1fr)); } .grid { grid-template-columns: 1fr; } }
+    @media (max-width: 700px) { main { padding: 28px 16px 64px; } .screens { grid-template-columns: 1fr; } h1 { font-size: 26px; } }
+  </style>
+</head>
+<body data-root="../">
+  <main>
+    <p class="meta"><span class="pill">Research synthesis</span> &nbsp;Steps 03–06 · 5 Dec 2026 · desk research + public-page captures</p>
+    <h1>Electro Depo — research synthesis</h1>
+    <p class="lede">What the market does today, where it fails the people we serve, and which pattern fits the key task: <strong>submit a meter reading → know the amount due</strong>.</p>
+
+    <div class="note">
+      <strong>Provenance.</strong> Facts come from <span class="pill pub">public pages</span> (vendor sites, help docs, app stores, reviews) and our own desk-research notes. <strong>No own-account data is used.</strong>
+      <code>research/screens/own/</code> contains own-account captures and was checked before publishing — because this model cannot view image contents, those files are <strong>not shown here</strong> and nothing from that folder is embedded.
+      Logged-in screens are marked <em>“Access restricted”</em>. Unverified items are marked <em>“data unverified”</em>. Sources: <a href="https://github.com/kazakov-anton/electricity-dashboard/blob/main/research/notes/03-competitors.md">03</a>, <a href="https://github.com/kazakov-anton/electricity-dashboard/blob/main/research/notes/04-matrix.md">04</a>, <a href="https://github.com/kazakov-anton/electricity-dashboard/blob/main/research/notes/05-benchmark.md">05</a>, <a href="https://github.com/kazakov-anton/electricity-dashboard/blob/main/research/notes/06-patterns.md">06</a>, <a href="https://github.com/kazakov-anton/electricity-dashboard/blob/main/research/research.md">synthesis (md)</a>.
+    </div>
+
+    <div class="kpi">
+      <div class="box"><span class="label">Key task (brief §1)</span><span class="val">Submit a reading → see it accepted → know what to pay.</span></div>
+      <div class="box"><span class="label">Audience priority (brief §2)</span><span class="val">Clarity and peace of mind — “Was my reading accepted?”</span></div>
+      <div class="box"><span class="label">Weakest market dimension</span><span class="val">Submission-to-acceptance status transparency.</span></div>
+    </div>
+    <!-- COMPETITORS -->
+    <h2 id="competitors">Competitors</h2>
+    <p class="meta">Five competitors from the Step 03 list (all three groups represented). Compared on the axes that matter for Electro Depo. <span class="pill pub">public evidence only</span></p>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th class="axis">Axis (for Electro Depo)</th>
+            <th>Yello (H2) <span class="muted">· HARD</span></th>
+            <th>Rabot Energy (H1) <span class="muted">· HARD</span></th>
+            <th>zähler. (H4) <span class="muted">· HARD</span></th>
+            <th>Wechselpilot (S2) <span class="muted">· SOFT</span></th>
+            <th>YASNO (A4) <span class="muted">· ASPIRATIONAL</span></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="axis">1. First screen<br><span class="muted">§6.1 “One minute, one answer”</span></td>
+            <td><span class="tag-maybe">Access restricted.</span> FAQ: “Zuhause” quick-access “Zählerstand mitteilen”; contract/meter tile. Marketing mock-up (not verified) shows “Gutschrift erwartet!”, usage chart, “Abschlag ändern”. <a href="https://www.yello.de/service/faq/app-und-kundenportal/">src</a></td>
+            <td><span class="tag-maybe">Access restricted.</span> Home has “helpful functions”; “Letzte Rechnung” tile shows exact amount (position undocumented). <a href="https://apps.apple.com/de/app/rabot-energy/id1628796714?l=en-GB">src</a></td>
+            <td><span class="tag-yes">Yes (demo).</span> “Reicht dein Abschlag?” + per-meter verdict (<em>knapp/reicht</em>), expected € back-payment/refund, recommended Abschlag, days left, last reading — on one screen. <a href="https://github.com/gedachtgemacht/zaehler/blob/main/index.html">src</a></td>
+            <td><span class="tag-maybe">Access restricted.</span> Portal shows meters/savings/time saved; homepage leads with savings, not amount due. <a href="https://wechselpilot.com/magazin/wechselpilot-kundenportal">src</a></td>
+            <td><span class="tag-maybe">Access restricted.</span> Account number on home (dev reply); public form shows “add account in app” / login. <a href="https://apps.apple.com/us/app/yasno-mobile/id6446357858">src</a></td>
+          </tr>
+          <tr>
+            <td class="axis">2. Key task<br><span class="muted">“Submit reading → know amount due”</span></td>
+            <td>App: camera OCR + flashlight + manual fallback; “nur die Zahl vor dem Komma”. No-login contact form (contract no., meter type/no., reading). <a href="https://www.yello.de/service/faq/zaehlerstand/">src</a></td>
+            <td>Manual reading once/month under “Auswertungen” (FAQ naming contradicts); “higher than last”, digits before comma; progress bar to next reading; smart meter auto 15-min. <a href="https://www.rabot.energy/fragen-antworten/">src</a></td>
+            <td>“+” → “Zählerstand erfassen” (meter, date, value, optional photo/note). Shows previous reading; lower warns with “Zählerwechsel eintragen”; &gt;3× seasonal norm warns but allows save. No multi-zone. <a href="https://github.com/gedachtgemacht/zaehler/blob/main/index.html">src</a></td>
+            <td>Portal Service → “Zählerstand eintragen” (no leading zeros/decimals; dual-tariff needs both). Implausible may be refused → email photo. <a href="https://www.wechselpilot.com/faq/wie-uebermittle-ich-meine-zaehlerstaende-richtig/">src</a></td>
+            <td>App: enter whole number → save. No-login form: address or account no. → masked account + reading → “Надіслати”. Window: last 2 days + first 3 of next month. <a href="https://yasno.ua/news/yak_peredavaty_pokazannya_za_elektroenerghiyu">src</a></td>
+          </tr>
+          <tr>
+            <td class="axis">3. “Amount due” visible at once?<br><span class="muted">§1, §5.2: what to pay, by when, status</span></td>
+            <td><span class="tag-maybe">Not confirmed.</span> Promises refund/back-payment forecast + Abschlag recommendation; no “pay X by Y” status on home. <a href="https://apps.apple.com/de/app/yello-app-dein-energie-check/id1019478181">src</a></td>
+            <td><span class="tag-maybe">Not confirmed.</span> “Letzte Rechnung” shows exact amount (position unclear); Abschlag debited 1st week of month. <a href="https://www.rabot.energy/fragen-antworten/">src</a></td>
+            <td><span class="tag-yes">Yes (forecast).</span> Expected back-payment/refund € + traffic-light verdict on main view, no tap. No due date/payment status (no payments). <a href="https://github.com/gedachtgemacht/zaehler/blob/main/index.html">src</a></td>
+            <td><span class="tag-no">No.</span> Only savings shown; no Abschlag/bill/due date/forecast. <a href="https://wechselpilot.com/magazin/wechselpilot-kundenportal">src</a></td>
+            <td><span class="tag-maybe">Not verifiable.</span> Store says “find out amount due”; “Баланс/Сплатити” seen only in unverified snippet. <a href="https://apps.apple.com/ua/app/yasno-mobile/id6446357858">src</a></td>
+          </tr>
+          <tr>
+            <td class="axis">4. Completion<br><span class="muted">§6.2 “Always confirm”</span></td>
+            <td><span class="tag-no">Weak.</span> Shows if Abschlag fits + recommendation. No acceptance message; implausible flagged; review: “stundenlang ‘Daten werden verarbeitet’”. <a href="https://justuseapp.com/de/app/1019478181/yello-app-dein-energie-check/reviews">src</a></td>
+            <td><span class="tag-no">Weak.</span> Can “direkt abrechnen” or yearly settlement. 6.76.0 clarifies “reading is saved”; reviews: readings disappeared. <a href="https://apps.apple.com/de/app/rabot-energy/id1628796714?l=en-GB">src</a></td>
+            <td><span class="tag-no">Local only.</span> Toast “Gespeichert…” + updated forecast. <strong>Nothing sent to supplier; no submission status.</strong> <a href="https://github.com/gedachtgemacht/zaehler/blob/main/index.html">src</a></td>
+            <td><span class="tag-no">Unclear.</span> No public confirmation; FAQ contradicts (forwards to supplier vs not needed). Reviews: readings not passed on. <a href="https://www.wechselpilot.com/faq/wie-uebermittle-ich-meine-zaehlerstaende-richtig/">src</a></td>
+            <td><span class="tag-maybe">Mixed.</span> Officially bill created immediately (“one click”). Contradiction: charges arrived after 10th (Oct 2024). Explicit “accepted” confirmed only on phone line. <a href="https://yasno.ua/news/yak_peredavaty_pokazannya_za_elektroenerghiyu">src</a></td>
+          </tr>
+          <tr>
+            <td class="axis">5. Interface language<br><span class="muted">§8 EN default, DE second</span></td>
+            <td>App DE + EN; web DE only. <a href="https://apps.apple.com/de/app/yello-app-dein-energie-check/id1019478181">src</a></td>
+            <td>Website DE; App Store lists “English” but notes in German (likely wrong). Support DE/EN. <a href="https://apps.apple.com/de/app/rabot-energy/id1628796714?l=en-GB">src</a></td>
+            <td>German only (<code>lang="de"</code>). <a href="https://github.com/gedachtgemacht/zaehler#readme">src</a></td>
+            <td>German only; web portal only. <a href="https://wechselpilot.com/">src</a></td>
+            <td>Ukrainian only. <a href="https://apps.apple.com/ua/app/yasno-mobile/id6446357858">src</a></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="src">Full matrix with per-cell citations: <a href="https://github.com/kazakov-anton/electricity-dashboard/blob/main/research/notes/04-matrix.md">research/notes/04-matrix.md</a>. Caveat: desk research of public pages only; no logged-in screen seen; zähler. shots use its built-in example data and a local test reading.</p>
+
+    <div class="grid">
+      <div class="card">
+        <h4><span class="n">P1</span>Common pattern: the form is small &amp; the same</h4>
+        <p>Meter + date + one whole number, same hints (“digits before the comma”, “higher than last”). Plausibility warns but lets you continue (Yello “unplausibel”, zähler. “einfach speichern”). The form isn’t the differentiator — the result is.</p>
+      </div>
+      <div class="card">
+        <h4><span class="n">P2</span>Common pattern: reading → Abschlag verdict</h4>
+        <p>“Does your Abschlag still fit?” + a recommended amount to apply (Yello, zähler., Rabot). Forecast-and-adjust is the standard, not a confirmed bill.</p>
+      </div>
+      <div class="card">
+        <h4><span class="n">P3</span>Common pattern: no clear supplier acceptance</h4>
+        <p>Nobody shows a clear “accepted by supplier” status. “Processing” for hours, “saved” clarified late, forwarding contradictory, or nothing sent. This is the open gap Electro Depo fills.</p>
+      </div>
+    </div>
+
+    <h3>Points of differentiation (our opportunity)</h3>
+    <ul class="clean">
+      <li><strong>Where the money sits.</strong> <span class="muted">Only zähler. puts the forecast € on the first screen (but no “by when” / no payment status). Supplier apps hide it behind a reading/tile; Wechselpilot shows only savings. → Electro Depo can answer “how much, by when, what status” on home.</span></li>
+      <li><strong>What a reading produces.</strong> <span class="muted">Forecast (Yello/zähler.), or a choice “bill now vs yearly settlement” (Rabot), or always an immediate bill (YASNO). → Electro Depo supports both DE billing models per contract in one product.</span></li>
+      <li><strong>Who carries the reading to the supplier.</strong> <span class="muted">Suppliers own the channel; independents don’t deliver (zähler.) or are unclear (Wechselpilot). → Electro Depo combines “independent” with “delivered, with status” (direct for connected; ready-to-send confirmation for others).</span></li>
+    </ul>
+    <!-- BENCHMARK -->
+    <h2 id="benchmark">Benchmark</h2>
+    <p class="meta">Dimension: the market’s weakest point against what matters most (clarity and peace of mind). Cross-niche exemplars, scored on public evidence. <a href="https://github.com/kazakov-anton/electricity-dashboard/blob/main/research/notes/05-benchmark.md">Full benchmark (05)</a>.</p>
+
+    <div class="note">
+      <strong>Dimension: submission-to-acceptance status transparency.</strong> What the user is missing: after submitting a meter reading, there is no clear, persistent confirmation that the supplier received and accepted it, no honest timeline for what happens next, and no concrete fix when a reading is rejected. <span class="muted">(04 axis 4 + pattern #3.)</span>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th class="axis">Criterion (1–5)</th>
+            <th>Wise transfer tracker</th>
+            <th>DHL Paket tracking</th>
+            <th>IRS “Where’s My Refund?”</th>
+            <th>Domino’s Pizza Tracker</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td class="axis">C1. Immediate acknowledgement</td><td><strong>5</strong> — appears in activity at once; “processing” while incoming. <a href="https://wise.com/help/articles/2452305/how-can-i-check-the-status-of-my-transfer">src</a></td><td><strong>4</strong> — shows once sender transmits data; can lag. <a href="https://www.dhl.de/en/privatkunden/hilfe-kundenservice/sendungsverfolgung/was-bedeutet-mein-sendungsstatus.html">src</a></td><td><strong>3</strong> — available after 24h / 3 days / 4 weeks. <a href="https://www.irs.gov/wheres-my-refund">src</a></td><td><strong>5</strong> — confirmation + tracker start right after order. <a href="https://en.wikipedia.org/wiki/Domino%27s_Pizza">src</a></td></tr>
+          <tr><td class="axis">C2. Visible status lifecycle</td><td><strong>5</strong> — processing → money received → transfer sent (complete explained). <a href="https://wise.com/help/articles/2977950/what-do-the-different-transfer-statuses-mean">src</a></td><td><strong>4</strong> — concrete statuses across the journey. <a href="https://www.dhl.de/en/privatkunden/hilfe-kundenservice/sendungsverfolgung/was-bedeutet-mein-sendungsstatus.html">src</a></td><td><strong>4</strong> — simple 3 stages: Received → Approved → Sent. <a href="https://www.irs.gov/wheres-my-refund">src</a></td><td><strong>5</strong> — step-by-step real-time progress. <a href="https://en.wikipedia.org/wiki/Domino%27s_Pizza">src</a></td></tr>
+          <tr><td class="axis">C3. Persistent status &amp; history</td><td><strong>5</strong> — stays in account activity. <a href="https://wise.com/help/articles/2452305/how-can-i-check-the-status-of-my-transfer">src</a></td><td><strong>4</strong> — trackable by number; “My shipments”. <a href="https://www.dhl.de/en/privatkunden/pakete-empfangen/verfolgen.html">src</a></td><td><strong>4</strong> — checkable per return in account/tracker/app. <a href="https://www.irs.gov/wheres-my-refund">src</a></td><td><strong>3</strong> — persistent during active order (long-term secondary). <a href="https://en.wikipedia.org/wiki/Domino%27s_Pizza">src</a></td></tr>
+          <tr><td class="axis">C4. Plain-language meaning</td><td><strong>5</strong> — each stage / “complete” explained plainly. <a href="https://wise.com/help/articles/2977950/what-do-the-different-transfer-statuses-mean">src</a></td><td><strong>5</strong> — dedicated “What does my shipment status mean?” page. <a href="https://www.dhl.de/en/privatkunden/hilfe-kundenservice/sendungsverfolgung/was-bedeutet-mein-sendungsstatus.html">src</a></td><td><strong>5</strong> — plain 3-word stages + plain delay explanations. <a href="https://www.irs.gov/wheres-my-refund">src</a></td><td><strong>4</strong> — easy to grasp; detailed copy not verified. <a href="https://en.wikipedia.org/wiki/Domino%27s_Pizza">src</a></td></tr>
+          <tr><td class="axis">C5. Time expectation</td><td><strong>4</strong> — arrival estimate / per-currency timing; explains delays. <a href="https://wise.com/help/articles/2452305/how-can-i-check-the-status-of-my-transfer">src</a></td><td><strong>4</strong> — concrete windows (1–2 day delay, 7 working days to collect). <a href="https://www.dhl.de/en/privatkunden/hilfe-kundenservice/sendungsverfolgung/was-bedeutet-mein-sendungsstatus.html">src</a></td><td><strong>5</strong> — explicit timing rules (21 days / 6+ weeks, holds). <a href="https://www.irs.gov/wheres-my-refund">src</a></td><td><strong>4</strong> — ETA feel; exact promise not verified. <a href="https://en.wikipedia.org/wiki/Domino%27s_Pizza">src</a></td></tr>
+          <tr><td class="axis">C6. Failure / rejection path</td><td><strong>5</strong> — reasons + concrete next actions (check bank, fix details, receipt). <a href="https://wise.com/help/articles/2452305/how-can-i-check-the-status-of-my-transfer">src</a></td><td><strong>4</strong> — explains problems and what happens next. <a href="https://www.dhl.de/en/privatkunden/hilfe-kundenservice/sendungsverfolgung/was-bedeutet-mein-sendungsstatus.html">src</a></td><td><strong>4</strong> — explains delay/offset/lost check + actions. <a href="https://www.irs.gov/wheres-my-refund">src</a></td><td><strong>2</strong> — no transparent structured rejection/fix path evidenced. <a href="https://en.wikipedia.org/wiki/Domino%27s_Pizza">src</a></td></tr>
+          <tr><td class="axis">C7. Proof / reference</td><td><strong>5</strong> — downloadable transfer receipt / confirmation. <a href="https://wise.com/help/articles/2977950/what-do-the-different-transfer-statuses-mean">src</a></td><td><strong>4</strong> — tracking/shipment number as reference. <a href="https://www.dhl.de/en/privatkunden/pakete-empfangen/verfolgen.html">src</a></td><td><strong>3</strong> — return/notice as reference; no shareable receipt. <a href="https://www.irs.gov/wheres-my-refund">src</a></td><td><strong>3</strong> — order confirmation/number. <a href="https://en.wikipedia.org/wiki/Domino%27s_Pizza">src</a></td></tr>
+          <tr><td class="axis">C8. Proactive updates</td><td><strong>4</strong> — notifications in account flow. <a href="https://wise.com/help/articles/2452305/how-can-i-check-the-status-of-my-transfer">src</a></td><td><strong>5</strong> — parcel/delivery notifications + live tracking. <a href="https://www.dhl.de/en/privatkunden/pakete-empfangen/verfolgen.html">src</a></td><td><strong>3</strong> — email notifications (new) / user checks. <a href="https://www.irs.gov/wheres-my-refund">src</a></td><td><strong>4</strong> — live tracking; push details not verified. <a href="https://en.wikipedia.org/wiki/Domino%27s_Pizza">src</a></td></tr>
+          <tr><td class="axis"><strong>Total (/40)</strong></td><td><strong>38</strong></td><td><strong>34</strong></td><td><strong>31</strong></td><td><strong>30</strong></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="src">Scores reflect cited public evidence (5 Dec 2026). Domino’s official tracker page is gated by locale/order flow, so its row uses Wikipedia’s documented feature summary and is scored conservatively (<em>data unverified</em> for live UI details).</p>
+
+    <h3>Top 3 mechanisms for our MVP (and why)</h3>
+    <div class="grid">
+      <div class="card">
+        <h4><span class="n">1</span>Named, persistent status lifecycle</h4>
+        <p>Show explicit stages per reading — e.g. <code>Saved → Sent to supplier → Accepted / Rejected — fix it</code> (connected) and <code>Saved → Confirmation ready → Marked as submitted by you</code> (non-connected) — on the result, in history, and on home. <br><span class="muted">Why: closes the #1 gap (no one shows supplier acceptance) and satisfies “Always confirm” (§5.1, §6.2). Modeled on Wise/DHL named stages.</span></p>
+      </div>
+      <div class="card">
+        <h4><span class="n">2</span>Plain meaning + honest time expectation</h4>
+        <p>For every state: one calm line — what it means, what happens next, and when (e.g. “Sent to your supplier. Most suppliers confirm within 2 business days.”). <br><span class="muted">Why: removes the “processing for hours / when?” anxiety (Yello/YASNO). Borrows IRS plain 3-stage model + explicit timing; supports clarity and peace of mind (§2, §6.3–4).</span></p>
+      </div>
+      <div class="card">
+        <h4><span class="n">3</span>Rejection/fix path + proof artifact</h4>
+        <p>On rejection/flag show the specific reason and one concrete action (“Correct the reading” / “Send the confirmation”), no dead end. Keep a reference/confirmation (PDF/email for non-connected) as proof. <br><span class="muted">Why: makes the flow forgiving (§6.6) and completes the hybrid model (§5.1). Mirrors Wise recovery + receipt and DHL actionable meanings.</span></p>
+      </div>
+    </div>
+
+    <div class="note" style="border-left-color:#e08a7a;">
+      <strong>Would NOT work: a real-time, minute-by-minute progress tracker (fake live movement).</strong>
+      A meter reading isn’t fulfilled in minutes: connected suppliers may take hours/days to confirm, and non-connected suppliers may never confirm. Granular live steps we cannot observe would create false precision and anxiety — breaking “calm and trustworthy” (§7), honest “Always confirm” (§6.2), and no-dead-ends. <span class="muted">Honest named states with a time window beat animated progress.</span>
+    </div>
+    <!-- PATTERNS -->
+    <h2 id="patterns">Patterns</h2>
+    <p class="meta">Five fundamentally different interaction models for the key task (not variations of one). <a href="https://github.com/kazakov-anton/electricity-dashboard/blob/main/research/notes/06-patterns.md">Full note (06)</a>.</p>
+
+    <div class="note">
+      <strong>Key task:</strong> A returning residential customer submits a meter reading and immediately sees that it was accepted and how much they owe (or are forecast to owe). <span class="muted">(brief §1)</span>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th class="axis">Pattern</th>
+            <th>How it works</th>
+            <th>Where applied</th>
+            <th>Fits when</th>
+            <th>Fails when</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="axis">A. Inline home-card action <span class="pill">recommended</span></td>
+            <td>Enter the reading in a card/sheet on the home screen; submit; the same screen updates in place with status + amount/forecast. No separate flow.</td>
+            <td>zähler. (“+” sheet → toast + updated forecast card); banking quick actions.</td>
+            <td>Frequent, small, repeat task (1–3 values); action and consequence must sit together; speed / one answer.</td>
+            <td>Many unfamiliar fields/first-time setup; error-prone input needing focus; too many meters/zones on home.</td>
+          </tr>
+          <tr>
+            <td class="axis">B. Guided multi-step wizard</td>
+            <td>Separate linear flow: meter → value(s) per zone → plausibility review → confirm → result screen. Explicit progress.</td>
+            <td>Gov/tax e-services; checkout; structured supplier web forms (E.ON/Yello no-login).</td>
+            <td>Complex/rare tasks; multiple dependent inputs; anxious users; explicit review/confirm required.</td>
+            <td>Monthly one-minute routine (slow/heavy); answer stranded on a final screen away from home.</td>
+          </tr>
+          <tr>
+            <td class="axis">C. Scan-first capture (OCR) <span class="pill">secondary mode</span></td>
+            <td>Camera reads digits (guides/flash) → user confirms/corrects → submit → result. Manual entry is fallback.</td>
+            <td>Yello “Zählerstand scannen”; mobile check deposit; QR/barcode scan.</td>
+            <td>User at the meter (mobile), long/awkward value, good OCR + easy confirmation.</td>
+            <td>Basement/dirty/analog/rolled digits; desktop; multi-zone; accessibility without a first-class manual path.</td>
+          </tr>
+          <tr>
+            <td class="axis">D. Conversational / assistant</td>
+            <td>Chat/voice dialogue asks for meter and reading, validates, replies with confirmation + result as messages.</td>
+            <td>WhatsApp/SMS/IVR bots; YASNO spoken confirmation on phone line.</td>
+            <td>Low form literacy, hand-holding, channels user already uses, simple linear queries.</td>
+            <td>Precise numeric entry + persistent verifiable status + explainable amount breakdown; slow to repeat; hard to scan/compare; privacy.</td>
+          </tr>
+          <tr>
+            <td class="axis">E. Handoff / confirmation package <span class="pill">mandated branch</span></td>
+            <td>Enter reading → system validates and produces a ready-to-send artifact (PDF, prefilled email, reference/GiroCode) → user forwards and marks as sent. Status = handoff, not supplier acceptance.</td>
+            <td>Non-connected-supplier flows; Wechselpilot forwarding; bank transfer by GiroCode.</td>
+            <td>No end-to-end API; user needs a portable proof/audit artifact; a fallback that keeps next step effortless.</td>
+            <td>As primary when direct submission exists (friction, no real “accepted”); risks false confidence unless status is honest.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="grid">
+      <div class="card">
+        <h4><span class="n">✓</span>Best fit: A — inline home-card action</h4>
+        <p><strong>Why (3 reasons):</strong> (1) Delivers “one minute, one answer” on home — action, status and amount in one place (§6.1, §1/§9). (2) Makes “Always confirm” + “Explain every number” immediate and persistent (§6.2, §5.1, §6.3). (3) Fits real usage: 1–3 values, monthly, desktop-first, clarity-seeking audience (§2, §4, §8) — no wizard overhead.</p>
+      </div>
+      <div class="card">
+        <h4><span class="n">~</span>Secondary: C as an optional mode inside A</h4>
+        <p>Scan/OCR only as an input accelerator (mobile, at the meter, legible), with the recognized value always explicitly confirmed/corrected before submit. Manual entry remains primary on desktop MVP. <span class="muted">(§4, §5.4, §6.6, §8)</span></p>
+      </div>
+      <div class="card">
+        <h4><span class="n">✕</span>Unsuitable as primary: D — conversational</h4>
+        <p>Hides the one answer off home, buries persistent status and explainable amount breakdown, slows a precise numeric routine below 60 s, and makes corrections/confirmations ambiguous. <span class="muted">At most a help layer — not the task surface.</span></p>
+      </div>
+    </div>
+    <p class="src">Note: Pattern E is not optional — it is the mandated non-connected completion branch of A (brief §5.1) and must use honest wording “submitted by you, not confirmed by the supplier” (05).</p>
+    <!-- CONCLUSIONS -->
+    <h2 id="conclusions">Conclusions</h2>
+    <p class="meta">Each gap becomes a hypothesis to test, traced back to the sections above. <span class="muted">Unverified items are labeled.</span></p>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th class="axis">Gap (observed)</th>
+            <th>Hypothesis (to test)</th>
+            <th>Stems from</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="axis">G1. No clear supplier acceptance</td>
+            <td>If every submission ends in a named, persistent status with a plain meaning and a time expectation (<code>Sent → Accepted / Rejected</code> for connected; <code>Submitted by you, not confirmed</code> for non-connected), users will trust the result and stop re-checking — easing “Was my reading accepted?” and supporting the ≤60 s goal.</td>
+            <td>Competitors (P3, axis 4) · Benchmark (dimension, mechanisms 1–2) · Patterns (A)</td>
+          </tr>
+          <tr>
+            <td class="axis">G2. “Amount due” not visible at once</td>
+            <td>If home leads with one amount-due answer (next Abschlag / amount + due date + status) and shows the year-end forecast as the supporting, explainable figure, users will answer both “what do I pay now?” and “am I heading for a Nachzahlung?” without scrolling. <span class="muted">(Which figure leads for Abschlag contracts needs validation.)</span></td>
+            <td>Competitors (axis 3, diff #1) · Patterns (A) · brief §5.2/§6.1</td>
+          </tr>
+          <tr>
+            <td class="axis">G3. Non-connected delivery is unclear</td>
+            <td>If the non-connected path generates a ready-to-send confirmation (PDF/prefilled email with Vertragskonto/Zählernummer/date/reading) and records an honest “submitted by you” status with a reference, users will complete submission in one routine without being misled about supplier acceptance.</td>
+            <td>Competitors (diff #3, axis 4) · Benchmark (mechanism 3) · Patterns (E as branch of A)</td>
+          </tr>
+          <tr>
+            <td class="axis">G4. Rejections can be dead ends</td>
+            <td>If every rejection/flag states a specific reason and one concrete fix (correct/resend/confirm “yes, correct”) with no dead end, users will recover without abandoning the task and plausibility checks will catch typos without blocking legitimate readings.</td>
+            <td>Competitors (axis 2/4, P1) · Benchmark (mechanism 3) · Patterns (A) · brief §4/§6.6</td>
+          </tr>
+          <tr>
+            <td class="axis">G5. Language default unclear</td>
+            <td>If the UI defaults to locale (German for DE browsers, English otherwise) with an explicit EN/DE switch, it serves expats without confusing the core DE audience. <span class="muted"><strong>Data unverified</strong> (no user research; assumption only).</span></td>
+            <td>Competitors (axis 5) · 04 open question #3</td>
+          </tr>
+          <tr>
+            <td class="axis">G6. Real logged-in homes unverified</td>
+            <td>A home card combining (due window + reading entry + amount/forecast + persistent status) will outperform a reading-only or savings-only home for the key task — but must be validated with a clickable prototype at 1280 px and 360 px. <span class="muted"><strong>Data unverified</strong> for real logged-in supplier homes (access restricted).</span></td>
+            <td>Competitors (axis 1/3, access-restricted) · Patterns (A)</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>Open / unverified (carried forward)</h3>
+    <ul class="clean">
+      <li><span class="muted">YASNO: “consumption shown before saving” and “reading source shown in history” — <strong>data unverified</strong> (source page HTTP 503 on re-check; 04 caveat).</span></li>
+      <li><span class="muted">Domino’s Tracker live UI details — <strong>data unverified</strong> (locale/order-flow gated; secondary summary only).</span></li>
+      <li><span class="muted">Logged-in home/amount-due screens for Yello, Rabot, Wechselpilot, YASNO — access restricted / not confirmed (public descriptions only).</span></li>
+      <li><span class="muted">No own-account screenshots used or shown (<code>research/screens/own/</code> kept out of this page).</span></li>
+    </ul>
+    <!-- SCREENS -->
+    <h2 id="screens">Screens (public pages)</h2>
+    <p class="meta"><span class="pill pub">Public</span> Captured with Playwright, 5 Dec 2026, 1280 px. Click a thumbnail to open the full capture. These are competitors’ public/marketing/help/demo pages — not logged-in personal accounts.</p>
+
+    <div class="screens">
+      <figure class="shot">
+        <a class="imglink" href="../research/screens/04-yello-app-page.png"><img src="../research/screens/04-yello-app-page.png" alt="Yello app marketing page" loading="lazy"></a>
+        <figcaption><strong>Yello — app marketing page</strong>H2. Public marketing mock-up (not a verified logged-in screen). <a href="https://www.yello.de/yello-app/">source</a></figcaption>
+      </figure>
+      <figure class="shot">
+        <a class="imglink" href="../research/screens/04-yello-faq-zaehlerstand.png"><img src="../research/screens/04-yello-faq-zaehlerstand.png" alt="Yello FAQ Zählerstand" loading="lazy"></a>
+        <figcaption><strong>Yello — “Zählerstand” help</strong>H2. App / Mein Yello / contact-form paths. <a href="https://www.yello.de/service/faq/zaehlerstand/">source</a></figcaption>
+      </figure>
+      <figure class="shot">
+        <a class="imglink" href="../research/screens/04-yello-contact-form-reading.png"><img src="../research/screens/04-yello-contact-form-reading.png" alt="Yello no-login reading form" loading="lazy"></a>
+        <figcaption><strong>Yello — no-login reading form</strong>H2. Public contact form (contract no., meter type/number, reading). <a href="https://www.yello.de/service/faq/zaehlerstand/">source</a></figcaption>
+      </figure>
+
+      <figure class="shot">
+        <a class="imglink" href="../research/screens/04-rabot-app-page.png"><img src="../research/screens/04-rabot-app-page.png" alt="Rabot Energy app marketing page" loading="lazy"></a>
+        <figcaption><strong>Rabot Energy — app marketing page</strong>H1. Public marketing page. <a href="https://www.rabot.energy/rabot-app/">source</a></figcaption>
+      </figure>
+      <figure class="shot">
+        <a class="imglink" href="../research/screens/04-rabot-faq-zaehlerstand.png"><img src="../research/screens/04-rabot-faq-zaehlerstand.png" alt="Rabot FAQ reading" loading="lazy"></a>
+        <figcaption><strong>Rabot — FAQ “Zählerstand mitteilen”</strong>H1. Public help (monthly reading, rules). <a href="https://www.rabot.energy/fragen-antworten/">source</a></figcaption>
+      </figure>
+      <figure class="shot">
+        <a class="imglink" href="../research/screens/04-zaehler-first-screen.png"><img src="../research/screens/04-zaehler-first-screen.png" alt="zähler. first screen" loading="lazy"></a>
+        <figcaption><strong>zähler. — first visit (empty)</strong>H4. Public demo, no account. <a href="https://zaehler.gedachtgemacht.app">source</a></figcaption>
+      </figure>
+
+      <figure class="shot">
+        <a class="imglink" href="../research/screens/04-zaehler-example-overview.png"><img src="../research/screens/04-zaehler-example-overview.png" alt="zähler. overview with example data" loading="lazy"></a>
+        <figcaption><strong>zähler. — overview (example data)</strong>H4. Forecast € + traffic-light verdict on the main view. <a href="https://zaehler.gedachtgemacht.app">source</a></figcaption>
+      </figure>
+      <figure class="shot">
+        <a class="imglink" href="../research/screens/04-zaehler-reading-form.png"><img src="../research/screens/04-zaehler-reading-form.png" alt="zähler. reading form" loading="lazy"></a>
+        <figcaption><strong>zähler. — reading form</strong>H4. Public demo sheet (previous reading shown). <a href="https://zaehler.gedachtgemacht.app">source</a></figcaption>
+      </figure>
+      <figure class="shot">
+        <a class="imglink" href="../research/screens/04-zaehler-plausibility-warning.png"><img src="../research/screens/04-zaehler-plausibility-warning.png" alt="zähler. plausibility warning" loading="lazy"></a>
+        <figcaption><strong>zähler. — plausibility warning</strong>H4. Lower-than-last warning; allows “Zählerwechsel eintragen”. <a href="https://zaehler.gedachtgemacht.app">source</a></figcaption>
+      </figure>
+
+      <figure class="shot">
+        <a class="imglink" href="../research/screens/04-zaehler-after-save.png"><img src="../research/screens/04-zaehler-after-save.png" alt="zähler. after save" loading="lazy"></a>
+        <figcaption><strong>zähler. — after save</strong>H4. Toast + updated forecast. Nothing sent to supplier. <a href="https://zaehler.gedachtgemacht.app">source</a></figcaption>
+      </figure>
+      <figure class="shot">
+        <a class="imglink" href="../research/screens/04-wechselpilot-home.png"><img src="../research/screens/04-wechselpilot-home.png" alt="Wechselpilot homepage" loading="lazy"></a>
+        <figcaption><strong>Wechselpilot — public homepage</strong>S2. Savings-led, not amount-due. <a href="https://wechselpilot.com/">source</a></figcaption>
+      </figure>
+      <figure class="shot">
+        <a class="imglink" href="../research/screens/04-wechselpilot-faq-zaehlerstand.png"><img src="../research/screens/04-wechselpilot-faq-zaehlerstand.png" alt="Wechselpilot FAQ reading" loading="lazy"></a>
+        <figcaption><strong>Wechselpilot — FAQ reading</strong>S2. How to submit; forwarding described inconsistently. <a href="https://www.wechselpilot.com/faq/wie-uebermittle-ich-meine-zaehlerstaende-richtig/">source</a></figcaption>
+      </figure>
+
+      <figure class="shot">
+        <a class="imglink" href="../research/screens/04-yasno-indicators-form.png"><img src="../research/screens/04-yasno-indicators-form.png" alt="YASNO public reading form" loading="lazy"></a>
+        <figcaption><strong>YASNO — public reading form</strong>A4. No-login form (address or account no., masked account). <a href="https://yasno.ua/indicators">source</a></figcaption>
+      </figure>
+    </div>
+
+    <div class="note">
+      <strong>Own-account captures (not shown).</strong> <code>research/screens/own/</code> contains 3 files (E.ON, Rabot dashboard, Rabot meter reading). They were reviewed for personal data before publishing; because this environment cannot render their image contents for a visual PII check, they are deliberately <strong>not embedded</strong> on this page. The folder remains in the repo (see <a href="https://github.com/kazakov-anton/electricity-dashboard/tree/main/research/screens/own">own/</a>); do not publish them until a human confirms they are fully redacted.
+    </div>
+
+    <footer>
+      <p>Electro Depo · research synthesis (03–06). Full narrative: <a href="https://github.com/kazakov-anton/electricity-dashboard/blob/main/research/research.md">research.md</a>. Brief: <a href="https://github.com/kazakov-anton/electricity-dashboard/blob/main/CLAUDE.md">CLAUDE.md</a>.</p>
+    </footer>
+  </main>
+
+  <script src="../_nav/tree.js"></script>
+  <script src="../_nav/nav.js"></script>
+</body>
+</html>

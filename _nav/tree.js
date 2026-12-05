@@ -10,5 +10,7 @@
  */
 window.NAV_TREE = [
   { title: "Electro Depo", path: "index.html" },
-  { title: "Research", path: "research/index.html" }
+  { title: "Research", path: "research/index.html", children: [
+    { title: "Synthesis (03–06)", path: "research/research.html" }
+  ] }
 ];
