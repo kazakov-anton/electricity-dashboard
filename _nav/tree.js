@@ -9,5 +9,6 @@
  * Node shape: { title: "…", path: "dir/page.html", children: [ …nodes ] }
  */
 window.NAV_TREE = [
-  { title: "Electro Depo", path: "index.html" }
+  { title: "Electro Depo", path: "index.html" },
+  { title: "Research", path: "research/index.html" }
 ];

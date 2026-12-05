@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Research — Electro Depo</title>
+  <link rel="stylesheet" href="../_nav/nav.css">
+  <style>
+    :root { --bg:#ffffff; --text:#1d1d1b; --muted:#6b6b66; --line:#e6e6e2; --link:#1a5fb4; }
+    @media (prefers-color-scheme: dark) {
+      :root { --bg:#121211; --text:#ecece8; --muted:#9a9a94; --line:#2c2c2a; --link:#8cb4ff; }
+    }
+    body { margin:0; background:var(--bg); color:var(--text); font:16px/1.6 ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif; }
+    main { max-width: 860px; padding: 48px 32px 80px; }
+    h1 { font-size: 28px; line-height:1.2; margin:0 0 8px; }
+    h2 { font-size: 18px; margin: 32px 0 8px; }
+    p { margin: 0 0 12px; }
+    .lede { color: var(--muted); margin-bottom: 24px; }
+    ul { padding-left: 20px; margin: 8px 0 0; }
+    li { margin: 8px 0; }
+    a { color: var(--link); }
+    .meta { color: var(--muted); font-size: 14px; }
+    code { font-size: 0.92em; background: color-mix(in srgb, var(--line) 60%, transparent); padding: 1px 5px; border-radius: 4px; }
+    @media (max-width: 760px) { main { padding: 32px 16px 64px; } }
+  </style>
+</head>
+<body data-root="../">
+  <main>
+    <h1>Research</h1>
+    <p class="lede">Desk-research artifacts for Electro Depo. Notes are Markdown files (best viewed on GitHub); screen captures are PNGs.</p>
+
+    <h2>Notes</h2>
+    <ul>
+      <li>
+        <a href="https://github.com/kazakov-anton/electricity-dashboard/blob/main/research/notes/03-competitors.md">03 — Competitors</a>
+        <div class="meta">Competitor landscape: hard, soft and aspirational; what’s visible without login.</div>
+      </li>
+      <li>
+        <a href="https://github.com/kazakov-anton/electricity-dashboard/blob/main/research/notes/04-matrix.md">04 — Competitor matrix</a>
+        <div class="meta">Five competitors compared on first screen, key task, amount due, completion and language.</div>
+      </li>
+      <li>
+        <a href="https://github.com/kazakov-anton/electricity-dashboard/blob/main/research/notes/05-benchmark.md">05 — Benchmark: reading submission status transparency</a>
+        <div class="meta">Weakest market dimension vs. “clarity and peace of mind”: criteria, cross-niche benchmarks, and MVP takeaways.</div>
+      </li>
+    </ul>
+
+    <h2>Screen captures</h2>
+    <ul>
+      <li>
+        <a href="https://github.com/kazakov-anton/electricity-dashboard/tree/main/research/screens">research/screens/</a>
+        <div class="meta">Public-page captures taken with Playwright (the <code>04-*.png</code> set used in the matrix). <code>own/</code> is reserved for redacted own-account captures.</div>
+      </li>
+    </ul>
+  </main>
+
+  <script src="../_nav/tree.js"></script>
+  <script src="../_nav/nav.js"></script>
+</body>
+</html>

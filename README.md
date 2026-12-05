@@ -24,8 +24,10 @@ Apartment and house owners and tenants aged 25–65 who want clarity and peace o
 | [`CLAUDE.md`](./CLAUDE.md) | Full product brief and working rules (navigator, names) |
 | [`_nav/tree.js`](./_nav/tree.js) | Page tree — the single source for the navigator |
 | [`_nav/nav.js`](./_nav/nav.js) · [`_nav/nav.css`](./_nav/nav.css) | Navigator script and styles |
+| [Research index](https://kazakov-anton.github.io/electricity-dashboard/research/) · [`research/index.html`](./research/index.html) | Research landing page (links to notes and captures) |
 | [`research/notes/03-competitors.md`](./research/notes/03-competitors.md) | Competitor analysis: hard, soft and aspirational, including what's visible without login |
 | [`research/notes/04-matrix.md`](./research/notes/04-matrix.md) | Competitor matrix: five competitors compared on first screen, key task, amount due, completion and language |
+| [`research/notes/05-benchmark.md`](./research/notes/05-benchmark.md) | Benchmark on submission-status transparency: criteria, cross-niche exemplars, MVP takeaways |
 | [`research/screens/`](./research/screens/) | Screen captures of competitors' public pages (`04-*.png`); `own/` is for redacted captures from our own accounts |
 
 ## Status
