@@ -28,6 +28,7 @@ Apartment and house owners and tenants aged 25–65 who want clarity and peace o
 | [`research/notes/03-competitors.md`](./research/notes/03-competitors.md) | Competitor analysis: hard, soft and aspirational, including what's visible without login |
 | [`research/notes/04-matrix.md`](./research/notes/04-matrix.md) | Competitor matrix: five competitors compared on first screen, key task, amount due, completion and language |
 | [`research/notes/05-benchmark.md`](./research/notes/05-benchmark.md) | Benchmark on submission-status transparency: criteria, cross-niche exemplars, MVP takeaways |
+| [`research/notes/06-patterns.md`](./research/notes/06-patterns.md) | UX patterns for the key task: five approaches, best-fit recommendation, unsuitable pattern |
 | [`research/screens/`](./research/screens/) | Screen captures of competitors' public pages (`04-*.png`); `own/` is for redacted captures from our own accounts |
 
 ## Status
