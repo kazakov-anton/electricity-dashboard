@@ -4,7 +4,7 @@
 **Key task (brief §1):** submit a meter reading → know the amount due.  
 **Date:** 5 Dec 2026. **Method:** desk research of public pages/docs/store listings/reviews plus Playwright captures of public pages. No logged-in area was accessed.
 
-**Data provenance (important):** All facts below come from **public pages** or from our own desk-research artifacts. **No own-account data is used.** `research/screens/own/` exists but contains only `.gitkeep` (no redacted own-account screenshots). Where a logged-in screen could not be seen, the source notes "Access restricted" / "not confirmed" and relies on the vendor's own public description, store listing or reviews (see [04-matrix.md](./notes/04-matrix.md), "Caveats").
+**Data provenance (important):** All facts below come from **public pages** or from our own desk-research artifacts. Two redacted own-account captures from `research/screens/own/` (E.ON, Rabot dashboard) are shown on the Screens section of research.html. The third capture (`Rabot.energy_meter reading.png`) is not used because its customer and contract numbers are not redacted. Where a logged-in screen could not be seen, the source notes "Access restricted" / "not confirmed" and relies on the vendor's own public description, store listing or reviews (see [04-matrix.md](./notes/04-matrix.md), "Caveats").
 
 Sources of truth for this synthesis: [03-competitors.md](./notes/03-competitors.md), [04-matrix.md](./notes/04-matrix.md), [05-benchmark.md](./notes/05-benchmark.md), [06-patterns.md](./notes/06-patterns.md). Screenshots: [`research/screens/`](./screens/) (public pages, captured 5 Dec 2026, 1280 px).
 
@@ -127,5 +127,5 @@ Each gap → hypothesis → source section(s). Facts cite the section/sources ab
 - "Consumption shown before saving" and "reading source shown in history" for YASNO (Step 03) — **data unverified** (source page HTTP 503 on re-check; [04](./notes/04-matrix.md) caveat).  
 - Domino's Tracker live UI details — **data unverified** behind locale/order flow; used only as secondary summary ([05](./notes/05-benchmark.md)).  
 - Logged-in home/amount-due screens for Yello, Rabot, Wechselpilot, YASNO — **access restricted / not confirmed** (public descriptions only).  
-- No own-account screenshots were used (`research/screens/own/` empty).  
+- Own-account screenshots: only the redacted E.ON and Rabot dashboard captures are used; the Rabot meter-reading capture is excluded (not redacted).  
 - Next validation (per [03](./notes/03-competitors.md)): hands-on tests of Yello/Rabot/zähler./AbschlagPilot demos; confirm whether any DE supplier shows explicit "reading accepted" status; check Störungsauskunft.de data partnership; check AbschlagPilot pricing/business model.
