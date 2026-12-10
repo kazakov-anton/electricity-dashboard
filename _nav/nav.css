@@ -85,6 +85,25 @@ html.has-ednav body {
   font-weight: 600;
 }
 
+/* Section links (anchors inside a page) */
+.ednav__link--section {
+  padding-top: 3px;
+  padding-bottom: 3px;
+  color: var(--ednav-muted);
+}
+.ednav__link--section:hover { color: var(--ednav-text); }
+.ednav__link--section.is-active {
+  color: var(--ednav-current-text);
+  background: var(--ednav-hover);
+  font-weight: 600;
+}
+
+/* Anchored headings do not hide under the top of the window. */
+html.has-ednav [id] { scroll-margin-top: 16px; }
+@media (prefers-reduced-motion: no-preference) {
+  html.has-ednav { scroll-behavior: smooth; }
+}
+
 /* Narrow screens: collapse into a top bar with a toggle. */
 @media (max-width: 760px) {
   html.has-ednav body { margin-left: 0; }
@@ -110,4 +129,5 @@ html.has-ednav body {
   }
   .ednav > .ednav__list { display: none; padding-top: 8px; }
   .ednav.is-open > .ednav__list { display: block; }
+  html.has-ednav [id] { scroll-margin-top: 64px; }
 }

@@ -24,6 +24,12 @@
     return (u.origin + u.pathname).replace(/index\.html$/, "");
   }
   var here = normalize(location.href);
+  var sectionLinks = []; // anchor links that point into the current page
+
+  function hashOf(href) {
+    var h = new URL(href, location.href).hash;
+    return h ? decodeURIComponent(h.slice(1)) : "";
+  }
 
   function renderList(nodes, depth) {
     var ul = document.createElement("ul");
@@ -36,7 +42,15 @@
       a.className = "ednav__link";
       a.href = root + node.path;
       a.textContent = node.title;
-      if (normalize(a.href) === here) {
+      var id = hashOf(a.href);
+      if (id) {
+        // Section of a page: highlighted by scroll position, not by URL.
+        a.className += " ednav__link--section";
+        if (normalize(a.href) === here) {
+          var target = document.getElementById(id);
+          if (target) sectionLinks.push({ link: a, target: target });
+        }
+      } else if (normalize(a.href) === here) {
         a.className += " is-current";
         a.setAttribute("aria-current", "page");
       }
@@ -69,6 +83,49 @@
     var open = nav.classList.toggle("is-open");
     this.setAttribute("aria-expanded", String(open));
   });
+
+  // On mobile, close the menu after a jump to a section.
+  list.addEventListener("click", function (e) {
+    var a = e.target.closest && e.target.closest(".ednav__link--section");
+    if (a && nav.classList.contains("is-open")) {
+      nav.classList.remove("is-open");
+      head.querySelector(".ednav__toggle").setAttribute("aria-expanded", "false");
+    }
+  });
+
+  // Scroll spy: mark the section whose heading was passed last.
+  if (sectionLinks.length) {
+    var active = null;
+    var ticking = false;
+    var update = function () {
+      ticking = false;
+      var offset = 120;
+      var current = null;
+      sectionLinks.forEach(function (s) {
+        if (s.target.getBoundingClientRect().top - offset <= 0) current = s;
+      });
+      // At the very bottom, the last section is the active one.
+      if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2) {
+        current = sectionLinks[sectionLinks.length - 1];
+      }
+      if (current === active) return;
+      if (active) {
+        active.link.classList.remove("is-active");
+        active.link.removeAttribute("aria-current");
+      }
+      active = current;
+      if (active) {
+        active.link.classList.add("is-active");
+        active.link.setAttribute("aria-current", "location");
+      }
+    };
+    window.addEventListener("scroll", function () {
+      if (!ticking) { ticking = true; requestAnimationFrame(update); }
+    }, { passive: true });
+    window.addEventListener("resize", update);
+    window.addEventListener("hashchange", update);
+    update();
+  }
 
   document.body.insertBefore(nav, document.body.firstChild);
   document.documentElement.classList.add("has-ednav");
