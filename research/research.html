@@ -75,8 +75,8 @@
     <p class="lede">What the market does today, where it fails the people we serve, and which pattern fits the key task: <strong>submit a meter reading → know the amount due</strong>.</p>
 
     <div class="note">
-      <strong>Provenance.</strong> Facts come from <span class="pill pub">public pages</span> (vendor sites, help docs, app stores, reviews) and our own desk-research notes. <strong>No own-account data is used.</strong>
-      <code>research/screens/own/</code> contains own-account captures and was checked before publishing — because this model cannot view image contents, those files are <strong>not shown here</strong> and nothing from that folder is embedded.
+      <strong>Provenance.</strong> Facts come from <span class="pill pub">public pages</span> (vendor sites, help docs, app stores, reviews), our own desk-research notes and two <span class="pill own">own account</span> captures.
+      Every capture in <code>research/screens/own/</code> was checked for personal data before publishing. Only fully redacted captures are shown (see <a href="#screens">Screens</a>).
       Logged-in screens are marked <em>“Access restricted”</em>. Unverified items are marked <em>“data unverified”</em>. Sources: <a href="https://github.com/kazakov-anton/electricity-dashboard/blob/main/research/notes/03-competitors.md">03</a>, <a href="https://github.com/kazakov-anton/electricity-dashboard/blob/main/research/notes/04-matrix.md">04</a>, <a href="https://github.com/kazakov-anton/electricity-dashboard/blob/main/research/notes/05-benchmark.md">05</a>, <a href="https://github.com/kazakov-anton/electricity-dashboard/blob/main/research/notes/06-patterns.md">06</a>, <a href="https://github.com/kazakov-anton/electricity-dashboard/blob/main/research/research.md">synthesis (md)</a>.
     </div>
 
@@ -349,10 +349,11 @@
       <li><span class="muted">YASNO: “consumption shown before saving” and “reading source shown in history” — <strong>data unverified</strong> (source page HTTP 503 on re-check; 04 caveat).</span></li>
       <li><span class="muted">Domino’s Tracker live UI details — <strong>data unverified</strong> (locale/order-flow gated; secondary summary only).</span></li>
       <li><span class="muted">Logged-in home/amount-due screens for Yello, Rabot, Wechselpilot, YASNO — access restricted / not confirmed (public descriptions only).</span></li>
-      <li><span class="muted">No own-account screenshots used or shown (<code>research/screens/own/</code> kept out of this page).</span></li>
+      <li><span class="muted">Only redacted own-account screenshots are shown (E.ON, Rabot dashboard). The Rabot meter-reading capture is not shown: it is not redacted.</span></li>
     </ul>
     <!-- SCREENS -->
-    <h2 id="screens">Screens (public pages)</h2>
+    <h2 id="screens">Screens</h2>
+    <h3>Public pages</h3>
     <p class="meta"><span class="pill pub">Public</span> Captured with Playwright, 5 Dec 2026, 1280 px. Click a thumbnail to open the full capture. These are competitors’ public/marketing/help/demo pages — not logged-in personal accounts.</p>
 
     <div class="screens">
@@ -414,8 +415,22 @@
       </figure>
     </div>
 
+    <h3>Own-account captures</h3>
+    <p class="meta"><span class="pill own">Own account</span> Logged-in screens from our own supplier accounts, 5 Dec 2026. Name, address and all account identifiers are redacted (red boxes). Click a thumbnail to open the full capture.</p>
+
+    <div class="screens">
+      <figure class="shot">
+        <a class="imglink" href="../research/screens/own/E.on.png"><img src="../research/screens/own/E.on.png" alt="E.ON customer portal, Zählerstand tab: reading entry blocked because the contract is cancelled; no previous readings" loading="lazy"></a>
+        <figcaption><strong>E.ON — “Zählerstand” tab (Mein E.ON)</strong>Logged in. Contract header shows Vertragskonto, Zählernummer and Marktlokations-ID (redacted). Entry is blocked with a dead-end message: “contract not in supply”, no next step. Empty history state.</figcaption>
+      </figure>
+      <figure class="shot">
+        <a class="imglink" href="../research/screens/own/Rabot.energy_dashboard.png"><img src="../research/screens/own/Rabot.energy_dashboard.png" alt="Rabot Energy web dashboard: welcome header and a grid of tiles including Zählerstand eintragen and Abschlag anpassen" loading="lazy"></a>
+        <figcaption><strong>Rabot Energy — web dashboard</strong>H1. Logged in. Smart-meter upsell banner first, then a grid of equal tiles. “Zählerstand eintragen” is one tile among 12; no amount due on the first screen.</figcaption>
+      </figure>
+    </div>
+
     <div class="note">
-      <strong>Own-account captures (not shown).</strong> <code>research/screens/own/</code> contains 3 files (E.ON, Rabot dashboard, Rabot meter reading). They were reviewed for personal data before publishing; because this environment cannot render their image contents for a visual PII check, they are deliberately <strong>not embedded</strong> on this page. The folder remains in the repo (see <a href="https://github.com/kazakov-anton/electricity-dashboard/tree/main/research/screens/own">own/</a>); do not publish them until a human confirms they are fully redacted.
+      <strong>Not shown: <code>own/Rabot.energy_meter reading.png</code>.</strong> This capture shows the Kundennummer and the Vertragsnummer without redaction, so it is not used on this page.
     </div>
 
     <footer>
