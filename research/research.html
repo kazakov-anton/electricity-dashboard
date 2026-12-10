@@ -63,6 +63,12 @@
     .tag-no { color: #e6b3a8; font-weight: 600; }
     .tag-yes { color: #b9dbbf; font-weight: 600; }
     .tag-maybe { color: #e8d3a0; font-weight: 600; }
+    table.refs { min-width: 760px; }
+    table.refs td:first-child { color: var(--accent); font-weight: 650; white-space: nowrap; font-variant-numeric: tabular-nums; }
+    table.refs td.url { word-break: break-word; }
+    table.refs tr:target td { background: #2a2416; }
+    a.ref { display:inline-block; font-size: 11px; font-weight: 650; padding: 0 6px; margin-left: 4px; border-radius: 999px; border: 1px solid var(--line); color: var(--accent); text-decoration: none; line-height: 18px; }
+    a.ref:hover { border-color: var(--accent); }
     footer { margin-top: 40px; padding-top: 16px; border-top: 1px solid var(--line); color: var(--muted); font-size: 13px; }
     @media (max-width: 980px) { .screens { grid-template-columns: repeat(2, minmax(0,1fr)); } .grid { grid-template-columns: 1fr; } }
     @media (max-width: 700px) { main { padding: 28px 16px 64px; } .screens { grid-template-columns: 1fr; } h1 { font-size: 26px; } }
@@ -359,59 +365,59 @@
     <div class="screens">
       <figure class="shot">
         <a class="imglink" href="../research/screens/04-yello-app-page.png"><img src="../research/screens/04-yello-app-page.png" alt="Yello app marketing page" loading="lazy"></a>
-        <figcaption><strong>Yello — app marketing page</strong>H2. Public marketing mock-up (not a verified logged-in screen). <a href="https://www.yello.de/yello-app/">source</a></figcaption>
+        <figcaption><strong>Yello — app marketing page</strong>H2. Public marketing mock-up (not a verified logged-in screen). <a href="https://www.yello.de/yello-app/">source</a> <a class="ref" href="#s-y1" aria-label="Source y1 in Resources">y1</a></figcaption>
       </figure>
       <figure class="shot">
         <a class="imglink" href="../research/screens/04-yello-faq-zaehlerstand.png"><img src="../research/screens/04-yello-faq-zaehlerstand.png" alt="Yello FAQ Zählerstand" loading="lazy"></a>
-        <figcaption><strong>Yello — “Zählerstand” help</strong>H2. App / Mein Yello / contact-form paths. <a href="https://www.yello.de/service/faq/zaehlerstand/">source</a></figcaption>
+        <figcaption><strong>Yello — “Zählerstand” help</strong>H2. App / Mein Yello / contact-form paths. <a href="https://www.yello.de/service/faq/zaehlerstand/">source</a> <a class="ref" href="#s-y2" aria-label="Source y2 in Resources">y2</a></figcaption>
       </figure>
       <figure class="shot">
         <a class="imglink" href="../research/screens/04-yello-contact-form-reading.png"><img src="../research/screens/04-yello-contact-form-reading.png" alt="Yello no-login reading form" loading="lazy"></a>
-        <figcaption><strong>Yello — no-login reading form</strong>H2. Public contact form (contract no., meter type/number, reading). <a href="https://www.yello.de/service/faq/zaehlerstand/">source</a></figcaption>
+        <figcaption><strong>Yello — no-login reading form</strong>H2. Public contact form (contract no., meter type/number, reading). <a href="https://www.yello.de/service/faq/zaehlerstand/">source</a> <a class="ref" href="#s-y3" aria-label="Source y3 in Resources">y3</a></figcaption>
       </figure>
 
       <figure class="shot">
         <a class="imglink" href="../research/screens/04-rabot-app-page.png"><img src="../research/screens/04-rabot-app-page.png" alt="Rabot Energy app marketing page" loading="lazy"></a>
-        <figcaption><strong>Rabot Energy — app marketing page</strong>H1. Public marketing page. <a href="https://www.rabot.energy/rabot-app/">source</a></figcaption>
+        <figcaption><strong>Rabot Energy — app marketing page</strong>H1. Public marketing page. <a href="https://www.rabot.energy/rabot-app/">source</a> <a class="ref" href="#s-r1" aria-label="Source r1 in Resources">r1</a></figcaption>
       </figure>
       <figure class="shot">
         <a class="imglink" href="../research/screens/04-rabot-faq-zaehlerstand.png"><img src="../research/screens/04-rabot-faq-zaehlerstand.png" alt="Rabot FAQ reading" loading="lazy"></a>
-        <figcaption><strong>Rabot — FAQ “Zählerstand mitteilen”</strong>H1. Public help (monthly reading, rules). <a href="https://www.rabot.energy/fragen-antworten/">source</a></figcaption>
+        <figcaption><strong>Rabot — FAQ “Zählerstand mitteilen”</strong>H1. Public help (monthly reading, rules). <a href="https://www.rabot.energy/fragen-antworten/">source</a> <a class="ref" href="#s-r2" aria-label="Source r2 in Resources">r2</a></figcaption>
       </figure>
       <figure class="shot">
         <a class="imglink" href="../research/screens/04-zaehler-first-screen.png"><img src="../research/screens/04-zaehler-first-screen.png" alt="zähler. first screen" loading="lazy"></a>
-        <figcaption><strong>zähler. — first visit (empty)</strong>H4. Public demo, no account. <a href="https://zaehler.gedachtgemacht.app">source</a></figcaption>
+        <figcaption><strong>zähler. — first visit (empty)</strong>H4. Public demo, no account. <a href="https://zaehler.gedachtgemacht.app">source</a> <a class="ref" href="#s-z1" aria-label="Source z1 in Resources">z1</a></figcaption>
       </figure>
 
       <figure class="shot">
         <a class="imglink" href="../research/screens/04-zaehler-example-overview.png"><img src="../research/screens/04-zaehler-example-overview.png" alt="zähler. overview with example data" loading="lazy"></a>
-        <figcaption><strong>zähler. — overview (example data)</strong>H4. Forecast € + traffic-light verdict on the main view. <a href="https://zaehler.gedachtgemacht.app">source</a></figcaption>
+        <figcaption><strong>zähler. — overview (example data)</strong>H4. Forecast € + traffic-light verdict on the main view. <a href="https://zaehler.gedachtgemacht.app">source</a> <a class="ref" href="#s-z2" aria-label="Source z2 in Resources">z2</a></figcaption>
       </figure>
       <figure class="shot">
         <a class="imglink" href="../research/screens/04-zaehler-reading-form.png"><img src="../research/screens/04-zaehler-reading-form.png" alt="zähler. reading form" loading="lazy"></a>
-        <figcaption><strong>zähler. — reading form</strong>H4. Public demo sheet (previous reading shown). <a href="https://zaehler.gedachtgemacht.app">source</a></figcaption>
+        <figcaption><strong>zähler. — reading form</strong>H4. Public demo sheet (previous reading shown). <a href="https://zaehler.gedachtgemacht.app">source</a> <a class="ref" href="#s-z3" aria-label="Source z3 in Resources">z3</a></figcaption>
       </figure>
       <figure class="shot">
         <a class="imglink" href="../research/screens/04-zaehler-plausibility-warning.png"><img src="../research/screens/04-zaehler-plausibility-warning.png" alt="zähler. plausibility warning" loading="lazy"></a>
-        <figcaption><strong>zähler. — plausibility warning</strong>H4. Lower-than-last warning; allows “Zählerwechsel eintragen”. <a href="https://zaehler.gedachtgemacht.app">source</a></figcaption>
+        <figcaption><strong>zähler. — plausibility warning</strong>H4. Lower-than-last warning; allows “Zählerwechsel eintragen”. <a href="https://zaehler.gedachtgemacht.app">source</a> <a class="ref" href="#s-z4" aria-label="Source z4 in Resources">z4</a></figcaption>
       </figure>
 
       <figure class="shot">
         <a class="imglink" href="../research/screens/04-zaehler-after-save.png"><img src="../research/screens/04-zaehler-after-save.png" alt="zähler. after save" loading="lazy"></a>
-        <figcaption><strong>zähler. — after save</strong>H4. Toast + updated forecast. Nothing sent to supplier. <a href="https://zaehler.gedachtgemacht.app">source</a></figcaption>
+        <figcaption><strong>zähler. — after save</strong>H4. Toast + updated forecast. Nothing sent to supplier. <a href="https://zaehler.gedachtgemacht.app">source</a> <a class="ref" href="#s-z5" aria-label="Source z5 in Resources">z5</a></figcaption>
       </figure>
       <figure class="shot">
         <a class="imglink" href="../research/screens/04-wechselpilot-home.png"><img src="../research/screens/04-wechselpilot-home.png" alt="Wechselpilot homepage" loading="lazy"></a>
-        <figcaption><strong>Wechselpilot — public homepage</strong>S2. Savings-led, not amount-due. <a href="https://wechselpilot.com/">source</a></figcaption>
+        <figcaption><strong>Wechselpilot — public homepage</strong>S2. Savings-led, not amount-due. <a href="https://wechselpilot.com/">source</a> <a class="ref" href="#s-w1" aria-label="Source w1 in Resources">w1</a></figcaption>
       </figure>
       <figure class="shot">
         <a class="imglink" href="../research/screens/04-wechselpilot-faq-zaehlerstand.png"><img src="../research/screens/04-wechselpilot-faq-zaehlerstand.png" alt="Wechselpilot FAQ reading" loading="lazy"></a>
-        <figcaption><strong>Wechselpilot — FAQ reading</strong>S2. How to submit; forwarding described inconsistently. <a href="https://www.wechselpilot.com/faq/wie-uebermittle-ich-meine-zaehlerstaende-richtig/">source</a></figcaption>
+        <figcaption><strong>Wechselpilot — FAQ reading</strong>S2. How to submit; forwarding described inconsistently. <a href="https://www.wechselpilot.com/faq/wie-uebermittle-ich-meine-zaehlerstaende-richtig/">source</a> <a class="ref" href="#s-w2" aria-label="Source w2 in Resources">w2</a></figcaption>
       </figure>
 
       <figure class="shot">
         <a class="imglink" href="../research/screens/04-yasno-indicators-form.png"><img src="../research/screens/04-yasno-indicators-form.png" alt="YASNO public reading form" loading="lazy"></a>
-        <figcaption><strong>YASNO — public reading form</strong>A4. No-login form (address or account no., masked account). <a href="https://yasno.ua/indicators">source</a></figcaption>
+        <figcaption><strong>YASNO — public reading form</strong>A4. No-login form (address or account no., masked account). <a href="https://yasno.ua/indicators">source</a> <a class="ref" href="#s-ya1" aria-label="Source ya1 in Resources">ya1</a></figcaption>
       </figure>
     </div>
 
@@ -421,13 +427,99 @@
     <div class="screens">
       <figure class="shot">
         <a class="imglink" href="../research/screens/own/E.on.png"><img src="../research/screens/own/E.on.png" alt="E.ON customer portal, Zählerstand tab: reading entry blocked because the contract is cancelled; no previous readings" loading="lazy"></a>
-        <figcaption><strong>E.ON — “Zählerstand” tab (Mein E.ON)</strong>Logged in. Contract header shows Vertragskonto, Zählernummer and Marktlokations-ID (redacted). Entry is blocked with a dead-end message: “contract not in supply”, no next step. Empty history state.</figcaption>
+        <figcaption><strong>E.ON — “Zählerstand” tab (Mein E.ON)</strong>Logged in. Contract header shows Vertragskonto, Zählernummer and Marktlokations-ID (redacted). Entry is blocked with a dead-end message: “contract not in supply”, no next step. Empty history state. <a class="ref" href="#s-e1" aria-label="Source e1 in Resources">e1</a></figcaption>
       </figure>
       <figure class="shot">
         <a class="imglink" href="../research/screens/own/Rabot.energy_dashboard.png"><img src="../research/screens/own/Rabot.energy_dashboard.png" alt="Rabot Energy web dashboard: welcome header and a grid of tiles including Zählerstand eintragen and Abschlag anpassen" loading="lazy"></a>
-        <figcaption><strong>Rabot Energy — web dashboard</strong>H1. Logged in. Smart-meter upsell banner first, then a grid of equal tiles. “Zählerstand eintragen” is one tile among 12; no amount due on the first screen.</figcaption>
+        <figcaption><strong>Rabot Energy — web dashboard</strong>H1. Logged in. Smart-meter upsell banner first, then a grid of equal tiles. “Zählerstand eintragen” is one tile among 12; no amount due on the first screen. <a class="ref" href="#s-r3" aria-label="Source r3 in Resources">r3</a></figcaption>
       </figure>
     </div>
+
+    <!-- RESOURCES -->
+    <h2 id="resources">Resources</h2>
+    <p class="meta">Every source behind the research, with a code. A screen caption links to its code; the code row links to the page and to the capture. Sources come from notes <a href="https://github.com/kazakov-anton/electricity-dashboard/blob/main/research/notes/03-competitors.md">03</a>, <a href="https://github.com/kazakov-anton/electricity-dashboard/blob/main/research/notes/04-matrix.md">04</a> and <a href="https://github.com/kazakov-anton/electricity-dashboard/blob/main/research/notes/05-benchmark.md">05</a>.</p>
+
+    <h3>Captured screens</h3>
+    <p class="meta">One row per screenshot shown in <a href="#screens">Screens</a>.</p>
+    <div class="table-wrap"><table class="refs">
+      <thead><tr><th>Code</th><th>What</th><th>Link</th><th>Screen</th></tr></thead>
+      <tbody>
+        <tr id="s-y1"><td>y1</td><td>Yello — app marketing page</td><td class="url"><a href="https://www.yello.de/yello-app/">yello.de/yello-app/</a></td><td><a href="screens/04-yello-app-page.png">04-yello-app-page.png</a></td></tr>
+        <tr id="s-y2"><td>y2</td><td>Yello — FAQ “Zählerstand”</td><td class="url"><a href="https://www.yello.de/service/faq/zaehlerstand/">yello.de/service/faq/zaehlerstand/</a></td><td><a href="screens/04-yello-faq-zaehlerstand.png">04-yello-faq-zaehlerstand.png</a></td></tr>
+        <tr id="s-y3"><td>y3</td><td>Yello — no-login reading form (opened from the FAQ)</td><td class="url"><a href="https://www.yello.de/service/faq/zaehlerstand/">yello.de/service/faq/zaehlerstand/</a></td><td><a href="screens/04-yello-contact-form-reading.png">04-yello-contact-form-reading.png</a></td></tr>
+        <tr id="s-r1"><td>r1</td><td>Rabot Energy — app marketing page</td><td class="url"><a href="https://www.rabot.energy/rabot-app/">rabot.energy/rabot-app/</a></td><td><a href="screens/04-rabot-app-page.png">04-rabot-app-page.png</a></td></tr>
+        <tr id="s-r2"><td>r2</td><td>Rabot Energy — FAQ “Zählerstand mitteilen”</td><td class="url"><a href="https://www.rabot.energy/fragen-antworten/">rabot.energy/fragen-antworten/</a></td><td><a href="screens/04-rabot-faq-zaehlerstand.png">04-rabot-faq-zaehlerstand.png</a></td></tr>
+        <tr id="s-r3"><td>r3</td><td>Rabot Energy — web dashboard <span class="pill own">Own account</span></td><td class="url"><span class="muted">Logged in, no public URL</span></td><td><a href="screens/own/Rabot.energy_dashboard.png">own/Rabot.energy_dashboard.png</a></td></tr>
+        <tr id="s-z1"><td>z1</td><td>zähler. — first visit (empty)</td><td class="url"><a href="https://zaehler.gedachtgemacht.app">zaehler.gedachtgemacht.app</a></td><td><a href="screens/04-zaehler-first-screen.png">04-zaehler-first-screen.png</a></td></tr>
+        <tr id="s-z2"><td>z2</td><td>zähler. — overview with example data</td><td class="url"><a href="https://zaehler.gedachtgemacht.app">zaehler.gedachtgemacht.app</a></td><td><a href="screens/04-zaehler-example-overview.png">04-zaehler-example-overview.png</a></td></tr>
+        <tr id="s-z3"><td>z3</td><td>zähler. — reading form</td><td class="url"><a href="https://zaehler.gedachtgemacht.app">zaehler.gedachtgemacht.app</a></td><td><a href="screens/04-zaehler-reading-form.png">04-zaehler-reading-form.png</a></td></tr>
+        <tr id="s-z4"><td>z4</td><td>zähler. — plausibility warning</td><td class="url"><a href="https://zaehler.gedachtgemacht.app">zaehler.gedachtgemacht.app</a></td><td><a href="screens/04-zaehler-plausibility-warning.png">04-zaehler-plausibility-warning.png</a></td></tr>
+        <tr id="s-z5"><td>z5</td><td>zähler. — after save</td><td class="url"><a href="https://zaehler.gedachtgemacht.app">zaehler.gedachtgemacht.app</a></td><td><a href="screens/04-zaehler-after-save.png">04-zaehler-after-save.png</a></td></tr>
+        <tr id="s-w1"><td>w1</td><td>Wechselpilot — public homepage</td><td class="url"><a href="https://wechselpilot.com/">wechselpilot.com</a></td><td><a href="screens/04-wechselpilot-home.png">04-wechselpilot-home.png</a></td></tr>
+        <tr id="s-w2"><td>w2</td><td>Wechselpilot — FAQ “Wie übermittle ich meine Zählerstände richtig?”</td><td class="url"><a href="https://www.wechselpilot.com/faq/wie-uebermittle-ich-meine-zaehlerstaende-richtig/">wechselpilot.com/faq/wie-uebermittle-…</a></td><td><a href="screens/04-wechselpilot-faq-zaehlerstand.png">04-wechselpilot-faq-zaehlerstand.png</a></td></tr>
+        <tr id="s-ya1"><td>ya1</td><td>YASNO — public reading form</td><td class="url"><a href="https://yasno.ua/indicators">yasno.ua/indicators</a></td><td><a href="screens/04-yasno-indicators-form.png">04-yasno-indicators-form.png</a></td></tr>
+        <tr id="s-e1"><td>e1</td><td>E.ON — “Zählerstand” tab in Mein E.ON <span class="pill own">Own account</span></td><td class="url"><span class="muted">Logged in, no public URL</span></td><td><a href="screens/own/E.on.png">own/E.on.png</a></td></tr>
+      </tbody>
+    </table></div>
+
+    <h3>Supporting sources</h3>
+    <p class="meta">Pages we read but did not capture. “Page text” means the facts come from the text only.</p>
+    <div class="table-wrap"><table class="refs">
+      <thead><tr><th>Code</th><th>What</th><th>Link</th><th>Screen</th></tr></thead>
+      <tbody>
+        <tr id="s-y4"><td>y4</td><td>Yello — FAQ “App und Kundenportal”</td><td class="url"><a href="https://www.yello.de/service/faq/app-und-kundenportal/">yello.de/service/faq/app-und-kundenportal/</a></td><td class="muted">— page text</td></tr>
+        <tr id="s-y5"><td>y5</td><td>Yello App — App Store listing</td><td class="url"><a href="https://apps.apple.com/de/app/yello-app-dein-energie-check/id1019478181">apps.apple.com/…/id1019478181</a></td><td class="muted">— page text</td></tr>
+        <tr id="s-y6"><td>y6</td><td>Yello App — user reviews (JustUseApp)</td><td class="url"><a href="https://justuseapp.com/de/app/1019478181/yello-app-dein-energie-check/reviews">justuseapp.com/…/reviews</a></td><td class="muted">— page text</td></tr>
+        <tr id="s-r4"><td>r4</td><td>Rabot Energy — App Store listing and reviews</td><td class="url"><a href="https://apps.apple.com/de/app/rabot-energy/id1628796714?l=en-GB">apps.apple.com/…/id1628796714</a></td><td class="muted">— page text</td></tr>
+        <tr id="s-r5"><td>r5</td><td>Rabot Energy — magazine “Stromzähler ablesen”</td><td class="url"><a href="https://www.rabot.energy/magazin/stromzaehler-ablesen/">rabot.energy/magazin/stromzaehler-ablesen/</a></td><td class="muted">— page text</td></tr>
+        <tr id="s-r6"><td>r6</td><td>inexogy — Rabot app and smart meter</td><td class="url"><a href="https://www.inexogy.com/blog/rabot-energy-app/">inexogy.com/blog/rabot-energy-app/</a></td><td class="muted">— page text</td></tr>
+        <tr id="s-e2"><td>e2</td><td>E.ON — “Zählerstand online” (blocked our fetch; search snippets only)</td><td class="url"><a href="https://www.eon.de/frag-eon/themen/service/fragen/zaehlerstand-online/">eon.de/frag-eon/…/zaehlerstand-online/</a></td><td class="muted">— page text</td></tr>
+        <tr id="s-e3"><td>e3</td><td>energiemarie — E.ON Zählerstand</td><td class="url"><a href="https://energiemarie.de/stromanbieter/eon/zaehlerstand">energiemarie.de/stromanbieter/eon/zaehlerstand</a></td><td class="muted">— page text</td></tr>
+        <tr id="s-v1"><td>v1</td><td>Vattenfall — “Zählerstand ablesen”</td><td class="url"><a href="https://www.vattenfall.de/magazin-wissen/magazin/zaehlerstand-ablesen">vattenfall.de/…/zaehlerstand-ablesen</a></td><td class="muted">— page text</td></tr>
+        <tr id="s-v2"><td>v2</td><td>monsterdealz — Vattenfall login</td><td class="url"><a href="https://www.monsterdealz.de/magazin/vattenfall-login">monsterdealz.de/magazin/vattenfall-login</a></td><td class="muted">— page text</td></tr>
+        <tr id="s-z6"><td>z6</td><td>zähler. — source code and README (GitHub)</td><td class="url"><a href="https://github.com/gedachtgemacht/zaehler">github.com/gedachtgemacht/zaehler</a></td><td class="muted">— page text</td></tr>
+        <tr id="s-ap1"><td>ap1</td><td>AbschlagPilot — Akkudoktor forum post, 2 Oct 2026</td><td class="url"><a href="https://akkudoktor.net/t/eigenentwicklung-abschlagpilot-zaehlerstaende-per-ki-foto-witterungsbereinigte-abschlags-prognose-home-assistant-api/41802">akkudoktor.net/t/…/41802</a></td><td class="muted">— page text</td></tr>
+        <tr id="s-f1"><td>f1</td><td>Finanzguru — app overview</td><td class="url"><a href="https://finanzguru.de/finanzwissen/finanzguru-app">finanzguru.de/finanzwissen/finanzguru-app</a></td><td class="muted">— page text</td></tr>
+        <tr id="s-f2"><td>f2</td><td>Finanzguru — App Store listing</td><td class="url"><a href="https://apps.apple.com/de/app/finanzguru-konten-vertr%C3%A4ge/id1214803607">apps.apple.com/…/id1214803607</a></td><td class="muted">— page text</td></tr>
+        <tr id="s-f3"><td>f3</td><td>finanzwissen.de — Finanzguru test</td><td class="url"><a href="https://finanzwissen.de/erfahrungen/finanzguru">finanzwissen.de/erfahrungen/finanzguru</a></td><td class="muted">— page text</td></tr>
+        <tr id="s-w3"><td>w3</td><td>Wechselpilot — customer portal article (updated 14 Sep 2026)</td><td class="url"><a href="https://wechselpilot.com/magazin/wechselpilot-kundenportal">wechselpilot.com/magazin/wechselpilot-kundenportal</a></td><td class="muted">— page text</td></tr>
+        <tr id="s-w4"><td>w4</td><td>Wechselpilot — press release “Neues Kundenportal”</td><td class="url"><a href="https://wechselpilot.com/presse/neues-kundenportal">wechselpilot.com/presse/neues-kundenportal</a></td><td class="muted">— page text</td></tr>
+        <tr id="s-w5"><td>w5</td><td>Wechselpilot — Trustpilot reviews</td><td class="url"><a href="https://at.trustpilot.com/review/www.wechselpilot.com?page=10">trustpilot.com/review/www.wechselpilot.com</a></td><td class="muted">— page text</td></tr>
+        <tr id="s-w6"><td>w6</td><td>Stiftung Warentest — switching services test</td><td class="url"><a href="https://www.test.de/gas-und-strom-wechselservice-test-5447465-0/">test.de/gas-und-strom-wechselservice-test…</a></td><td class="muted">— page text</td></tr>
+        <tr id="s-t1"><td>t1</td><td>Tibber — support: understanding your consumption</td><td class="url"><a href="https://support.tibber.com/hc/en-us/articles/48143836792849-Understanding-your-energy-consumption">support.tibber.com/…/48143836792849</a></td><td class="muted">— page text</td></tr>
+        <tr id="s-t2"><td>t2</td><td>ComputerBase — Tibber Pulse test</td><td class="url"><a href="https://www.computerbase.de/2022-12/tibber-pulse-test-stromverbrauch-zaehler/">computerbase.de/2022-12/tibber-pulse-test…</a></td><td class="muted">— page text</td></tr>
+        <tr id="s-t3"><td>t3</td><td>ZfK — Tibber Pulse</td><td class="url"><a href="https://www.zfk.de/digitalisierung/smart-city-energy/tibber-pulse-stromtracker-preis">zfk.de/…/tibber-pulse-stromtracker-preis</a></td><td class="muted">— page text</td></tr>
+        <tr id="s-sa1"><td>sa1</td><td>störungsauskunft.de</td><td class="url"><a href="https://xn--strungsauskunft-9sb.de/">störungsauskunft.de</a></td><td class="muted">— page text</td></tr>
+        <tr id="s-sa2"><td>sa2</td><td>PC-WELT — störungsauskunft.de article</td><td class="url"><a href="https://www.pcwelt.de/article/1487211/storungsauskunft-de-wo-warum-und-wie-lange-der-strom-ausfallt.html">pcwelt.de/article/1487211</a></td><td class="muted">— page text</td></tr>
+        <tr id="s-sa3"><td>sa3</td><td>stromausfallheute.com</td><td class="url"><a href="https://stromausfallheute.com/">stromausfallheute.com</a></td><td class="muted">— page text</td></tr>
+        <tr id="s-o1"><td>o1</td><td>Octopus — How do I read my meter?</td><td class="url"><a href="https://octopus.energy/help-and-faqs/articles/how-do-i-read-my-meter/">octopus.energy/…/how-do-i-read-my-meter/</a></td><td class="muted">— page text</td></tr>
+        <tr id="s-o2"><td>o2</td><td>Octopus — Reading your bill</td><td class="url"><a href="https://octopus.energy/blog/statement-questions/">octopus.energy/blog/statement-questions/</a></td><td class="muted">— page text</td></tr>
+        <tr id="s-o3"><td>o3</td><td>Octopus app walkthrough (third party)</td><td class="url"><a href="https://switchtooctopus.co.uk/docs/the-octopus-app/app-walkthrough/">switchtooctopus.co.uk/…/app-walkthrough/</a></td><td class="muted">— page text</td></tr>
+        <tr id="s-o4"><td>o4</td><td>Octopus DE — Abschlag FAQ</td><td class="url"><a href="https://octopusenergy.de/faq/abschlag/wie-hoch-ist-mein-monatlicher-abschlag">octopusenergy.de/faq/abschlag/…</a></td><td class="muted">— page text</td></tr>
+        <tr id="s-wi1"><td>wi1</td><td>Wise — large amounts / fee comparison</td><td class="url"><a href="https://wise.com/us/large-amounts/">wise.com/us/large-amounts/</a></td><td class="muted">— page text</td></tr>
+        <tr id="s-wi2"><td>wi2</td><td>Wise — send money online</td><td class="url"><a href="https://wise.com/au/send-money/send-money-online">wise.com/au/send-money/send-money-online</a></td><td class="muted">— page text</td></tr>
+        <tr id="s-wi3"><td>wi3</td><td>Wise Help — How do I check my transfer’s status?</td><td class="url"><a href="https://wise.com/help/articles/2452305/how-can-i-check-the-status-of-my-transfer">wise.com/help/articles/2452305</a></td><td class="muted">— page text</td></tr>
+        <tr id="s-wi4"><td>wi4</td><td>Wise Help — Why does it say complete when the money hasn’t arrived?</td><td class="url"><a href="https://wise.com/help/articles/2977950/what-do-the-different-transfer-statuses-mean">wise.com/help/articles/2977950</a></td><td class="muted">— page text</td></tr>
+        <tr id="s-mz1"><td>mz1</td><td>Monzo — making bills easier to manage</td><td class="url"><a href="https://monzo.com/blog/2018/08/08/making-bills-easier-to-manage">monzo.com/blog/2018/08/08/…</a></td><td class="muted">— page text</td></tr>
+        <tr id="s-mz2"><td>mz2</td><td>Monzo — Bills Pots</td><td class="url"><a href="https://monzo.com/blog/2019/09/26/introducing-salary-sorter-and-bills-pots">monzo.com/blog/2019/09/26/…</a></td><td class="muted">— page text</td></tr>
+        <tr id="s-mz3"><td>mz3</td><td>Monzo — Bills Calendar (IE)</td><td class="url"><a href="https://monzo.com/ie/help/managing-money/help-add-bills">monzo.com/ie/help/…/help-add-bills</a></td><td class="muted">— page text</td></tr>
+        <tr id="s-ya2"><td>ya2</td><td>YASNO — how to submit readings</td><td class="url"><a href="https://yasno.ua/news/yak_peredavaty_pokazannya_za_elektroenerghiyu">yasno.ua/news/yak_peredavaty_pokazannya…</a></td><td class="muted">— page text</td></tr>
+        <tr id="s-ya3"><td>ya3</td><td>YASNO Mobile — top functions</td><td class="url"><a href="https://www.kyiv.yasno.com.ua/news/all_news/mobile_functions">kyiv.yasno.com.ua/…/mobile_functions</a></td><td class="muted">— page text</td></tr>
+        <tr id="s-ya4"><td>ya4</td><td>YASNO — outage notifications in the app</td><td class="url"><a href="https://yasno.com.ua/news/b2c_news/notifications-of-actual-power-outages-are-available-in-yasno-mobile">yasno.com.ua/news/…/notifications-of-actual-power-outages…</a></td><td class="muted">— page text</td></tr>
+        <tr id="s-ya5"><td>ya5</td><td>YASNO Mobile — App Store listing</td><td class="url"><a href="https://apps.apple.com/ua/app/yasno-mobile/id6446357858">apps.apple.com/…/id6446357858</a></td><td class="muted">— page text</td></tr>
+        <tr id="s-ya6"><td>ya6</td><td>Informator — YASNO account and app outage complaints</td><td class="url"><a href="https://kiev.informator.ua/uk/osobistiy-kabinet-ta-zastosunok-yasno-zlamalisya-kiyani-skarzhatsya-shcho-peredati-pokazniki-nemozhlivo">kiev.informator.ua/uk/osobistiy-kabinet…</a></td><td class="muted">— page text</td></tr>
+        <tr id="s-ya7"><td>ya7</td><td>studlib — banking apps no longer accept YASNO readings</td><td class="url"><a href="https://studlib.org.ua/zhyttya/bankivski-servisy-bilshe-ne-pryjmayut-pokaznyky-lichylnykiv-u-yasno-poyasnyly-kyyanam-yak-diyaty/">studlib.org.ua/zhyttya/bankivski-servisy…</a></td><td class="muted">— page text</td></tr>
+        <tr id="s-ya8"><td>ya8</td><td>yasno-outage-bot (GitHub)</td><td class="url"><a href="https://github.com/Avidei/yasno-outage-bot">github.com/Avidei/yasno-outage-bot</a></td><td class="muted">— page text</td></tr>
+        <tr id="s-ya9"><td>ya9</td><td>dazhboh widget (GitHub)</td><td class="url"><a href="https://github.com/chuuuk/dazhboh">github.com/chuuuk/dazhboh</a></td><td class="muted">— page text</td></tr>
+        <tr id="s-mb1"><td>mb1</td><td>rates.fm — paying utilities via monobank</td><td class="url"><a href="https://rates.fm/ua-uk/banks/oplata-komunalnih-poslug-cherez-monobank/">rates.fm/…/oplata-komunalnih-poslug-cherez-monobank/</a></td><td class="muted">— page text</td></tr>
+        <tr id="s-mb2"><td>mb2</td><td>minfin.com.ua — monobank review (≈2020)</td><td class="url"><a href="https://minfin.com.ua/ua/company/monobank/review/183897/">minfin.com.ua/…/review/183897/</a></td><td class="muted">— page text</td></tr>
+        <tr id="s-mb3"><td>mb3</td><td>Wikipedia — monobank</td><td class="url"><a href="https://en.wikipedia.org/wiki/Monobank">en.wikipedia.org/wiki/Monobank</a></td><td class="muted">— page text</td></tr>
+        <tr id="s-b1"><td>b1</td><td>DHL Paket — shipment tracking</td><td class="url"><a href="https://www.dhl.de/en/privatkunden/pakete-empfangen/verfolgen.html">dhl.de/en/…/verfolgen.html</a></td><td class="muted">— page text</td></tr>
+        <tr id="s-b2"><td>b2</td><td>DHL Paket — What does my shipment status mean?</td><td class="url"><a href="https://www.dhl.de/en/privatkunden/hilfe-kundenservice/sendungsverfolgung/was-bedeutet-mein-sendungsstatus.html">dhl.de/en/…/was-bedeutet-mein-sendungsstatus.html</a></td><td class="muted">— page text</td></tr>
+        <tr id="s-b3"><td>b3</td><td>IRS — Where’s My Refund?</td><td class="url"><a href="https://www.irs.gov/wheres-my-refund">irs.gov/wheres-my-refund</a></td><td class="muted">— page text</td></tr>
+        <tr id="s-b4"><td>b4</td><td>Domino’s Pizza (Domino’s Tracker reference, Wikipedia)</td><td class="url"><a href="https://en.wikipedia.org/wiki/Domino%27s_Pizza">en.wikipedia.org/wiki/Domino's_Pizza</a></td><td class="muted">— page text</td></tr>
+      </tbody>
+    </table></div>
 
     <footer>
       <p>Electro Depo · research synthesis (03–06). Full narrative: <a href="https://github.com/kazakov-anton/electricity-dashboard/blob/main/research/research.md">research.md</a>. Brief: <a href="https://github.com/kazakov-anton/electricity-dashboard/blob/main/CLAUDE.md">CLAUDE.md</a>.</p>
