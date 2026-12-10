@@ -14,12 +14,10 @@
 window.NAV_TREE = [
   { title: "Electro Depo", path: "index.html" },
   { title: "Research", path: "research/index.html", children: [
-    { title: "Synthesis (03–06)", path: "research/research.html", children: [
-      { title: "Competitors", path: "research/research.html#competitors" },
-      { title: "Benchmark", path: "research/research.html#benchmark" },
-      { title: "Patterns", path: "research/research.html#patterns" },
-      { title: "Conclusions", path: "research/research.html#conclusions" },
-      { title: "Screens", path: "research/research.html#screens" }
-    ] }
+    { title: "Competitors", path: "research/research.html#competitors" },
+    { title: "Benchmark", path: "research/research.html#benchmark" },
+    { title: "Patterns", path: "research/research.html#patterns" },
+    { title: "Conclusions", path: "research/research.html#conclusions" },
+    { title: "Screens", path: "research/research.html#screens" }
   ] }
 ];
