@@ -144,6 +144,7 @@ Research conclusions: `research/research.md` (synthesis of 03–06) and `researc
 The navigator is the left sidebar that appears on every HTML page in the repository. It is a tool for working on the project, not part of the product, so its styling stays neutral.
 
 - Wiring: the page sets its depth to the repo root on `<body data-root="…">` (`./` at the root, `../` one level down, `../../` two levels down), links `_nav/nav.css`, and loads `_nav/tree.js` and then `_nav/nav.js` at the end of `<body>`, all through that root.
+- A page with a dark design adds `data-nav-theme="dark"` to `<body>`, so the navigator is always dark on it.
 - `tree.js` lists only pages that exist. A branch appears with its first page, and nested pages (e.g. screen states) go in `children`.
 
 **Rule:** whenever a new HTML page is created, it must include the navigator and be added as an entry in `_nav/tree.js` in that same step.
