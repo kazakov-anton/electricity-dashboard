@@ -153,6 +153,72 @@
     </div>
     <p class="src">Full matrix with per-cell citations: <a href="https://github.com/kazakov-anton/electricity-dashboard/blob/main/research/notes/04-matrix.md">research/notes/04-matrix.md</a>. Caveat: desk research of public pages only; no logged-in screen seen; zähler. shots use its built-in example data and a local test reading.</p>
 
+    <h3 id="ostrom">Added competitor: Ostrom (H6, HARD) <span class="pill pub">public</span></h3>
+    <p class="muted">Added 10 Dec 2026. Source: <a href="https://www.ostrom.de/en">ostrom.de/en</a> · <a href="https://www.ostrom.de/en/app">app page</a> · <a href="https://support.ostrom.de/en/articles/15070382-step-by-step-what-can-i-do-in-the-ostrom-app">help center</a> · <a href="https://apps.apple.com/in/app/ostrom-energy-smart-green/id1566216511">App Store</a> (public screenshots). Evidence: public website/help docs + public App Store mobile screenshots. No logged-in account tested.</p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th class="axis">Axis (for Electro Depo)</th>
+            <th>Ostrom (H6) <span class="muted">· HARD · digital supplier, DE, EN/DE app</span></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="axis">1. First screen<br><span class="muted">§6.1 “One minute, one answer”</span></td>
+            <td><span class="tag-maybe">Access restricted (app).</span> Public App Store screenshots show a mobile home/usage view with consumption tracking and a prompt to keep usage updated by adding meter readings; billing/payments and device controls are separate areas. Marketing copy: “track your electricity usage, enter meter readings, manage payments…” <a href="https://www.ostrom.de/en/app">src</a> <a href="https://apps.apple.com/in/app/ostrom-energy-smart-green/id1566216511">src</a></td>
+          </tr>
+          <tr>
+            <td class="axis">2. Key task<br><span class="muted">“Submit reading → know amount due”</span></td>
+            <td>App: <strong>Home → Add meter reading</strong> (enter reading + correct date). New-contract readings only from delivery start date. If no app access, a public fallback form can be used and triggers a confirmation email. Smart-meter users usually don’t submit manually (option disappears when live/monthly operator data is received). <a href="https://support.ostrom.de/en/articles/14959199-how-do-i-submit-my-meter-reading">src</a> <a href="https://support.ostrom.de/en/articles/10941174-why-can-t-i-see-the-add-meter-reading-option-in-the-ostrom-app">src</a></td>
+          </tr>
+          <tr>
+            <td class="axis">3. “Amount due” visible at once?<br><span class="muted">§1, §5.2: what to pay, by when, status</span></td>
+            <td><span class="tag-maybe">Partly / not confirmed as “amount due”.</span> The app focuses on consumption vs. monthly payments/deposit and lets users adjust the monthly deposit (“steering clear of any end-of-year additional charges”). Invoices/payments are viewable/downloadable; SimplyDynamic has no deposit and issues a monthly invoice instead. No public evidence of a single home answer “pay X by Y, status Z”. <a href="https://support.ostrom.de/en/articles/15070382-step-by-step-what-can-i-do-in-the-ostrom-app">src</a> <a href="https://www.ostrom.de/en/app">src</a></td>
+          </tr>
+          <tr>
+            <td class="axis">4. Completion<br><span class="muted">§6.2 “Always confirm”</span></td>
+            <td><span class="tag-maybe">Partial evidence.</span> No-app web form: “You will receive a confirmation email right after.” In-app: submit/view readings is supported, but public sources show no named supplier-acceptance lifecycle (no visible <code>sent → accepted/rejected</code>). Wrong reading is corrected via chat/contact (incorrect/correct reading + date). Unusual readings may go through automatic plausibility check/manual review; users are told “You do not need to do anything.” <a href="https://support.ostrom.de/en/articles/14959199-how-do-i-submit-my-meter-reading">src</a> <a href="https://support.ostrom.de/en/articles/8140458-i-cannot-submit-my-meter-reading-what-should-i-do">src</a></td>
+          </tr>
+          <tr>
+            <td class="axis">5. Interface language<br><span class="muted">§8 EN default, DE second</span></td>
+            <td><span class="tag-yes">Good fit.</span> App/website available in <strong>English and German</strong> (App Store lists EN + DE; site has EN/DE). Strong evidence that EN is viable for the Germany expat/English-speaking segment. <a href="https://apps.apple.com/in/app/ostrom-energy-smart-green/id1566216511">src</a> <a href="https://www.ostrom.de/en">src</a></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="note">
+      <strong>Ostrom mobile-screen analysis (public App Store screenshots, EN).</strong> The public screenshots (Jul 2025 App Store set) present Ostrom as a mobile self-service energy account: (1) consumption/usage tracking with regular meter-reading updates; (2) billing management (adjust monthly deposit, view invoices/payments, change payment method); (3) smart-meter/dynamic tariff hourly consumption and pricing; (4) EV/solar/heat-pump smart-device controls; (5) CO₂ savings. For our key task, the relevant screens/flows are the <em>usage + “Add meter reading”</em> path and <em>deposit/invoice</em> management. The flow is simple, but the outcome is framed as keeping deposit aligned with usage — not as a supplier-accepted reading status plus a single “amount due by date”. <span class="muted">Sources: App Store listing description/screenshots; Ostrom help center.</span>
+    </div>
+
+    <div class="screens" aria-label="Ostrom public mobile app screenshots">
+      <figure class="shot">
+        <a class="imglink" href="./screens/07-ostrom-appstore-1-home.webp"><img src="./screens/07-ostrom-appstore-1-home.webp" alt="Ostrom app App Store screenshot: home/marketing screen" loading="lazy"></a>
+        <figcaption><strong>Ostrom — app home (App Store)</strong><span class="pill pub">public screenshot</span> <span class="muted">Public EN App Store screenshot (Jul 2025 set).</span></figcaption>
+      </figure>
+      <figure class="shot">
+        <a class="imglink" href="./screens/07-ostrom-appstore-2-usage.webp"><img src="./screens/07-ostrom-appstore-2-usage.webp" alt="Ostrom app App Store screenshot: usage tracking" loading="lazy"></a>
+        <figcaption><strong>Ostrom — usage tracking</strong><span class="pill pub">public screenshot</span> <span class="muted">Consumption vs. payments context; meter readings keep usage updated.</span></figcaption>
+      </figure>
+      <figure class="shot">
+        <a class="imglink" href="./screens/07-ostrom-appstore-3-payments.webp"><img src="./screens/07-ostrom-appstore-3-payments.webp" alt="Ostrom app App Store screenshot: payments/billing management" loading="lazy"></a>
+        <figcaption><strong>Ostrom — payments / deposit</strong><span class="pill pub">public screenshot</span> <span class="muted">Adjust monthly deposit, view invoices/payments.</span></figcaption>
+      </figure>
+      <figure class="shot">
+        <a class="imglink" href="./screens/07-ostrom-appstore-7-dynamic.webp"><img src="./screens/07-ostrom-appstore-7-dynamic.webp" alt="Ostrom app App Store screenshot: dynamic tariff / smart meter" loading="lazy"></a>
+        <figcaption><strong>Ostrom — smart meter / dynamic tariff</strong><span class="pill pub">public screenshot</span> <span class="muted">Hourly consumption/pricing for smart-meter dynamic tariff.</span></figcaption>
+      </figure>
+      <figure class="shot">
+        <a class="imglink" href="./screens/07-ostrom-appstore-4-devices.webp"><img src="./screens/07-ostrom-appstore-4-devices.webp" alt="Ostrom app App Store screenshot: smart devices" loading="lazy"></a>
+        <figcaption><strong>Ostrom — smart devices</strong><span class="pill pub">public screenshot</span> <span class="muted">EV/heat pump/solar controls (adjacent, not core reading task).</span></figcaption>
+      </figure>
+      <figure class="shot">
+        <a class="imglink" href="./screens/07-ostrom-appstore-8-co2.webp"><img src="./screens/07-ostrom-appstore-8-co2.webp" alt="Ostrom app App Store screenshot: CO2 savings" loading="lazy"></a>
+        <figcaption><strong>Ostrom — CO₂ / green energy</strong><span class="pill pub">public screenshot</span> <span class="muted">Value messaging; secondary to the billing/reading task.</span></figcaption>
+      </figure>
+    </div>
+
     <div class="grid">
       <div class="card">
         <h4><span class="n">P1</span>Common pattern: the form is small &amp; the same</h4>
@@ -171,6 +237,7 @@
     <h3>Points of differentiation (our opportunity)</h3>
     <ul class="clean">
       <li><strong>Where the money sits.</strong> <span class="muted">Only zähler. puts the forecast € on the first screen (but no “by when” / no payment status). Supplier apps hide it behind a reading/tile; Wechselpilot shows only savings. → Electro Depo can answer “how much, by when, what status” on home.</span></li>
+      <li><strong>Ostrom (added): EN/DE self-service, but deposit-centric.</strong> <span class="muted">Ostrom’s public mobile app (EN/DE) makes reading submission and deposit adjustment easy (<code>Home → Add meter reading</code>; adjust deposit; invoices). But the outcome is framed as “consumption vs. monthly deposit”, not an explicit supplier-accepted reading status or a single “amount due by date” answer. The no-app fallback form gives an email confirmation — useful, but still not an in-app acceptance lifecycle.</span></li>
       <li><strong>What a reading produces.</strong> <span class="muted">Forecast (Yello/zähler.), or a choice “bill now vs yearly settlement” (Rabot), or always an immediate bill (YASNO). → Electro Depo supports both DE billing models per contract in one product.</span></li>
       <li><strong>Who carries the reading to the supplier.</strong> <span class="muted">Suppliers own the channel; independents don’t deliver (zähler.) or are unclear (Wechselpilot). → Electro Depo combines “independent” with “delivered, with status” (direct for connected; ready-to-send confirmation for others).</span></li>
     </ul>
@@ -338,8 +405,8 @@
           </tr>
           <tr>
             <td class="axis">G5. Language default unclear</td>
-            <td>If the UI defaults to locale (German for DE browsers, English otherwise) with an explicit EN/DE switch, it serves expats without confusing the core DE audience. <span class="muted"><strong>Data unverified</strong> (no user research; assumption only).</span></td>
-            <td>Competitors (axis 5) · 04 open question #3</td>
+            <td>If the UI defaults to locale (German for DE browsers, English otherwise) with an explicit EN/DE switch, it serves expats without confusing the core DE audience. <span class="muted">Market signal: Ostrom ships a full EN/DE product/app for Germany (H6), so EN is a real segment. <strong>Still data-unverified</strong> as a preference (no user research).</span></td>
+            <td>Competitors (axis 5) · Ostrom (H6) · 04 open question #3</td>
           </tr>
           <tr>
             <td class="axis">G6. Real logged-in homes unverified</td>
@@ -360,7 +427,7 @@
     <!-- SCREENS -->
     <h2 id="screens">Screens</h2>
     <h3>Public pages</h3>
-    <p class="meta"><span class="pill pub">Public</span> Captured with Playwright, 5 Dec 2026, 1280 px. Click a thumbnail to open the full capture. These are competitors’ public/marketing/help/demo pages — not logged-in personal accounts.</p>
+    <p class="meta"><span class="pill pub">Public</span> Captured with Playwright (1280 px desktop + 390 px mobile viewport) on 5–10 Dec 2026. Click a thumbnail to open the full capture. These are competitors’ public/marketing/help/demo pages — not logged-in personal accounts. Ostrom mobile app screens below are public Apple App Store screenshots (real app UI).</p>
 
     <div class="screens">
       <figure class="shot">
@@ -419,6 +486,57 @@
         <a class="imglink" href="../research/screens/04-yasno-indicators-form.png"><img src="../research/screens/04-yasno-indicators-form.png" alt="YASNO public reading form" loading="lazy"></a>
         <figcaption><strong>YASNO — public reading form</strong>A4. No-login form (address or account no., masked account). <a href="https://yasno.ua/indicators">source</a> <a class="ref" href="#s-ya1" aria-label="Source ya1 in Resources">ya1</a></figcaption>
       </figure>
+
+      <figure class="shot">
+        <a class="imglink" href="./screens/07-ostrom-en-home-1280.png"><img src="./screens/07-ostrom-en-home-1280.png" alt="Ostrom English homepage" loading="lazy"></a>
+        <figcaption><strong>Ostrom — EN homepage</strong>H6. Public website (desktop). <a href="https://www.ostrom.de/en">source</a> <a class="ref" href="#s-o1" aria-label="Source o1 in Resources">o1</a></figcaption>
+      </figure>
+      <figure class="shot">
+        <a class="imglink" href="./screens/07-ostrom-en-app-1280.png"><img src="./screens/07-ostrom-en-app-1280.png" alt="Ostrom app page in English" loading="lazy"></a>
+        <figcaption><strong>Ostrom — EN app page</strong>H6. Public app/feature page (desktop). <a href="https://www.ostrom.de/en/app">source</a> <a class="ref" href="#s-o2" aria-label="Source o2 in Resources">o2</a></figcaption>
+      </figure>
+      <figure class="shot">
+        <a class="imglink" href="./screens/07-ostrom-en-home-mobile.png"><img src="./screens/07-ostrom-en-home-mobile.png" alt="Ostrom English homepage mobile viewport" loading="lazy"></a>
+        <figcaption><strong>Ostrom — EN homepage (mobile viewport)</strong>H6. Public website captured in mobile viewport (Playwright). <a href="https://www.ostrom.de/en">source</a> <a class="ref" href="#s-o3" aria-label="Source o3 in Resources">o3</a></figcaption>
+      </figure>
+      <figure class="shot">
+        <a class="imglink" href="./screens/07-ostrom-en-app-mobile.png"><img src="./screens/07-ostrom-en-app-mobile.png" alt="Ostrom English app page mobile viewport" loading="lazy"></a>
+        <figcaption><strong>Ostrom — EN app page (mobile viewport)</strong>H6. Public app page captured in mobile viewport (Playwright). <a href="https://www.ostrom.de/en/app">source</a> <a class="ref" href="#s-o2" aria-label="Source o2 in Resources">o2</a></figcaption>
+      </figure>
+    </div>
+
+    <h3>Ostrom mobile app (public App Store screenshots)</h3>
+    <p class="meta"><span class="pill pub">Public</span> Real Ostrom iOS app screens from the public Apple App Store listing (EN). Downloaded from Apple CDN; see App Store source. These show the actual mobile app UI (not a marketing mock-up).</p>
+
+    <div class="screens">
+      <figure class="shot">
+        <a class="imglink" href="./screens/07-ostrom-appstore-1-home.webp"><img src="./screens/07-ostrom-appstore-1-home.webp" alt="Ostrom mobile app screenshot: home" loading="lazy"></a>
+        <figcaption><strong>Ostrom app — home / overview</strong>H6. Public App Store screenshot (EN). <a href="https://apps.apple.com/in/app/ostrom-energy-smart-green/id1566216511">source</a> <a class="ref" href="#s-o4" aria-label="Source o4 in Resources">o4</a></figcaption>
+      </figure>
+      <figure class="shot">
+        <a class="imglink" href="./screens/07-ostrom-appstore-2-usage.webp"><img src="./screens/07-ostrom-appstore-2-usage.webp" alt="Ostrom mobile app screenshot: usage tracking" loading="lazy"></a>
+        <figcaption><strong>Ostrom app — usage / meter reading context</strong>H6. Public App Store screenshot (EN). <a href="https://apps.apple.com/in/app/ostrom-energy-smart-green/id1566216511">source</a> <a class="ref" href="#s-o4" aria-label="Source o4 in Resources">o4</a></figcaption>
+      </figure>
+      <figure class="shot">
+        <a class="imglink" href="./screens/07-ostrom-appstore-3-payments.webp"><img src="./screens/07-ostrom-appstore-3-payments.webp" alt="Ostrom mobile app screenshot: payments and deposit" loading="lazy"></a>
+        <figcaption><strong>Ostrom app — payments / deposit</strong>H6. Public App Store screenshot (EN). <a href="https://apps.apple.com/in/app/ostrom-energy-smart-green/id1566216511">source</a> <a class="ref" href="#s-o4" aria-label="Source o4 in Resources">o4</a></figcaption>
+      </figure>
+      <figure class="shot">
+        <a class="imglink" href="./screens/07-ostrom-appstore-7-dynamic.webp"><img src="./screens/07-ostrom-appstore-7-dynamic.webp" alt="Ostrom mobile app screenshot: dynamic tariff" loading="lazy"></a>
+        <figcaption><strong>Ostrom app — smart meter / dynamic tariff</strong>H6. Public App Store screenshot (EN). <a href="https://apps.apple.com/in/app/ostrom-energy-smart-green/id1566216511">source</a> <a class="ref" href="#s-o4" aria-label="Source o4 in Resources">o4</a></figcaption>
+      </figure>
+      <figure class="shot">
+        <a class="imglink" href="./screens/07-ostrom-appstore-5-support.webp"><img src="./screens/07-ostrom-appstore-5-support.webp" alt="Ostrom mobile app screenshot: support/chat" loading="lazy"></a>
+        <figcaption><strong>Ostrom app — support</strong>H6. Public App Store screenshot (EN). <a href="https://apps.apple.com/in/app/ostrom-energy-smart-green/id1566216511">source</a> <a class="ref" href="#s-o4" aria-label="Source o4 in Resources">o4</a></figcaption>
+      </figure>
+      <figure class="shot">
+        <a class="imglink" href="./screens/07-ostrom-appstore-6-ev.webp"><img src="./screens/07-ostrom-appstore-6-ev.webp" alt="Ostrom mobile app screenshot: EV charging" loading="lazy"></a>
+        <figcaption><strong>Ostrom app — EV / smart devices</strong>H6. Public App Store screenshot (EN). <a href="https://apps.apple.com/in/app/ostrom-energy-smart-green/id1566216511">source</a> <a class="ref" href="#s-o4" aria-label="Source o4 in Resources">o4</a></figcaption>
+      </figure>
+      <figure class="shot">
+        <a class="imglink" href="./screens/07-ostrom-appstore-page-playwright.png"><img src="./screens/07-ostrom-appstore-page-playwright.png" alt="Ostrom App Store listing page captured with Playwright" loading="lazy"></a>
+        <figcaption><strong>Ostrom — App Store listing (captured)</strong>H6. Public App Store page captured with Playwright (shows real mobile app screenshots). <a href="https://apps.apple.com/in/app/ostrom-energy-smart-green/id1566216511">source</a> <a class="ref" href="#s-o4" aria-label="Source o4 in Resources">o4</a></figcaption>
+      </figure>
     </div>
 
     <h3>Own-account captures</h3>
@@ -459,6 +577,10 @@
         <tr id="s-w2"><td>w2</td><td>Wechselpilot — FAQ “Wie übermittle ich meine Zählerstände richtig?”</td><td class="url"><a href="https://www.wechselpilot.com/faq/wie-uebermittle-ich-meine-zaehlerstaende-richtig/">wechselpilot.com/faq/wie-uebermittle-…</a></td><td><a href="screens/04-wechselpilot-faq-zaehlerstand.png">04-wechselpilot-faq-zaehlerstand.png</a></td></tr>
         <tr id="s-ya1"><td>ya1</td><td>YASNO — public reading form</td><td class="url"><a href="https://yasno.ua/indicators">yasno.ua/indicators</a></td><td><a href="screens/04-yasno-indicators-form.png">04-yasno-indicators-form.png</a></td></tr>
         <tr id="s-e1"><td>e1</td><td>E.ON — “Zählerstand” tab in Mein E.ON <span class="pill own">Own account</span></td><td class="url"><span class="muted">Logged in, no public URL</span></td><td><a href="screens/own/E.on.png">own/E.on.png</a></td></tr>
+        <tr id="s-o1"><td>o1</td><td>Ostrom — EN homepage (desktop capture)</td><td class="url"><a href="https://www.ostrom.de/en">ostrom.de/en</a></td><td><a href="screens/07-ostrom-en-home-1280.png">07-ostrom-en-home-1280.png</a></td></tr>
+        <tr id="s-o2"><td>o2</td><td>Ostrom — EN app page (desktop capture)</td><td class="url"><a href="https://www.ostrom.de/en/app">ostrom.de/en/app</a></td><td><a href="screens/07-ostrom-en-app-1280.png">07-ostrom-en-app-1280.png</a></td></tr>
+        <tr id="s-o3"><td>o3</td><td>Ostrom — EN homepage (mobile viewport capture)</td><td class="url"><a href="https://www.ostrom.de/en">ostrom.de/en</a></td><td><a href="screens/07-ostrom-en-home-mobile.png">07-ostrom-en-home-mobile.png</a></td></tr>
+        <tr id="s-o4"><td>o4</td><td>Ostrom — mobile app screens (public App Store screenshots, EN)</td><td class="url"><a href="https://apps.apple.com/in/app/ostrom-energy-smart-green/id1566216511">App Store listing</a></td><td><a href="screens/07-ostrom-appstore-1-home.webp">07-ostrom-appstore-*.webp</a></td></tr>
       </tbody>
     </table></div>
 

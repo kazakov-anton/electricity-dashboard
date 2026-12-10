@@ -64,6 +64,10 @@ Scale: **1** = missing / misleading, **2** = weak or partial, **3** = basic, **4
 
 - **A real-time, minute-by-minute progress tracker (Domino's-style) or fake live movement.** It would not work because a meter reading is not fulfilled by us in minutes: connected suppliers may take hours/days to confirm (Yello shows "Daten werden verarbeitet" for hours), and non-connected suppliers may never confirm at all. Showing granular live steps we cannot observe would create false precision and anxiety, breaking the brief's promises of "calm and trustworthy" (§7), "Always confirm" with honest statuses (§6.2), and "No silent states" / no dead ends. For Electro Depo, honest named states with a time window are better than animated progress.
 
+### Note: Ostrom (added 10 Dec 2026)
+
+Ostrom (H6, Germany, EN/DE app) confirms the same gap from a supplier-app angle: public help shows self-serve reading submission ("Home → Add meter reading") and a fallback web form that sends a confirmation email when there is no app access, plus plausibility/manual review for unusual values. But public sources do **not** show a named supplier-acceptance lifecycle for in-app readings (no visible `sent → accepted/rejected` evidence). This strengthens mechanism 1 (named, persistent status lifecycle) and mechanism 2 (plain meaning + honest time expectation), especially for the "reading saved/submitted" vs "accepted by supplier" distinction.
+
 ## Sources
 
 - [Electro Depo product brief](../../CLAUDE.md)
