@@ -32,6 +32,7 @@ Apartment and house owners and tenants aged 25–65 who want clarity and peace o
 | [`research/notes/05-benchmark.md`](./research/notes/05-benchmark.md) | Benchmark on submission-status transparency: criteria, cross-niche exemplars, MVP takeaways |
 | [`research/notes/06-patterns.md`](./research/notes/06-patterns.md) | UX patterns for the key task: five approaches, best-fit recommendation, unsuitable pattern |
 | [`research/notes/people.md`](./research/notes/people.md) | People: who uses and pays, motivation, fears, mistakes, support reasons — sourced observations from research.md, plus a list of unknowns |
+| [`personas.md`](./personas.md) | Persona registry: The Confirmer (primary), The Delegator, The Pay-per-reading customer — behaviour-based, sourced from research.md |
 | [`research/screens/`](./research/screens/) | Screen captures of competitors' public pages (`04-*.png`); `own/` is for redacted captures from our own accounts |
 
 ## Status
