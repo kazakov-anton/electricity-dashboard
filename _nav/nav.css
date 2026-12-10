@@ -22,6 +22,17 @@
   }
 }
 
+/* Dark pages opt in with <body data-nav-theme="dark"> (always dark, any OS setting). */
+body[data-nav-theme="dark"] {
+  --ednav-bg: #151714;
+  --ednav-border: #2e332d;
+  --ednav-text: #c9cdc6;
+  --ednav-muted: #8b9088;
+  --ednav-hover: #1f221e;
+  --ednav-current-bg: #262a25;
+  --ednav-current-text: #f1f2ee;
+}
+
 html.has-ednav body {
   margin-left: var(--ednav-width);
 }
