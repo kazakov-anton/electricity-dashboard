@@ -18,6 +18,7 @@ window.NAV_TREE = [
     { title: "Benchmark", path: "research/research.html#benchmark" },
     { title: "Patterns", path: "research/research.html#patterns" },
     { title: "Conclusions", path: "research/research.html#conclusions" },
-    { title: "Screens", path: "research/research.html#screens" }
+    { title: "Screens", path: "research/research.html#screens" },
+    { title: "Resources", path: "research/research.html#resources" }
   ] }
 ];
