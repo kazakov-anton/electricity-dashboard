@@ -14,6 +14,9 @@ Sources of truth for this synthesis: [03-competitors.md](./notes/03-competitors.
 
 ### Matrix (from Step 04)
 
+*Update 10 Dec 2026:* added **H6 Ostrom** to the competitor list ([03-competitors.md](./notes/03-competitors.md)) and analysed its public mobile app screens (App Store screenshots) + public help/site. Ostrom is not added as a 6th matrix column (the 5-column comparison stays stable); see the “Ostrom (H6, added 10 Dec 2026)” note below and the 03 entry.  
+
+
 Five competitors selected from the Step 03 list (all three groups represented). Selection rationale and "not chosen": [04-matrix.md §"Which five, and why"](./notes/04-matrix.md). Axis wording follows Electro Depo's brief.
 
 | # | Competitor | Group | Why in matrix (source: [04](./notes/04-matrix.md)) |
@@ -85,6 +88,20 @@ Cross-niche products benchmarked (public pages, 5 Dec 2026): Wise transfer track
   *Why not:* a meter reading is not fulfilled in minutes; connected suppliers may take hours/days to confirm (Yello "Daten werden verarbeitet" for hours — [04](./notes/04-matrix.md)) and non-connected suppliers may never confirm at all. Granular live steps we cannot observe would create false precision and anxiety, breaking "calm and trustworthy" (§7), "Always confirm" with honest statuses (§6.2), and "No silent states"/no dead ends. Honest named states with a time window are better than animated progress. (Domino's real-time tracker reference: [Wikipedia](https://en.wikipedia.org/wiki/Domino%27s_Pizza) — live UI details **data unverified**.)
 
 ---
+
+### Ostrom (H6, HARD) — added 10 Dec 2026 (public mobile app screens analysed)
+
+Sources (public): [Ostrom app page](https://www.ostrom.de/en/app), [What can I do in the Ostrom App?](https://support.ostrom.de/en/articles/15070382-step-by-step-what-can-i-do-in-the-ostrom-app), [How do I submit my meter reading?](https://support.ostrom.de/en/articles/14959199-how-do-i-submit-my-meter-reading), [Why can't I see "Add meter reading"?](https://support.ostrom.de/en/articles/10941174-why-can-t-i-see-the-add-meter-reading-option-in-the-ostrom-app), [Cannot submit my meter reading](https://support.ostrom.de/en/articles/8140458-i-cannot-submit-my-meter-reading-what-should-i-do), [App Store (EN screenshots)](https://apps.apple.com/in/app/ostrom-energy-smart-green/id1566216511). No logged-in account tested.
+
+| Axis | Ostrom (public evidence) |
+|---|---|
+| 1. First screen | **Access restricted (app).** Public screenshots/marketing show usage tracking, meter-reading entry, deposit/payment management, smart-meter dynamic pricing, smart devices. Not a verified "pay X by Y" home answer. |
+| 2. Key task | **Home → Add meter reading** (correct date). New-contract readings only from delivery start date. No-app fallback form exists and sends a confirmation email. Smart-meter users usually don't submit manually (option hidden when operator data received). |
+| 3. Amount due visible at once | **Partly / not confirmed.** Focus is consumption vs. monthly deposit/payments; user can adjust monthly deposit in app; invoices viewable/downloadable. SimplyDynamic has no deposit and issues monthly invoice. No public single "amount due by date + status" home answer. |
+| 4. Completion / status | **Partial.** No-app form confirms by email. In-app submit/view supported, but no public evidence of named supplier-acceptance lifecycle (`sent → accepted/rejected`). Wrong reading corrected via chat/contact with incorrect/correct value + date. Unusual values can trigger automatic plausibility check/manual review ("no action needed"). |
+| 5. Language | **EN + DE** app/site (App Store lists English and German). Strong signal that EN works for Germany segment. |
+
+**What this means for Electro Depo:** Ostrom is the closest German supplier-app analogue to our "self-serve reading + deposit control" flow and validates EN/DE. Its gap is the same one we target: the user can submit a reading and manage deposit, but public evidence does not show a transparent, persistent supplier-acceptance status or a single amount-due-by-date answer. The no-app form's confirmation email is a good fallback pattern; our product should go further with an in-app named status lifecycle and proof.
 
 ## PATTERNS
 

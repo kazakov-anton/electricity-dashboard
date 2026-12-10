@@ -18,6 +18,8 @@ Not chosen:
 - **Wise, Monzo:** payment benchmarks, not reading flows.
 - **Finanzguru, Tibber, Störungsauskunft.de, AbschlagPilot, monobank:** see 03 for each.
 
+**Added after the matrix (10 Dec 2026):** **H6 Ostrom** (HARD) was added to the competitor list in [`03-competitors.md`](./03-competitors.md) and its public mobile app screens were analysed (App Store screenshots + public help/site). It is **not** added as a 6th matrix column to keep the 5-column comparison stable; its evidence is summarised in 03 and in the synthesis. Key observed facts (public): EN/DE app; "Home → Add meter reading" (or fallback web form with confirmation email when no app access); manual readings hidden when smart-meter data is received; plausibility check/manual review for unusual readings; deposit can be adjusted in-app; no public evidence of a named supplier-acceptance lifecycle for in-app readings.
+
 **Own screenshots:** `research/screens/own/` exists but holds only a `.gitkeep` placeholder. There was nothing to check for personal data, and no own-account screenshots are used here.
 
 ## Matrix

@@ -6,7 +6,7 @@ Desk research, 4 Dec 2026. Scope from [`CLAUDE.md`](../../CLAUDE.md): an indepen
 - **SOFT:** a different product that solves the same core task.
 - **ASPIRATIONAL:** the best solution to the task anywhere, including outside Germany.
 
-Each group has at most five entries. "Without login" lists only what the sources confirm. Where a source was older, unclear or contradicted another, the entry says so. Everything here is desk research; nothing was tested hands-on with a real account (see "Open questions" at the end).
+Each group had at most five entries in the initial scan; H6 Ostrom was added later (10 Dec 2026) as a requested Germany-market competitor. "Without login" lists only what the sources confirm. Where a source was older, unclear or contradicted another, the entry says so. Everything here is desk research; nothing was tested hands-on with a real account (see "Open questions" at the end).
 
 ## Overview
 
@@ -83,6 +83,19 @@ Each group has at most five entries. "Without login" lists only what the sources
   - Passkey login, magic links and no tracking cookies are good defaults for a calm, trustworthy product.
 - **Without login:** a **live demo without registration**. Full accounts are invite-only during the beta.
 - Source: [Akkudoktor forum post, 2 Oct 2026](https://akkudoktor.net/t/eigenentwicklung-abschlagpilot-zaehlerstaende-per-ki-foto-witterungsbereinigte-abschlags-prognose-home-assistant-api/41802). No pricing is published.
+
+### H6. Ostrom: Ostrom app
+- **Group:** HARD (a digital German electricity supplier; app-first, English- and German-speaking customers in Germany)
+- **Why:** Ostrom is a digital green-electricity supplier in Germany with a monthly-cancellable contract and a strong self-service mobile app (iOS/Android, EN/DE). It is relevant because it targets the same Germany household audience, offers the app in English (rare in this market), and makes the key routine self-serve: submit meter readings, see monthly consumption vs. monthly payments, adjust the monthly deposit, and view/download invoices.
+- **What we can learn:**
+  - **Reading entry is simple and contextual:** "Home → Add meter reading" in the app; the app asks for the correct date and reminds users that new-contract readings are only possible from the delivery start date. A public fallback form exists when there is no app access, and users get a confirmation email after submitting via that form.
+  - **Honest "no action needed" for smart meters:** if Ostrom receives smart-meter data, manual readings are no longer needed and the "Add meter reading" option disappears; Ostrom explains that it receives a monthly reading from the metering point operator automatically.
+  - **Plausibility and error handling:** unusually high/low readings trigger an automatic plausibility check/manual review ("You do not need to do anything"). If a user cannot submit, the help explains common reasons (app not up to date, supply not started, plausibility check). Wrong readings are corrected via chat/contact with incorrect/correct value + date.
+  - **Deposit control is the "amount due" lever:** users can adjust the monthly deposit in-app (for SimplyFair/SimplyFair12/SimplyFair24/SimplyDynamic Monthly; SimplyDynamic is billed monthly with no deposit). This is a practical answer to "am I paying the right amount?" but it is deposit-centric, not a transparent "accepted by supplier" reading status.
+  - **Status transparency gap remains:** public sources confirm submit/view readings and a confirmation email for the no-app form, but no public evidence of a named supplier-acceptance lifecycle for in-app readings (e.g. sent → accepted/rejected). This is the same gap Electro Depo targets.
+  - **Bilingual EN/DE is a real differentiator:** Ostrom's product and app are explicitly available in English and German, useful evidence for our EN-default/DE-second decision.
+- **Without login:** marketing site and app feature pages (EN/DE), full help center articles, App Store / Play Store listings with public mobile screenshots. Submitting a reading normally requires the app (logged-in); a no-app web form is available via help ("No access to the app? You can also use this form…") and sends a confirmation email.
+- Sources: [Ostrom app page](https://www.ostrom.de/en/app), [Ostrom help: What can I do in the Ostrom App?](https://support.ostrom.de/en/articles/15070382-step-by-step-what-can-i-do-in-the-ostrom-app), [How do I submit my meter reading?](https://support.ostrom.de/en/articles/14959199-how-do-i-submit-my-meter-reading), [Why can't I see "Add meter reading"?](https://support.ostrom.de/en/articles/10941174-why-can-t-i-see-the-add-meter-reading-option-in-the-ostrom-app), [I cannot submit my meter reading](https://support.ostrom.de/en/articles/8140458-i-cannot-submit-my-meter-reading-what-should-i-do), [App Store listing](https://apps.apple.com/in/app/ostrom-energy-smart-green/id1566216511), [Play Store listing](https://play.google.com/store/apps/details?hl=en&id=com.ostrommobile).
 
 ---
 
