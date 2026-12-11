@@ -146,3 +146,56 @@ Each gap → hypothesis → source section(s). Facts cite the section/sources ab
 - Logged-in home/amount-due screens for Yello, Rabot, Wechselpilot, YASNO — **access restricted / not confirmed** (public descriptions only).  
 - Own-account screenshots: only the redacted E.ON and Rabot dashboard captures are used; the Rabot meter-reading capture is excluded (not redacted).  
 - Next validation (per [03](./notes/03-competitors.md)): hands-on tests of Yello/Rabot/zähler./AbschlagPilot demos; confirm whether any DE supplier shows explicit "reading accepted" status; check Störungsauskunft.de data partnership; check AbschlagPilot pricing/business model.
+
+---
+
+## Follow-up research after persona review
+
+**Date:** 11 Dec 2026. **Trigger:** question Q1 in [personas-review.md](./notes/personas-review.md): *"After German customers submit a reading, what confirmation do they get today, and what do they do when there is none?"*
+**Method:** WebFetch of public review pages only (App Store, Trustpilot), for the competitors in this file (Yello, Rabot Energy, Ostrom, Wechselpilot). No login. Review quotes are verbatim; company replies are paraphrased. Dates and stars as shown on the page.
+
+**Coverage and limits**
+- **App Store (DE), first page of reviews (10 each):** [Yello](https://apps.apple.com/de/app/yello-app-dein-energie-check/id1019478181?see-all=reviews), [Rabot Energy](https://apps.apple.com/de/app/rabot-energy/id1628796714?see-all=reviews), [Ostrom](https://apps.apple.com/de/app/ostrom-energy-smart-green/id1566216511?see-all=reviews); plus [Yello reviews on justuseapp](https://justuseapp.com/de/app/1019478181/yello-app-dein-energie-check/reviews) (30 shown).
+- **Trustpilot, search "Zählerstand", first result page (20 reviews each):** [Yello](https://de.trustpilot.com/review/yello.de?search=Z%C3%A4hlerstand), [Rabot Energy](https://de.trustpilot.com/review/rabot.energy?search=Z%C3%A4hlerstand), [Ostrom](https://de.trustpilot.com/review/ostrom.de?search=Z%C3%A4hlerstand), [Wechselpilot](https://de.trustpilot.com/review/www.wechselpilot.com?search=Z%C3%A4hlerstand). Each search has 6–7 result pages; only page 1 was read.
+- **Google Play:** not readable (the pages for `de.yellostrom.incontrol` and `de.rabot.charge` returned no review text). **data unverified**.
+- **Forums:** gutefrage.net threads returned HTTP 403; reddit.com is not accessible to the fetch tool. No forum thread was read. **data unverified**.
+- **Social media comments:** no Facebook/Instagram/X comment about reading confirmation was found. **data unverified**.
+- **Bias:** Trustpilot search results are mostly complaints (1★). They show *what happens* when the routine fails, not *how often* it fails. The overall ratings stay high (Yello iOS 4.6, Rabot iOS 4.5, Ostrom iOS 4.7 / 4,144 ratings, Wechselpilot Trustpilot 4.6).
+
+### F1. What confirmation do customers get today?
+
+| Competitor | What reviews show | Sources |
+|---|---|---|
+| Yello | A **check state exists**: a low reading is flagged "Der Verbrauch muss geprüft werden"; after the user gives a reason, "Nach 1-2 Tagen gilt der Verbrauch als bestätigt" (gamadchi, App Store, 2021/2022). Long "processing" is still reported ("stundenlang 'Daten werden verarbeitet'", 2018). Readings "werden nicht synchronisiert oder verschwinden teilweise ganz" (Some_Guy_86, justuseapp, undated). The app can refuse a reading and ask for a photo: "Die App verweigert ständig die Zählerstand Angabe. Und verlangt ein Foto als Beweis." (Peter Josten, Trustpilot, 24 Nov 2025, 1★). | App Store, justuseapp, Trustpilot |
+| Rabot Energy | Submitted readings stop showing: "werden die übermittelten Zählerstände nicht mehr angezeigt und die Übermittlung zum 1. des Monats fehlt" (juergen08st, App Store, 03.05.2025). Rejection without detail: "Zählerstände melden wird als „unplausibel“ abgelehnt." (BSEplus.de, App Store, 26.08.2024). No review describes an "accepted" message. | App Store |
+| Ostrom | The no-app form sends an **email confirmation** (company replies, paraphrased, to Andreras, Aug 2026, and OA, 4 Aug 2026). In the app, a reading can be **refused with a reason**: "Dieser Zählerstand wurde nicht Anerkannt, weil er Außerhalb der Vertragsdaten liegen würde." (Ulli Bessel, 3 Sep 2026, 4★). Another refusal was not understood: the user thought it was the time of day, the company says it was the supply start (Andreas, 10 Aug 2026, 2★). | Trustpilot |
+| Wechselpilot | Company replies now state (paraphrased, not verbatim) that readings submitted to Wechselpilot are relayed to the supplier (reply to Tom S., 9 Jul 2026) and are now passed on directly (reply to "KI user", Oct 2026). Users still report estimates after entering a reading ("meinen Zählerstand dort eingetragen. Trotzdem wurde anschließend ein deutlich zu hoher Verbrauch geschätzt.", KI user, 10 Oct 2026, 1★). | Trustpilot |
+
+**Result F1:** Some competitors show a **check or refusal state** (Yello "muss geprüft werden" → "bestätigt"; Ostrom "nicht anerkannt, weil …"; Ostrom form → email). **No review describes a persistent "accepted by the supplier" status that the user can show later.** This refines § Market pattern 3 ("Nobody shows clearly …"): the gap is narrower — *a durable, showable acceptance and proof*, not *any* confirmation.
+
+### F2. What do customers do when the confirmation is missing or the bill ignores their reading?
+
+| Behaviour | Evidence (verbatim) |
+|---|---|
+| **Make their own proof** (screenshot, email header, dated photo) | "Habe am 30.03.26 Zählerstand per App übermittelt (mit Screenshot und Datum, dass es geklappt hat)" (Svenja Eckert, Yello, 2 Apr 2026, 3★). "digitalen Sendenachweis (E-Mail-Header)" (Dietmar Hauswald, Yello, 31 Oct 2026, 1★). Rabot: a photo with meter number, reading and a dated newspaper (Wolfgang Schärf, 7 Nov 2026, 1★). |
+| **Cannot prove the submission later** | Schärf asked Rabot to prove the 9 Sep reading; "Ein Mitarbeiter wollte daraufhin von mir ein Foto mit dem Zählerstand von 08.09.2026 haben????" (Rabot, 7 Nov 2026, 1★). "Wenn du keinen zeitnahen Nachweis hast, stehst du doof da" (Jan, Wechselpilot, 12 Feb 2026, 1★). |
+| **Submit again, many times** | "schon mehr als 20 mal Zählerstand durchgeben" (Michael Ristok, Yello, 9 Jul 2026, 1★). "Wir haben bereits mehrfach die korrekten Zählerstände mitgeteilt - aber es passiert leider gar nichts." (Nadine, Rabot, Sep 2026, 1★). "2 mal Zählerstand mitgeteilt mit Fotos" (Hadi Saidi, Rabot, 29 Jun 2026, 1★). |
+| **Contact support (email, phone, chat) and escalate** | Andre Fioritto submitted in the Rabot app on 19 Oct 2026 and asked for a bill; then emailed with a deadline (21 Oct), was passed to complaints (3 Nov), and plans the Schlichtungsstelle Energie: "Noch immer keine Jahresabrechnung. Keine konkrete Erklärung. Kein verbindlicher Termin." (15 Nov 2026, 1★). "Keine Jahresrechnung obwohl der Zählerstand schon übermittelt worden ist." → contacted chat (Michael Czifra, Ostrom, 4 Aug 2026, 2★). "Ticketnummer bekommen, sonst keine Rückmeldung." (Stephan, Yello, 18 Jan 2026, 1★). |
+| **The supplier says the reading is missing** | "Es wird behauptet sie haben kein Zählerstand obwohl per Mail mitgeteilt" (Matthias Riedlinger, Yello, 21 Jun 2026, 1★). An Ostrom AI asked for "einen Zählerstand …, den ich bereits vor fast einem Jahr übermittelt habe" (Sascha Schieferdecker, 2 Oct 2026, 1★). |
+| **Cannot correct a wrong reading in the app** | "Über die App geht das nicht, weil sich der alte Zählerstand dort nicht mehr ändern lässt." (Yongjun Cai, Rabot, 1 Aug 2026, 1★). |
+
+**Result F2:** When confirmation is missing, customers (1) make their own proof, (2) resubmit, (3) contact support and escalate. The most costly failure is **not being able to prove what was submitted and when**.
+
+### F3. Other observations found while answering Q1
+
+- **Monthly self-submission exists (Confirmer behaviour):** "dass ich jeden Monat meinen Zählerstand in der App eingeben kann und sofort sehe, ob ich spare oder zu viel zahle" (Oleksii Pieshkov, Ostrom, 10 Sep 2026, 5★). "Die mindestens einmal im Monat anstehende Übermittlung des Zählerstandes … klappt problemlos." (morgenmicha, Ostrom App Store, 28.06.2025). "man kann die Zählerstände monatlich eingeben" (Dirki780, Yello, justuseapp).
+- **A wrong forecast after a flagged reading:** the Yello app flags a heat-pump user's reading every month and meanwhile warns of a four-digit back-payment (gamadchi, App Store, "Unschlüssige Prognose").
+- **Delegation is valued for low effort:** many 5★ Wechselpilot reviews: "Nur den Zählerstand eingeben und nun läuft alles." (Stefani Felsch, 1 Jul 2026), "sogar mit Erinnerung an die Übermittlung des Zählerstand." (Heidi Aschermann, 6 Apr 2026). Negative: "extrem schwer selbst auf den aktuellen Anbieter zuzugreifen, z.B. den Zählerstand direkt an den Anbieter zu melden." (Tom S., 9 Jul 2026, 3★); "Jeglicher Kontakt zum eigentlichen Versorger wird abgefangen" (Susa, 16 Jun 2026, 1★).
+- **Pay-per-reading customers exist in Germany:** "der Verbrauch monatlich abgerechnet, wenn der Zählerstand rechtzeitig übermittelt wird" (Gerhard Dittrich, Rabot, 19 Aug 2026, 5★). A Yello customer at contract end: "Am letzten Tag der Vertragslaufzeit den Zählerstand eingegeben, abends kam bereits die Rechnung" (Isabell, 31 May 2026, 5★). Share of customers: `[?]`.
+- **The entry point can be hard to find without the app:** "habe ich ein paar Minuten suchen müssen um die Seite von Ostrom zu finden, auf der man dann den Zählerstand melden kann" (B.F., 17 Nov 2026, 5★).
+
+### What Q1 does not answer
+
+- How often a submission fails, or how many customers check again: `[?]` (reviews show cases, not rates).
+- Whether a persistent "accepted" status would stop re-checking (hypothesis G1): `[?]`, not testable with reviews.
+- Google Play, forum and social-media evidence: `[?]` (not accessible, see Coverage).
