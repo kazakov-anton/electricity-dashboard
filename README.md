@@ -34,6 +34,7 @@ Apartment and house owners and tenants aged 25–65 who want clarity and peace o
 | [`research/notes/people.md`](./research/notes/people.md) | People: who uses and pays, motivation, fears, mistakes, support reasons — sourced observations from research.md, plus a list of unknowns |
 | [`personas.md`](./personas.md) | Persona registry: The Confirmer (primary), The Delegator, The Pay-per-reading customer — behaviour-based, sourced from research.md |
 | [`jtbd.md`](./jtbd.md) | Jobs to be done: main job, related jobs, emotional and social jobs, and hypotheses — each with persona and research source |
+| [`research/notes/personas-review.md`](./research/notes/personas-review.md) | Critical review of personas.md and jtbd.md: status of each statement (confirmed / hypothesis / fabricated), highest-risk assumptions, 3 research questions with where to look |
 | [`research/screens/`](./research/screens/) | Screen captures of competitors' public pages (`04-*.png`); `own/` is for redacted captures from our own accounts |
 
 ## Status
