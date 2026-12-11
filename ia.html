@@ -1,0 +1,448 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>IA — Electro Depo</title>
+  <link rel="stylesheet" href="_nav/nav.css">
+  <style>
+    :root {
+      --bg: #111210; --bg2: #181a17; --bg3: #1f221e;
+      --text: #ececea; --muted: #a3a8a0; --line: #2e332d;
+      --accent: #d7a86e; --accent2: #8fbf9a; --warn: #e3b86f;
+      --link: #9bc2ff; --bad: #e08a7a;
+      --q-bg: #2a1d1b; --q-line: #6a3a32; --q-text: #f0b4a6;
+      --h-bg: #2a2416; --h-line: #5a4a2a; --h-text: #e8cf98;
+      --c-bg: #1a2a1f; --c-line: #36503d; --c-text: #b9dbbf;
+    }
+    * { box-sizing: border-box; }
+    body { margin:0; background:var(--bg); color:var(--text); font:15px/1.65 ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif; -webkit-font-smoothing:antialiased; }
+    main { max-width: 1280px; padding: 44px 32px 88px; }
+    h1 { font-size: 30px; line-height:1.2; margin:0 0 6px; letter-spacing:-0.01em; }
+    h2 { font-size: 20px; margin: 44px 0 14px; padding-top: 18px; border-top: 1px solid var(--line); letter-spacing:-0.01em; }
+    h3 { font-size: 15px; margin: 22px 0 8px; color: var(--accent); font-weight: 650; }
+    p { margin: 0 0 12px; }
+    .lede { color: var(--muted); max-width: 860px; margin-bottom: 6px; }
+    .meta { color: var(--muted); font-size: 13px; }
+    a { color: var(--link); text-underline-offset: 2px; }
+    code { font-size: 0.92em; background: #252825; padding: 1px 5px; border-radius: 4px; color: #d9ddd7; }
+    .pill { display:inline-block; font-size:11px; font-weight:700; letter-spacing:.04em; text-transform:uppercase; padding:3px 8px; border-radius:999px; background:#2a2d28; color:var(--muted); border:1px solid var(--line); vertical-align:middle; }
+    .note { background: var(--bg2); border: 1px solid var(--line); border-left: 3px solid var(--accent); padding: 12px 14px; border-radius: 6px; color: var(--muted); margin: 14px 0 18px; font-size: 14px; }
+    .note strong { color: var(--text); }
+
+    /* Tree */
+    .tree-wrap { display:grid; grid-template-columns: minmax(280px, 420px) minmax(0,1fr); gap: 18px; margin: 14px 0; align-items:start; }
+    .tree-card, .detail-card { background: var(--bg2); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; }
+    .tree-card h3, .detail-card h3 { margin-top: 0; }
+    .tree { list-style: none; margin: 0; padding: 0; font-size: 14px; }
+    .tree ul { list-style: none; margin: 4px 0 0 14px; padding: 0 0 0 14px; border-left: 1px solid #3a3f38; }
+    .tree li { margin: 8px 0; position: relative; }
+    .tree .node { display:flex; flex-wrap:wrap; gap: 6px 10px; align-items:baseline; }
+    .tree .screen { color: var(--text); font-weight: 600; }
+    .tree .file { color: #8fb4e8; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; }
+    .tree .jobs { color: var(--muted); font-size: 12px; }
+    .tag { display:inline-block; font-size:10px; font-weight:700; letter-spacing:.03em; padding:1px 7px; border-radius:999px; border:1px solid; vertical-align:middle; }
+    .tag-main { color:#f2d9b0; background:#3a2c18; border-color:#6a5432; }
+    .tag-global { color:#b9dbbf; background:#1a2a1f; border-color:#36503d; }
+    .tag-context { color:#a9c4f0; background:#1b2233; border-color:#34466a; }
+    .tag-deep { color:#e8cf98; background:#2a2416; border-color:#5a4a2a; }
+    .tag-orphan { color:var(--q-text); background:var(--q-bg); border-color:var(--q-line); }
+    .legend { display:flex; flex-wrap:wrap; gap:10px 16px; margin: 8px 0 0; font-size: 12px; color: var(--muted); }
+
+    /* Screen table */
+    .table-wrap { overflow-x:auto; margin: 14px 0 10px; border:1px solid var(--line); border-radius: 10px; background: var(--bg2); }
+    table { width:100%; border-collapse: collapse; font-size: 13px; line-height: 1.55; min-width: 860px; }
+    th, td { padding: 10px 12px; vertical-align: top; border-bottom: 1px solid var(--line); border-right: 1px solid #262926; }
+    th:last-child, td:last-child { border-right: 0; }
+    tr:last-child td { border-bottom: 0; }
+    th { text-align:left; font-size: 12px; color: var(--muted); font-weight: 650; background: #1b1e1a; }
+    td { color: #d7dad5; }
+    .muted { color: var(--muted); }
+    .orphan-row td { background: #1a1414; color: #d8c8c6; }
+    .orphan-row .file { color: #f0b4a6; }
+    .orphan-col { background: #1a1414 !important; color: #8a7a78; }
+    .orphan-head { background: #2a1d1b !important; color: #f0b4a6 !important; border-bottom-color: #6a3a32 !important; }
+    .ok { color: #b9dbbf; font-weight: 700; }
+    .dim { color: #555a54; }
+
+    /* Flows */
+    .flow-block { background: var(--bg2); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; margin: 16px 0; }
+    .flow-block h3 { margin-top: 0; }
+    .flow-meta { font-size: 13px; color: var(--muted); margin-bottom: 10px; }
+    .mermaid { background: #0f100f; border: 1px solid #262926; border-radius: 10px; padding: 12px; overflow-x: auto; }
+    .mermaid svg { max-width: 100%; height: auto; }
+    .flow-note { font-size: 13px; color: var(--muted); margin-top: 10px; }
+
+    footer { margin-top: 40px; padding-top: 16px; border-top: 1px solid var(--line); color: var(--muted); font-size: 13px; }
+    @media (max-width: 980px) { .tree-wrap { grid-template-columns: 1fr; } }
+    @media (max-width: 700px) { main { padding: 28px 16px 64px; } h1 { font-size: 26px; } }
+  </style>
+</head>
+<body data-root="./" data-nav-theme="dark">
+  <main>
+    <p class="meta"><span class="pill">IA preview</span> &nbsp;11 Dec 2026 · assembled from sitemap.md + flows.md</p>
+    <h1>Electro Depo — information architecture</h1>
+    <p class="lede">A preview of the product structure: which screens exist, which jobs each screen serves, how users move through the key flows, and where the tracing matrix shows gaps. Sources: <a href="https://github.com/kazakov-anton/electricity-dashboard/blob/main/sitemap.md">sitemap.md</a> and <a href="https://github.com/kazakov-anton/electricity-dashboard/blob/main/flows.md">flows.md</a>.</p>
+
+    <div class="note">
+      <strong>Scope.</strong> MVP screens only in the active structure. Orphan screens/jobs found during tracing are shown as defects (highlighted) and resolved by delete/defer decisions in sitemap.md. Sign-in is pre-product access outside the sitemap.
+    </div>
+
+    <h2 id="structure">Sitemap / job map</h2>
+    <p class="meta">Screen tree with the jobs each screen serves (from sitemap.md). Priority order follows JTBD: P1 J2/E1/E3, P2 J0, P3 J3, P4 J1, P5 J4/E2, P6 J5/E4.</p>
+
+    <div class="tree-wrap">
+      <div class="tree-card">
+        <h3>Screen tree</h3>
+        <ul class="tree">
+          <li>
+            <div class="node">
+              <span class="tag tag-main">main</span>
+              <span class="screen">Home — what to do now and how much</span>
+              <span class="file">home.html</span>
+            </div>
+            <div class="jobs">Jobs: J0, J1, J2, J3, J4, J5, E1, E2, E3, E4 (primary routine + status + result)</div>
+            <ul>
+              <li>
+                <div class="node"><span class="tag tag-context">contextual</span><span class="screen">Reading (detail, status, proof, fix)</span><span class="file">reading.html</span></div>
+                <div class="jobs">Jobs: J2, J3, E1, E3</div>
+              </li>
+              <li>
+                <div class="node"><span class="tag tag-global">global</span><span class="screen">Reading history</span><span class="file">readings.html</span></div>
+                <div class="jobs">Jobs: J2, E1 (proof/history)</div>
+                <ul>
+                  <li>
+                    <div class="node"><span class="tag tag-context">contextual</span><span class="screen">Reading (opened from history)</span><span class="file">reading.html</span></div>
+                    <div class="jobs">Jobs: J2, J3, E1, E3</div>
+                  </li>
+                </ul>
+              </li>
+              <li>
+                <div class="node"><span class="tag tag-global">global*</span><span class="screen">Forecast (Abschlag contract)</span><span class="file">forecast.html</span></div>
+                <div class="jobs">Jobs: J0, J4, E2 (*Money nav target for Abschlag)</div>
+              </li>
+              <li>
+                <div class="node"><span class="tag tag-global">global/contextual</span><span class="screen">Bill (monthly bill or yearly settlement)</span><span class="file">bill.html</span></div>
+                <div class="jobs">Jobs: J0, J5, E4 (*Money nav target for monthly-bill)</div>
+              </li>
+              <li>
+                <div class="node"><span class="tag tag-deep">deep</span><span class="screen">Contract and meter</span><span class="file">contract.html</span></div>
+                <div class="jobs">Jobs: J0, J1, J2, J3 (setup, identifiers, meter/tariff)</div>
+              </li>
+            </ul>
+          </li>
+        </ul>
+        <div class="legend">
+          <span><span class="tag tag-main">main</span> first screen / routine</span>
+          <span><span class="tag tag-global">global</span> nav item</span>
+          <span><span class="tag tag-context">contextual</span> opened from context</span>
+          <span><span class="tag tag-deep">deep</span> rare/setup</span>
+        </div>
+      </div>
+
+      <div class="detail-card">
+        <h3>Structure notes</h3>
+        <table style="min-width:0;">
+          <thead><tr><th>Item</th><th>Decision</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Global nav</strong></td><td>Home (<code>home.html</code>), Readings (<code>readings.html</code>), Money (<code>forecast.html</code> or <code>bill.html</code> by billing model). Contract is deep/account area.</td></tr>
+            <tr><td><strong>Main job path</strong></td><td>J0 is 1 click in the usual case (due window open, plausible value, connected supplier): type value → Send → see status + amount/forecast.</td></tr>
+            <tr><td><strong>Not a separate screen</strong></td><td>Reading submission is a panel/state on <code>home.html</code>. Payment is a panel/state on <code>bill.html</code>.</td></tr>
+            <tr><td><strong>Pre-product access</strong></td><td>Sign-in/auth happens before <code>home.html</code>; outside sitemap (orphan removed).</td></tr>
+            <tr><td><strong>Deferred / orphans</strong></td><td><code>bills.html</code> deleted (no job). <code>login.html</code> removed from product sitemap. H1/H2 deferred to backlog.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <h2 id="flows">User flows (Mermaid)</h2>
+    <p class="meta">Flows are ordered by priority. Every screen node uses a screen from sitemap.md. No dead ends; unresolved external cases return to a visible status/screen.</p>
+
+    <div class="flow-block" id="flow-j2">
+      <h3>P1 / J2 — Be sure the supplier received and accepted the reading, and be able to prove it</h3>
+      <div class="flow-meta">MVP core #1. Screens: <code>home.html</code>, <code>readings.html</code>, <code>reading.html</code>. Also serves E1/E3.</div>
+      <pre class="mermaid">
+flowchart TD
+    S([Need to know or prove a reading]) --> E{"Why now?"}
+    E -->|check the status| H["Home — main — home.html"]
+    E -->|bill ignores my reading| RH["Reading history — readings.html"]
+
+    H --> H1{"Last reading status?"}
+    H1 -->|Accepted| RD
+    H1 -->|Marked as submitted by you| RD
+    H1 -->|Rejected| J3(["Continue in flow J3"])
+    H1 -->|Sent to supplier| W{"Past the expected time?"}
+    W -->|no| W1("Status: Sent, answer expected by date")
+    W1 --> X1(["Closed for now: user knows when to look again"]):::success
+    W -->|yes| W2("Notice: no answer yet, what you can do")
+    W2 --> RD
+
+    RH --> RH0("Loading readings"):::loading
+    RH0 --> RH1{"Readings loaded?"}
+    RH1 -->|no| RH2("Error: could not load. Retry"):::error
+    RH2 --> RH0
+    RH1 -->|yes| RH3{"Any readings for this meter?"}
+    RH3 -->|no| RH4(["Empty: no readings yet. Nothing to prove"]):::empty
+    RH3 -->|yes| RH5{"Reading for that date found?"}
+    RH5 -->|no| NF("No record in Electro Depo: show guidance to check supplier channel"):::error
+    NF --> RH
+    RH5 -->|yes| RD["Reading — reading.html"]
+
+    RD --> P1("Open the submission confirmation")
+    P1 --> P2("Loading: creating the PDF"):::loading
+    P2 --> P3{"PDF created?"}
+    P3 -->|no| P4("Error: show the details on screen to copy"):::error
+    P4 --> P5
+    P3 -->|yes| P5("Proof: values, reading date, time sent, meter and contract numbers, status")
+    P5 --> D{"Status is Accepted?"}
+    D -->|yes| OK(["Job closed: accepted, proof saved"]):::success
+    D -->|no| D1{"Send proof to the supplier?"}
+    D1 -->|yes| D2("Pre-filled email with the proof")
+    D2 --> D3{"Email sent?"}
+    D3 -->|no| D4("Error: download the PDF and send it yourself"):::error
+    D4 --> OK2
+    D3 -->|yes| OK2(["Job closed: proof sent, wait for the supplier"]):::success
+    D1 -->|no| KEEP("Keep proof saved in Electro Depo; return to Reading")
+    KEEP --> RD
+
+    classDef loading fill:#1b2233,stroke:#34466a,color:#a9c4f0
+    classDef empty fill:#262a25,stroke:#4a4f48,color:#c9cdc6
+    classDef error fill:#2a1d1b,stroke:#6a3a32,color:#f0b4a6
+    classDef success fill:#1a2a1f,stroke:#36503d,color:#b9dbbf
+      </pre>
+      <div class="flow-note">No dead end: missing record shows guidance and returns to history; unsent proof stays saved and returns to Reading.</div>
+    </div>
+
+    <div class="flow-block" id="flow-j0">
+      <h3>P2 / J0 — Hand over the reading and know at once what I owe</h3>
+      <div class="flow-meta">Main job. Screens: <code>home.html</code>, <code>contract.html</code>, <code>forecast.html</code>. Connects to J2/J3 when unresolved.</div>
+      <pre class="mermaid">
+flowchart TD
+    S([Monthly reading is due, signed in]) --> H["Home — main — home.html"]
+    H --> H0("Loading account data"):::loading
+    H0 --> H1{"Data loaded?"}
+    H1 -->|no| H2("Error: could not load. Retry"):::error
+    H2 --> H0
+    H1 -->|yes| C{"Contract set up?"}
+    C -->|no| C1("Empty: no contract yet"):::empty
+    C1 --> CT["Contract and meter — contract.html"]
+    CT --> CT1("Add supplier, identifiers, meter, tariff")
+    CT1 --> CT2{"Contract saved?"}
+    CT2 -->|no| CT3("Error: field missing or invalid"):::error
+    CT3 --> CT1
+    CT2 -->|yes| H
+    C -->|yes| W{"Due window open?"}
+    W -->|yes| F("Reading field is open on the home card")
+    W -->|no| W1("Click: Submit reading")
+    W1 --> F
+    F --> T("Type the value")
+    T --> P{"Plausible value?"}
+    P -->|no| P1("Warning: Needs your check")
+    P1 --> P2{"Is the value correct?"}
+    P2 -->|no, fix it| T
+    P2 -->|yes| SND
+    P -->|yes| SND("Click: Send")
+    SND --> K{"Supplier connected?"}
+
+    K -->|yes| K1("Loading: sending to supplier"):::loading
+    K1 --> K2{"Supplier service reachable?"}
+    K2 -->|no| K3("Error: not sent. Reading is Saved, retry later"):::error
+    K3 --> K4{"Try again now?"}
+    K4 -->|yes| K1
+    K4 -->|no, later| SAVED("Saved on home. Retry when ready")
+    SAVED --> H
+    K2 -->|yes| K5("Status: Sent to supplier")
+
+    K -->|no| N1("Status: Confirmation ready")
+    N1 --> N2("Send the pre-filled email or download the PDF")
+    N2 --> N3{"Email or PDF created?"}
+    N3 -->|no| N4("Error: copy the identifiers by hand"):::error
+    N4 --> N5
+    N3 -->|yes| N5{"User marks as submitted?"}
+    N5 -->|no, later| READY("Stays Confirmation ready on home")
+    READY --> H
+    N5 -->|yes| N6("Status: Marked as submitted by you, not confirmed by the supplier")
+
+    K5 --> R0
+    N6 --> R0("Loading: calculating consumption and forecast"):::loading
+    R0 --> R1{"Forecast calculated?"}
+    R1 -->|no| R2("Forecast not updated: reading under check"):::error
+    R2 --> R3
+    R1 -->|yes| R3("Result on home: status, consumption, next Abschlag, year-end forecast")
+    R3 --> R4{"Abschlag still enough?"}
+    R4 -->|no| R5("Suggestion: adjust the Abschlag")
+    R5 --> R6{"Open the forecast?"}
+    R6 -->|yes| FC["Forecast — forecast.html"]
+    FC --> R7
+    R6 -->|no| R7
+    R4 -->|yes| R7{"Supplier answer?"}
+    R7 -->|Accepted| OK(["Job closed: Accepted, amount known"]):::success
+    R7 -->|Rejected| J3(["Continue in flow J3"])
+    R7 -->|no answer yet| WT("Status stays Sent, with expected time")
+    R7 -->|non-connected| OK2(["Job closed: submitted by you, amount known"]):::success
+    WT --> WT1{"Answer within expected time?"}
+    WT1 -->|yes| R7
+    WT1 -->|no| J2(["Continue in flow J2"])
+
+    classDef loading fill:#1b2233,stroke:#34466a,color:#a9c4f0
+    classDef empty fill:#262a25,stroke:#4a4f48,color:#c9cdc6
+    classDef error fill:#2a1d1b,stroke:#6a3a32,color:#f0b4a6
+    classDef success fill:#1a2a1f,stroke:#36503d,color:#b9dbbf
+      </pre>
+      <div class="flow-note">No dead end: send failure keeps reading Saved with retry; non-connected confirmation can remain ready and be completed later.</div>
+    </div>
+
+    <div class="flow-block" id="flow-j3">
+      <h3>P3 / J3 — Understand a refusal and what to do next</h3>
+      <div class="flow-meta">MVP core #3. Screens: <code>home.html</code>, <code>reading.html</code>, <code>contract.html</code>. Triggered by a rejected reading.</div>
+      <pre class="mermaid">
+flowchart TD
+    S([Reading is Rejected]) --> H["Home — main — home.html"]
+    H --> H1("Home card: Rejected, with a short reason")
+    H1 --> RD["Reading — reading.html"]
+    RD --> R0{"Did the supplier give a reason?"}
+    R0 -->|no| N1("Notice: the supplier gave no reason")
+    N1 --> N2("Offer: send the proof and contact the supplier")
+    N2 --> N3("Keep status visible; user can return when supplier responds")
+    N3 --> H
+    R0 -->|yes| R1{"Which reason?"}
+
+    R1 -->|implausible value| V1("Show the value, the last reading and the check that failed")
+    V1 --> V2{"Was the value wrong?"}
+    V2 -->|yes| V3("Correct the value")
+    V2 -->|no| V4("Confirm the value, optional meter photo")
+    V3 --> SND
+    V4 --> SND
+
+    R1 -->|date outside the contract| D1["Contract and meter — contract.html"]
+    D1 --> D2("Check the delivery start and end dates")
+    D2 --> D3{"Dates correct?"}
+    D3 -->|no| D4("Fix the contract dates")
+    D4 --> D5{"Saved?"}
+    D5 -->|no| D6("Error: invalid date"):::error
+    D6 --> D4
+    D5 -->|yes| D7
+    D3 -->|yes| D7("Change the reading date")
+    D7 --> SND
+
+    R1 -->|meter was replaced| M1["Contract and meter — contract.html"]
+    M1 --> M2("Record the meter change: new Zählernummer, start reading")
+    M2 --> M3("Enter the reading for the new meter")
+    M3 --> SND
+
+    SND("Send again") --> L("Loading: sending to supplier"):::loading
+    L --> L1{"Supplier service reachable?"}
+    L1 -->|no| L2("Error: not sent, saved, retry later"):::error
+    L2 --> SND
+    L1 -->|yes| A{"Supplier answer?"}
+    A -->|Accepted| OK(["Job closed: Accepted"]):::success
+    A -->|Rejected again| A1{"Second refusal?"}
+    A1 -->|no| RD
+    A1 -->|yes| A2("Stop the loop: send the proof and contact the supplier")
+    A2 --> A3("Status stays Rejected with proof/sent record")
+    A3 --> RD
+
+    classDef loading fill:#1b2233,stroke:#34466a,color:#a9c4f0
+    classDef error fill:#2a1d1b,stroke:#6a3a32,color:#f0b4a6
+    classDef success fill:#1a2a1f,stroke:#36503d,color:#b9dbbf
+      </pre>
+      <div class="flow-note">No dead end: no-reason and second-refusal cases keep status/proof visible and route back to Home/Reading.</div>
+    </div>
+
+    <h2 id="matrix">Tracing matrix</h2>
+    <p class="meta">Jobs (rows) × screens (columns). <code>x</code> = screen is actually involved in completing the job. Orphan columns/rows are highlighted as defects; the MVP matrix below resolves them.</p>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Priority</th>
+            <th>Job</th>
+            <th>home.html</th>
+            <th>reading.html</th>
+            <th>readings.html</th>
+            <th>forecast.html</th>
+            <th>bill.html</th>
+            <th class="orphan-head">bills.html (orphan)</th>
+            <th>contract.html</th>
+            <th class="orphan-head">login.html (orphan)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>P1</td><td><strong>J2</strong> Accepted/proof</td><td class="ok">x</td><td class="ok">x</td><td class="ok">x</td><td class="dim"></td><td class="dim"></td><td class="orphan-col"></td><td class="ok">x</td><td class="orphan-col"></td></tr>
+          <tr><td>P1</td><td><strong>E1</strong> Feel sure reading is done</td><td class="ok">x</td><td class="ok">x</td><td class="ok">x</td><td class="dim"></td><td class="dim"></td><td class="orphan-col"></td><td class="dim"></td><td class="orphan-col"></td></tr>
+          <tr><td>P1</td><td><strong>E3</strong> Trust service acting for me</td><td class="ok">x</td><td class="ok">x</td><td class="dim"></td><td class="dim"></td><td class="dim"></td><td class="orphan-col"></td><td class="dim"></td><td class="orphan-col"></td></tr>
+          <tr><td>P2</td><td><strong>J0</strong> Hand over reading, know what I owe</td><td class="ok">x</td><td class="dim"></td><td class="dim"></td><td class="ok">x</td><td class="ok">x</td><td class="orphan-col"></td><td class="ok">x</td><td class="orphan-col"></td></tr>
+          <tr><td>P3</td><td><strong>J3</strong> Understand refusal / next step</td><td class="ok">x</td><td class="ok">x</td><td class="dim"></td><td class="dim"></td><td class="dim"></td><td class="orphan-col"></td><td class="ok">x</td><td class="orphan-col"></td></tr>
+          <tr><td>P4</td><td><strong>J1</strong> Record correct value first time</td><td class="ok">x</td><td class="dim"></td><td class="dim"></td><td class="dim"></td><td class="dim"></td><td class="orphan-col"></td><td class="ok">x</td><td class="orphan-col"></td></tr>
+          <tr><td>P5</td><td><strong>J4</strong> Advance covers real use</td><td class="ok">x</td><td class="dim"></td><td class="dim"></td><td class="ok">x</td><td class="dim"></td><td class="orphan-col"></td><td class="dim"></td><td class="orphan-col"></td></tr>
+          <tr><td>P5</td><td><strong>E2</strong> In control before settlement</td><td class="ok">x</td><td class="dim"></td><td class="dim"></td><td class="ok">x</td><td class="dim"></td><td class="orphan-col"></td><td class="dim"></td><td class="orphan-col"></td></tr>
+          <tr><td>P6</td><td><strong>J5</strong> Pay bill at once and on time</td><td class="ok">x</td><td class="dim"></td><td class="dim"></td><td class="dim"></td><td class="ok">x</td><td class="orphan-col"></td><td class="dim"></td><td class="orphan-col"></td></tr>
+          <tr><td>P6</td><td><strong>E4</strong> Believe promised bill date</td><td class="ok">x</td><td class="dim"></td><td class="dim"></td><td class="dim"></td><td class="ok">x</td><td class="orphan-col"></td><td class="dim"></td><td class="orphan-col"></td></tr>
+          <tr class="orphan-row"><td>Backlog</td><td><strong>H1</strong> Manage parent's/second home <span class="tag tag-orphan">orphan job</span></td><td class="dim"></td><td class="dim"></td><td class="dim"></td><td class="dim"></td><td class="dim"></td><td class="orphan-col"></td><td class="dim"></td><td class="orphan-col"></td></tr>
+          <tr class="orphan-row"><td>Backlog</td><td><strong>H2</strong> Show household reading/payment done <span class="tag tag-orphan">orphan job</span></td><td class="dim"></td><td class="dim"></td><td class="dim"></td><td class="dim"></td><td class="dim"></td><td class="orphan-col"></td><td class="dim"></td><td class="orphan-col"></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="tree-wrap">
+      <div class="detail-card">
+        <h3>Orphan screens (empty columns) — defects</h3>
+        <table style="min-width:0;">
+          <thead><tr><th>Screen</th><th>Action</th><th>Result</th></tr></thead>
+          <tbody>
+            <tr class="orphan-row"><td><code>bills.html</code></td><td>Delete from MVP registry</td><td>Removed. No JTBD asks for bills/payments list; revisit only with evidence.</td></tr>
+            <tr class="orphan-row"><td><code>login.html</code></td><td>Delete from product sitemap</td><td>Removed from sitemap; kept as pre-product access/implementation concern.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="detail-card">
+        <h3>Orphan jobs (empty rows) — defects</h3>
+        <table style="min-width:0;">
+          <thead><tr><th>Job</th><th>Action</th><th>Result</th></tr></thead>
+          <tbody>
+            <tr class="orphan-row"><td><strong>H1</strong> Parent/second home</td><td>Defer to backlog</td><td>No MVP screen. Data model keeps multi-contract/home possibility (brief §2/§5.4).</td></tr>
+            <tr class="orphan-row"><td><strong>H2</strong> Show household done</td><td>Defer + link to existing proof</td><td>No new MVP screen. MVP proof via J2 on <code>home.html</code>/<code>reading.html</code>/<code>readings.html</code>; sharing post-MVP.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <h3 id="matrix-resolved">MVP matrix after resolution (no orphans)</h3>
+    <div class="table-wrap">
+      <table style="min-width:760px;">
+        <thead>
+          <tr>
+            <th>Priority</th><th>Job</th><th>home</th><th>reading</th><th>readings</th><th>forecast</th><th>bill</th><th>contract</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>P1</td><td>J2 / E1 / E3</td><td class="ok">x</td><td class="ok">x</td><td class="ok">x / x / </td><td class="dim"></td><td class="dim"></td><td class="ok">J2 only</td></tr>
+          <tr><td>P2</td><td>J0</td><td class="ok">x</td><td class="dim"></td><td class="dim"></td><td class="ok">x</td><td class="ok">x</td><td class="ok">x</td></tr>
+          <tr><td>P3</td><td>J3</td><td class="ok">x</td><td class="ok">x</td><td class="dim"></td><td class="dim"></td><td class="dim"></td><td class="ok">x</td></tr>
+          <tr><td>P4</td><td>J1</td><td class="ok">x</td><td class="dim"></td><td class="dim"></td><td class="dim"></td><td class="dim"></td><td class="ok">x</td></tr>
+          <tr><td>P5</td><td>J4 / E2</td><td class="ok">x</td><td class="dim"></td><td class="dim"></td><td class="ok">x</td><td class="dim"></td><td class="dim"></td></tr>
+          <tr><td>P6</td><td>J5 / E4</td><td class="ok">x</td><td class="dim"></td><td class="dim"></td><td class="dim"></td><td class="ok">x</td><td class="dim"></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="meta">Result: no empty rows and no empty columns in the MVP matrix. MVP screens: <code>home.html</code>, <code>reading.html</code>, <code>readings.html</code>, <code>forecast.html</code>, <code>bill.html</code>, <code>contract.html</code>. Deferred: H1, H2.</p>
+
+    <footer>
+      <p>Electro Depo IA preview. Built from <a href="https://github.com/kazakov-anton/electricity-dashboard/blob/main/sitemap.md">sitemap.md</a> and <a href="https://github.com/kazakov-anton/electricity-dashboard/blob/main/flows.md">flows.md</a>. See also <a href="personas.html">Personas &amp; JTBD</a> and <a href="research/research.html">Research synthesis</a>.</p>
+    </footer>
+  </main>
+
+  <script src="_nav/tree.js"></script>
+  <script src="_nav/nav.js"></script>
+  <script type="module">
+    import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
+    mermaid.initialize({
+      startOnLoad: true,
+      theme: 'dark',
+      securityLevel: 'strict',
+      flowchart: { curve: 'basis', htmlLabels: true }
+    });
+  </script>
+</body>
+</html>

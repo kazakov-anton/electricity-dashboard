@@ -70,21 +70,17 @@ These objects have **no job in the main list** of `jtbd.md`. They stay out of th
 | **Readings** | Reading history (all readings per meter, each with its status and proof) | `readings.html` | [J2](jtbd.md#related-jobs-on-the-path-to-the-main-job) "be able to prove what I sent and when … settle any dispute later" | **P**, S1 |
 | **Money** | Forecast (year-end refund or back-payment, Abschlag paid so far, recommended Abschlag and the change, calculation breakdown) | `forecast.html` | [J4](jtbd.md#related-jobs-on-the-path-to-the-main-job) does the advance cover real use; [E2](jtbd.md#emotional-jobs) feel in control before the settlement | **P** |
 | **Money** | Bill (one monthly bill or yearly settlement: line items, total, due date, payment status, pay panel) | `bill.html` | [J5](jtbd.md#related-jobs-on-the-path-to-the-main-job) pay at once and on time; [J0](jtbd.md#main-job) know what I owe (monthly-bill model); [E4](jtbd.md#emotional-jobs) believe the bill date | S2; **P** (yearly settlement) |
-| **Money** | Bills and payments (list of past bills, Abschlag payments and payments) | `bills.html` | **[ORPHAN]** — no job asks for a list of past bills or payments; payment history and receipts are a removal candidate in jtbd.md | — |
 | **Contract** | Contract and meter (supplier and connection type, Kundennummer, Vertragskonto, Zählernummer, meter type and zones, tariff, billing model, Abschlag, delivery start, reading window; add a contract, record a meter change) | `contract.html` | [J1](jtbd.md#related-jobs-on-the-path-to-the-main-job) the meter type and zones define a correct reading; [J0](jtbd.md#main-job) billing model and tariff define what I owe; [J2](jtbd.md#related-jobs-on-the-path-to-the-main-job) identifiers for the confirmation | **P**, S1, S2 |
-| **Access** | Sign in | `login.html` | **[ORPHAN]** — no job; needed only to reach the account | — |
 
 ### Hierarchy
 
 ```
-login.html                [ORPHAN]
 home.html                 MAIN — reading panel lives here
 ├── reading.html          (from the last-reading status on home, or from the history)
 ├── readings.html
 │   └── reading.html
 ├── forecast.html         Abschlag contract only
 ├── bill.html             monthly-bill contract, or yearly settlement
-├── bills.html            [ORPHAN]
 └── contract.html
 ```
 
@@ -100,18 +96,17 @@ These are states of the screens above. Wireframes draw them inside the screen fi
 
 | File | States |
 |---|---|
-| `home.html` | No contract yet (empty → leads to `contract.html`) · Reading due · Reading panel open · Plausibility warning `Needs your check` · Sending · Result after sending (status, consumption, effect on the amount due or forecast) · Nothing due (all done) · Loading · Error |
-| `reading.html` | One state per Meter reading status (see Entities): `Saved`, `Sent to supplier`, `Accepted`, `Rejected — reason and fix`, `Confirmation ready`, `Marked as submitted by you`; `Under check by supplier` `[?]`; Correcting (before acceptance) · Loading · Error |
+| `home.html` | No contract yet (empty → leads to `contract.html`) · Reading due · Reading panel open · Plausibility warning `Needs your check` · Sending · Send failed / `Saved` not sent (retry now or later) · Result after sending (status, consumption, effect on the amount due or forecast) · `Sent to supplier` (expected answer time / no answer yet) · `Confirmation ready` (not marked submitted) · Nothing due (all done) · Loading · Error |
+| `reading.html` | One state per Meter reading status (see Entities): `Saved`, `Sent to supplier`, `Accepted`, `Rejected — reason and fix`, `Rejected — no reason from supplier` (show honest notice + proof/contact action), `Confirmation ready`, `Marked as submitted by you`; `Under check by supplier` `[?]`; Correcting (before acceptance) · Proof/confirmation view (PDF/email) · Proof creation loading · Proof/PDF error (show details to copy) · Loading · Error |
 | `readings.html` | Empty (no readings) · List · Loading · Error |
 | `forecast.html` | `Refund expected` · `Back-payment expected` · `Not updated: reading under check` · Abschlag change sent (success) · Loading · Error |
 | `bill.html` | `Due` · `Covered by direct debit` · `Paid` · `Overdue` · Pay panel open (method choice; bank transfer with IBAN, Verwendungszweck, GiroCode) · Payment done (success) · Payment failed `[?]` · `Expected (not issued yet)` `[?]` · Loading · Error |
-| `contract.html` | Empty (add the first contract) · View · Edit · Record a meter change · Contract `Not started yet` / `Active` / `Ended` · Saved (success) · Error |
-| `login.html` | Default · Wrong credentials (error) · Loading |
+| `contract.html` | Empty (add the first contract) · View · Edit · Record a meter change · Contract `Not started yet` / `Active` / `Ended` · Saved (success) · Field/validation error · Error |
+
+**Pre-product access (outside registry):** sign-in/authentication happens before `home.html`; it is not a product screen in this sitemap.
 
 ### Open questions
 
-- **`bills.html` [ORPHAN]:** remove, or find a job for it. S2 pays a bill after each reading, but no source shows that people look back at past bills.
-- **`login.html` [ORPHAN]:** a technical need, not a job. Keep it as a technical screen, or treat sign-in as outside the product sitemap.
 - **Language switch (H4, hypothesis):** a control in the page header, not a screen.
 - **Several homes (H1, post-MVP):** no screen now. The `contract.html` data must allow more than one contract per user (brief §2).
 
@@ -136,8 +131,6 @@ These are states of the screens above. Wireframes draw them inside the screen fi
 
 **Not in global navigation:**
 - `contract.html`: deep (see screen types). Setting up the contract and recording a meter change are rare. It sits in the account area at the bottom of the sidebar and behind the account button in the mobile header.
-- `bills.html` **[ORPHAN]**: not linked until a job needs it.
-- `login.html` **[ORPHAN]**: before sign-in, outside the navigation.
 - No 4th or 5th item. More items would only fill the bar; no other job needs a fixed entry point.
 
 ### 2. Depth: clicks from the home screen to the main job
@@ -177,8 +170,6 @@ These are states of the screens above. Wireframes draw them inside the screen fi
 | `bill.html` | **global** for a monthly-bill contract; **contextual** for the yearly settlement | "Money" (monthly bill); from "what to pay" on home or from a settlement notice (Abschlag contract) |
 | `reading.html` | **contextual** | From the last-reading status on home, from a row in `readings.html`, or from the result after sending |
 | `contract.html` | **deep** | Account area of the sidebar / account button in the mobile header; also from the empty state on home (no contract yet) |
-| `bills.html` | **deep** · **[ORPHAN]** | Not linked until a job needs it |
-| `login.html` | outside the navigation · **[ORPHAN]** | Before sign-in |
 
 ### Toggle (switch between instances)
 
@@ -189,3 +180,59 @@ These are states of the screens above. Wireframes draw them inside the screen fi
   - Desktop: at the top of the sidebar, above "Home".
   - Mobile: in the header of the home screen.
   - It sets the context for Home, Readings and Money together. It is hidden while the user has only one contract.
+
+## Tracing
+
+Tracking matrix. Rows = all jobs from `jtbd.md` (main, related, emotional, social), ordered by priority (MVP core first, then table stakes, then supporting emotional jobs, then deferred). Columns = all screens from the screen registry (before orphan resolution). `x` = the screen is actually involved in completing the job.
+
+Priority basis (from `jtbd.md` conclusion): **J2 > J0 > J3** (MVP core gap), **J1/J4** (table stakes), **J5** (Pay-per-reading / due bill), emotional jobs served by these (E1→J2, E3→J2/J3 honesty, E2→J4, E4→J5).
+
+| Priority | Job | `home.html` | `reading.html` | `readings.html` | `forecast.html` | `bill.html` | `bills.html` | `contract.html` | `login.html` |
+|---|---|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
+| P1 | **J2** Be sure received/accepted + be able to prove what I sent and when (related, MVP core) | x | x | x |  |  |  | x |  |
+| P1 | **E1** Feel sure that the reading is done (emotional, served by J2) | x | x | x |  |  |  |  |  |
+| P1 | **E3** Trust the service that acts for me (emotional, served by J2/J3 honesty) | x | x |  |  |  |  |  |  |
+| P2 | **J0** Hand over the reading and know at once what I owe (main) | x |  |  | x | x |  | x |  |
+| P3 | **J3** Understand a refusal and what to do next (related, MVP core) | x | x |  |  |  |  | x |  |
+| P4 | **J1** Record the correct value the first time (related, table stakes) | x |  |  |  |  |  | x |  |
+| P5 | **J4** Know if the monthly advance covers real use (related, table stakes) | x |  |  | x |  |  |  |  |
+| P5 | **E2** Feel in control of costs before the settlement (emotional, served by J4) | x |  |  | x |  |  |  |  |
+| P6 | **J5** Pay the period's bill at once and on time (related) | x |  |  |  | x |  |  |  |
+| P6 | **E4** Believe the promised bill date (emotional, served by J5) | x |  |  |  | x |  |  |  |
+| Backlog | **H1** Manage a parent's or second home (social, hypothesis) |  |  |  |  |  |  |  |  |
+| Backlog | **H2** Show the household that reading/payment is done (social, hypothesis) |  |  |  |  |  |  |  |  |
+
+### Orphan screens (empty columns) — defects
+
+| Screen | Why it exists now | Action | Result |
+|---|---|---|---|
+| `bills.html` (Bills and payments) | Listed in brief §5.2 as "Payment history and receipts", but no JTBD job asks for a list of past bills/payments (jtbd.md marks this a removal candidate). | **Delete the screen** from the MVP screen registry. | Removed from registry, hierarchy, navigation, states, and matrix. Revisit only if user research confirms a job for payment history/receipts. |
+| `login.html` (Sign in) | Technical access before account use; no JTBD job. | **Delete the screen** from the product sitemap (treat as pre-product access outside sitemap). | Removed from registry, hierarchy, navigation, states, and matrix; auth remains an implementation concern, not a product screen. |
+
+### Orphan jobs (empty rows) — defects
+
+| Job | Gap | Action | Result |
+|---|---|---|---|
+| **H1** Manage a parent's or second home (social, hypothesis) | No screen supports multiple households/contracts. | **Defer to backlog** (post-MVP). | No MVP screen added. Keep data model ready for several contracts/homes per user (brief §2, contract entity note). Revisit when H1 is validated; add a contract-switcher/home context when evidence exists. |
+| **H2** Show the household that reading/payment is done (social, hypothesis) | No dedicated sharing screen; proof exists only as the user's own status/confirmation. | **Defer to backlog**; **link to existing screen** for the MVP proof. | No new MVP screen added. MVP uses existing proof on `home.html` (status), `reading.html` (confirmation/status), and `readings.html` (history/proof) for J2; account sharing stays post-MVP (brief §5.4). Revisit when H2 has evidence. |
+
+### Resolution (MVP matrix after actions)
+
+Orphan screens are removed (deleted). Orphan jobs are deferred to backlog (not in MVP scope) and tracked as gaps; H2's nearest existing proof is already covered by J2 screens.
+
+| Priority | Job | `home.html` | `reading.html` | `readings.html` | `forecast.html` | `bill.html` | `contract.html` |
+|---|---|:---:|:---:|:---:|:---:|:---:|:---:|
+| P1 | **J2** Be sure received/accepted + be able to prove what I sent and when (related, MVP core) | x | x | x |  |  | x |
+| P1 | **E1** Feel sure that the reading is done (emotional, served by J2) | x | x | x |  |  |  |
+| P1 | **E3** Trust the service that acts for me (emotional, served by J2/J3 honesty) | x | x |  |  |  |  |
+| P2 | **J0** Hand over the reading and know at once what I owe (main) | x |  |  | x | x | x |
+| P3 | **J3** Understand a refusal and what to do next (related, MVP core) | x | x |  |  |  | x |
+| P4 | **J1** Record the correct value the first time (related, table stakes) | x |  |  |  |  | x |
+| P5 | **J4** Know if the monthly advance covers real use (related, table stakes) | x |  |  | x |  |  |
+| P5 | **E2** Feel in control of costs before the settlement (emotional, served by J4) | x |  |  | x |  |  |
+| P6 | **J5** Pay the period's bill at once and on time (related) | x |  |  |  | x |  |
+| P6 | **E4** Believe the promised bill date (emotional, served by J5) | x |  |  |  | x |  |
+
+- **No empty rows and no empty columns** in the MVP matrix (after resolving defects).
+- **MVP screens after resolution:** `home.html`, `reading.html`, `readings.html`, `forecast.html`, `bill.html`, `contract.html`.
+- **Deferred jobs (backlog, outside MVP matrix):** H1, H2.

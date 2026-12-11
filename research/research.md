@@ -151,6 +151,11 @@ Each gap → hypothesis → source section(s). Facts cite the section/sources ab
 
 ## Follow-up research after persona review
 
+### IA gap note (11 Dec 2026)
+- While assembling `sitemap.md` + `flows.md` into `ia.html`, tracing showed two orphan screens (`bills.html`, `login.html`) and two orphan backlog jobs (H1, H2). Actions recorded in `sitemap.md`: delete orphan screens from MVP registry (login kept as pre-product access), defer H1/H2. No new product screen was required.
+- Data gap remains: no user evidence for payment-history/receipts need (`bills.html` candidate) and no evidence for multi-home/sharing jobs (H1/H2). Keep as hypotheses until validated.
+
+
 **Date:** 11 Dec 2026. **Trigger:** question Q1 in [personas-review.md](./notes/personas-review.md): *"After German customers submit a reading, what confirmation do they get today, and what do they do when there is none?"*
 **Method:** WebFetch of public review pages only (App Store, Trustpilot), for the competitors in this file (Yello, Rabot Energy, Ostrom, Wechselpilot). No login. Review quotes are verbatim; company replies are paraphrased. Dates and stars as shown on the page.
 
