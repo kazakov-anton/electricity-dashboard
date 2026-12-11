@@ -1,5 +1,7 @@
 # User flows
 
+Interactive diagram: [`flows.html`](flows.html) (happy path in green; click a step to focus incoming/outgoing connections).
+
 **Date:** 11 Dec 2026.
 **Input:** [`jtbd.md`](jtbd.md) (jobs), [`personas.md`](personas.md) (primary persona and context), [`sitemap.md`](sitemap.md) (screen names, files, states, navigation).
 **Rule:** every screen node uses a screen name and file from the [screen registry](sitemap.md#screen-registry). No new screens were needed for these flows.

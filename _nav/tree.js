@@ -26,5 +26,6 @@ window.NAV_TREE = [
     { title: "Jobs", path: "personas.html#jobs" },
     { title: "JTBD matrix", path: "personas.html#matrix" },
     { title: "MVP core", path: "personas.html#mvp" }
-  ] }
+  ] },
+  { title: "Flows", path: "flows.html" }
 ];
