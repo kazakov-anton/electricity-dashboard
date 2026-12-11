@@ -10,19 +10,25 @@
 - **Sources.** Each section names the part of `research.md` it comes from (§ …), the original link or screenshot, and the people.md observation (O…).
 - **`[?]` and hypotheses.** `research.md` has no interviews or surveys. When a section has no direct evidence, it shows `[?]` and is written as a **hypothesis** to test.
 - **Key aspect for the audience (brief §2):** **"clarity and peace of mind"**. The trust-trigger sections are about this aspect. For the key task (brief §1), the question that matters most is "Was my reading accepted?"
+- **Name and age are mock persona profile values** for the prototype (within the brief's 25–65 Germany audience). They are not from research; real demographic data is still `[?]`.
 
 | Persona | Role | Behaviour in one line |
 |---|---|---|
-| **The Confirmer** | **Primary** | Submits the reading in the supplier's app or portal every month, pays a fixed Abschlag, and wants proof that the reading arrived. |
-| **The Delegator** | Secondary | Gives the meter and supplier routine to a third-party service and expects that service to send readings to the supplier. |
-| **The Pay-per-reading customer** | Secondary | Gets a bill after each reading and pays it right away. |
+| **Lena Fischer (34) — The Confirmer** | **Primary** | Submits the reading in the supplier's app or portal every month, pays a fixed Abschlag, and wants proof that the reading arrived. |
+| **Thomas Berger (52) — The Delegator** | Secondary | Gives the meter and supplier routine to a third-party service and expects that service to send readings to the supplier. |
+| **Mira Schumann (29) — The Pay-per-reading customer** | Secondary | Gets a bill after each reading and pays it right away. |
 
 ---
 
-## Persona 1: The Confirmer (primary)
+## Persona 1: Lena Fischer, 34 — The Confirmer (primary)
+
+### Profile
+- **Name:** Lena Fischer
+- **Age:** 34
+- **Role:** Primary persona
 
 ### Context
-A household customer on an **Abschlag + yearly settlement** contract. They enter the reading themselves in a supplier app or web portal (Yello, Rabot Energy) or in an independent tracker (zähler.). The Abschlag is debited automatically. The reading is the only regular action they take.
+A household customer on an **Abschlag + yearly settlement** contract. She enters the reading herself in a supplier app or web portal (Yello, Rabot Energy) or in an independent tracker (zähler.). The Abschlag is debited automatically. The reading is the only regular action she takes.
 - **Sources:**
   - Yello app "Zählerstand mitteilen" and Rabot monthly manual reading: research.md § Matrix, axis 2 "Key task" ([Yello FAQ](https://www.yello.de/service/faq/app-und-kundenportal/), [Rabot FAQ](https://www.rabot.energy/fragen-antworten/), [04-rabot-faq-zaehlerstand.png](research/screens/04-rabot-faq-zaehlerstand.png)).
   - Abschlag debited in the first week of the month: § Matrix, axis 3 "Amount due" ([Rabot FAQ](https://www.rabot.energy/fragen-antworten/)).
@@ -73,10 +79,15 @@ Yello app review, quoted in research.md § Matrix, axis 4 and § Market pattern 
 
 ---
 
-## Persona 2: The Delegator (secondary)
+## Persona 2: Thomas Berger, 52 — The Delegator (secondary)
+
+### Profile
+- **Name:** Thomas Berger
+- **Age:** 52
+- **Role:** Secondary persona
 
 ### Context
-A customer who uses a switching service (Wechselpilot) to handle suppliers for them. The service collects their readings across suppliers and handles supplier emails. They pay the service a fee.
+A customer who uses a switching service (Wechselpilot) to handle suppliers for him. The service collects his readings across suppliers and handles supplier emails. He pays the service a fee.
 - **Sources:**
   - § Matrix, selection table ("collects readings from the user across suppliers").
   - § Matrix, axis 1 "First screen": supplier emails handled, spam blocked ([portal article](https://wechselpilot.com/magazin/wechselpilot-kundenportal), [press release](https://wechselpilot.com/presse/neues-kundenportal), [04-wechselpilot-home.png](research/screens/04-wechselpilot-home.png)).
@@ -117,10 +128,15 @@ A customer who uses a switching service (Wechselpilot) to handle suppliers for t
 
 ---
 
-## Persona 3: The Pay-per-reading customer (secondary)
+## Persona 3: Mira Schumann, 29 — The Pay-per-reading customer (secondary)
+
+### Profile
+- **Name:** Mira Schumann
+- **Age:** 29
+- **Role:** Secondary persona
 
 ### Context
-A customer whose reading produces a bill for the actual consumption of that period. They pay the bill right away. In Germany, Rabot Energy offers this as a choice ("direkt abrechnen") during submission, with a monthly invoice by email. The fullest example of the loop comes from YASNO (Ukraine), where an on-time reading creates a bill at once.
+A customer whose reading produces a bill for the actual consumption of that period. She pays the bill right away. In Germany, Rabot Energy offers this as a choice ("direkt abrechnen") during submission, with a monthly invoice by email. The fullest example of the loop comes from YASNO (Ukraine), where an on-time reading creates a bill at once.
 - **Sources:**
   - § Matrix, axis 4 "Completion" ([Rabot FAQ](https://www.rabot.energy/fragen-antworten/), [YASNO how-to](https://yasno.ua/news/yak_peredavaty_pokazannya_za_elektroenerghiyu)).
   - § Differentiation 2.
@@ -162,19 +178,19 @@ A customer whose reading produces a bill for the actual consumption of that peri
 
 ---
 
-## Why The Confirmer is the primary persona
+## Why The Confirmer (Lena Fischer, 34) is the primary persona
 
-1. **It is the persona that does the key task.** The key task is "submit a meter reading → know the amount due" (brief §1). The Confirmer enters the reading in the app and waits for the result. The Delegator gives this task to someone else.
+1. **It is the persona that does the key task.** The key task is "submit a meter reading → know the amount due" (brief §1). The Confirmer (Lena) enters the reading in the app and waits for the result. The Delegator (Thomas) gives this task to someone else.
 2. **It has the strongest direct evidence.** It is the only persona with a verbatim review quote (Yello). Its pain points come from reviews of two German apps (Yello, Rabot), not only from company pages.
-3. **It is the main German model.** Abschlag + yearly settlement is "the usual German model" (brief §3). The evidence for The Pay-per-reading customer is mostly from Ukraine.
+3. **It is the main German model.** Abschlag + yearly settlement is "the usual German model" (brief §3). The evidence for The Pay-per-reading customer (Mira) is mostly from Ukraine.
 4. **Its main pain is the market gap that we target.** "Was my reading accepted?" is the gap that no competitor closes (research.md § Market pattern 3, § Conclusions G1). Electro Depo's answer is the status lifecycle in brief §5.1.
 
 **How the secondary personas affect the design:**
-- **The Delegator:** Electro Depo must say honestly who delivers the reading to a non-connected supplier ("submitted by you, not confirmed by the supplier", research.md § Patterns, Pattern E note).
-- **The Pay-per-reading customer:** The design must support the monthly-bill model in brief §3 (bill per reading, pay at once).
+- **The Delegator (Thomas Berger, 52):** Electro Depo must say honestly who delivers the reading to a non-connected supplier ("submitted by you, not confirmed by the supplier", research.md § Patterns, Pattern E note).
+- **The Pay-per-reading customer (Mira Schumann, 29):** The design must support the monthly-bill model in brief §3 (bill per reading, pay at once).
 
 ## Open gaps for all personas
-- Age, household and device use: `[?]` (not used for segmentation).
+- Real age/household/device demographics: `[?]` (mock ages above are prototype profile values only; not used for segmentation).
 - Share of each persona in the German market: `[?]`.
 - Whether The Confirmer checks again after submitting, and how often: `[?]`.
 - Real support reasons and their volume: `[?]` (people.md, "What we do NOT know").
