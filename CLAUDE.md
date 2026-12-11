@@ -143,7 +143,7 @@ README.md           summary + index of artifacts
 
 ## 12. Navigator
 
-Research conclusions: `research/research.md` (synthesis of 03–06) and `research/research.html`.
+Research conclusions: `research/research.md` (synthesis of 03–06) and `research/research.html`. Screen map: `sitemap.md`. User routes: `flows.md` (interactive: `flows.html`). IA preview: `ia.html`.
 
 
 The navigator is the left sidebar that appears on every HTML page in the repository. It is a tool for working on the project, not part of the product, so its styling stays neutral.

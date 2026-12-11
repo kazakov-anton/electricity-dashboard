@@ -35,9 +35,10 @@ Apartment and house owners and tenants aged 25–65 who want clarity and peace o
 | [`personas.md`](./personas.md) | Persona registry (primary: Lena Fischer / The Confirmer), secondary personas, behaviour-based and sourced |
 | [`jtbd.md`](./jtbd.md) | Jobs to be done + JTBD matrix |
 | [Personas & JTBD (HTML)](https://kazakov-anton.github.io/electricity-dashboard/personas.html) · [`personas.html`](./personas.html) | Personas, jobs and matrix (dark page) |
-| [`sitemap.md`](./sitemap.md) | Screen registry, entities, navigation |
+| [`sitemap.md`](./sitemap.md) | Screen registry, entities, navigation, tracing matrix |
 | [`flows.md`](./flows.md) | User flows for J0/J2/J3 (markdown) |
 | [User flows (HTML)](https://kazakov-anton.github.io/electricity-dashboard/flows.html) · [`flows.html`](./flows.html) | Interactive flow diagram (happy path in green; click a step to focus connections) |
+| [IA preview (HTML)](https://kazakov-anton.github.io/electricity-dashboard/ia.html) · [`ia.html`](./ia.html) | Sitemap/job map + Mermaid flows + tracing matrix (orphans highlighted) |
 | [`research/notes/personas-review.md`](./research/notes/personas-review.md) | Critical review of personas.md and jtbd.md: evidence status, risks, research questions |
 | [`research/screens/`](./research/screens/) | Screen captures of competitors' public pages (`04-*.png`); `own/` is for redacted captures from our own accounts |
 
