@@ -26,6 +26,8 @@ Users can:
 - Owners and tenants of apartments and private houses in Germany, aged **25–65**.
 - Some manage accounts for their parents or a holiday home (multi-account is post-MVP, but the data model must allow several homes per user from day one).
 - Top priorities: **clarity and peace of mind**. They are not energy experts and don't want to become one.
+- **Primary persona: The Confirmer.** Submits the reading in the supplier app every month, pays a fixed Abschlag, and wants proof that the reading arrived. Secondary: The Delegator, The Pay-per-reading customer. See [`personas.md`](personas.md) (registry) and [`personas.html`](personas.html).
+- **Main job (J0):** "When my monthly meter reading is due, I want to hand over the reading and know at once what I owe, so that this month's electricity is settled and I can stop thinking about it." MVP core jobs: J2 (reading accepted, with proof), J0, J3 (understand a refusal). See [`jtbd.md`](jtbd.md).
 
 ## 3. Market: Germany
 
@@ -131,6 +133,9 @@ _nav/nav.css        navigator styles (neutral tooling, not product UI)
 research/           research artifacts
 research/notes/     research write-ups, numbered by step (03-competitors.md, …)
 research/screens/   screen research (references, captures)
+personas.md         persona registry (primary: The Confirmer)
+jtbd.md             jobs to be done + JTBD matrix
+personas.html       personas, jobs and matrix as one dark page
 .nojekyll           lets Pages serve _nav/
 CLAUDE.md           this brief
 README.md           summary + index of artifacts

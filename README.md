@@ -31,6 +31,11 @@ Apartment and house owners and tenants aged 25–65 who want clarity and peace o
 | [`research/notes/04-matrix.md`](./research/notes/04-matrix.md) | Competitor matrix: five competitors compared on first screen, key task, amount due, completion and language |
 | [`research/notes/05-benchmark.md`](./research/notes/05-benchmark.md) | Benchmark on submission-status transparency: criteria, cross-niche exemplars, MVP takeaways |
 | [`research/notes/06-patterns.md`](./research/notes/06-patterns.md) | UX patterns for the key task: five approaches, best-fit recommendation, unsuitable pattern |
+| [`personas.md`](./personas.md) | Persona registry (primary: Lena Fischer / The Confirmer) |
+| [`jtbd.md`](./jtbd.md) | Jobs to be done + JTBD matrix |
+| [Personas & JTBD (HTML)](https://kazakov-anton.github.io/electricity-dashboard/personas.html) · [`personas.html`](./personas.html) | Personas, jobs and matrix (dark page) |
+| [`sitemap.md`](./sitemap.md) | Screen registry, entities, navigation |
+| [`flows.md`](./flows.md) | User flows for J0/J2/J3 |
 | [`research/screens/`](./research/screens/) | Screen captures of competitors' public pages (`04-*.png`); `own/` is for redacted captures from our own accounts |
 
 ## Status
