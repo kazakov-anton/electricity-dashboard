@@ -1,6 +1,6 @@
 # Sitemap
 
-**Registry** for screen names (see CLAUDE.md §13). Screens and navigation are **not defined yet**. This file now holds only the entity inventory that the screens will be built on.
+**Registry** for screen names and screen files (see CLAUDE.md §13). Wireframes use only the files listed in **Screens**; they do not add new ones. The **Entities** section is the inventory the screens are built on.
 **Date:** 11 Dec 2026.
 **Input:** [`jtbd.md`](jtbd.md) (jobs J0–J5, E1–E4, hypotheses H1–H5), [`personas.md`](personas.md), [`research/research.md`](research/research.md) (including § Follow-up research after persona review), and the brief ([`CLAUDE.md`](CLAUDE.md)).
 
@@ -49,4 +49,69 @@ These objects have **no job in the main list** of `jtbd.md`. They stay out of th
 
 - **Statuses to reuse:** the Meter reading statuses are the core of J2, J3 and E1 (the MVP core in `jtbd.md`). Bill and Abschlag share one set of payment statuses (brief §5.2).
 - **Open questions:** whether connected suppliers report `Under check by supplier`, and the Payment statuses. Both are `[?]`.
-- **Not done yet:** screens, navigation and screen names. This file will hold them when a lesson needs them.
+
+## Screens
+
+**Draft, 11 Dec 2026.** Derived from what people want to do (the jobs in `jtbd.md`) and from the entities above, **not** from the structure of competitor products in `research.md`.
+
+**Decisions**
+- **No role selection at sign-in and no sections by company department.** All three personas are households that do the same routine; the difference is the contract's billing model, which changes the *content* of a screen, not the screen set.
+- **Submitting a reading is not a separate screen.** It is a panel on the main screen (research.md § Patterns, Pattern A: enter the reading in place, the same screen shows the result). The result after sending is a **state** of the main screen.
+- **Paying is not a separate screen.** It is a panel on `bill.html`; "Payment done" is a state of that screen.
+- **Depth is minimal:** one level of screens, plus one detail screen (`reading.html`). More levels come in Step 03.
+- **Personas:** **P** = The Confirmer (primary). **S1** = The Delegator, **S2** = The Pay-per-reading customer (secondary). See [`personas.md`](personas.md).
+
+### Screen registry
+
+| Group | Screen | File | Job | Personas |
+|---|---|---|---|---|
+| **Overview** | **Home — main** (what to do now and how much: reading due window, last reading and its status, what to pay, by when, and its status; the reading panel) | `home.html` | [J0](jtbd.md#main-job) hand over the reading and know at once what I owe; [J2](jtbd.md#related-jobs-on-the-path-to-the-main-job) status of the last reading; [E1](jtbd.md#emotional-jobs) | **P**, S1, S2 |
+| **Readings** | Reading (one reading: status lifecycle, rejection reason and fix, correction before acceptance, submission confirmation as proof: PDF, pre-filled email, "Mark as submitted") | `reading.html` | [J2](jtbd.md#related-jobs-on-the-path-to-the-main-job) accepted, with proof; [J3](jtbd.md#related-jobs-on-the-path-to-the-main-job) understand a refusal; [E1](jtbd.md#emotional-jobs); [E3](jtbd.md#emotional-jobs) honest "submitted by you, not confirmed" | **P**, S1, S2 |
+| **Readings** | Reading history (all readings per meter, each with its status and proof) | `readings.html` | [J2](jtbd.md#related-jobs-on-the-path-to-the-main-job) "be able to prove what I sent and when … settle any dispute later" | **P**, S1 |
+| **Money** | Forecast (year-end refund or back-payment, Abschlag paid so far, recommended Abschlag and the change, calculation breakdown) | `forecast.html` | [J4](jtbd.md#related-jobs-on-the-path-to-the-main-job) does the advance cover real use; [E2](jtbd.md#emotional-jobs) feel in control before the settlement | **P** |
+| **Money** | Bill (one monthly bill or yearly settlement: line items, total, due date, payment status, pay panel) | `bill.html` | [J5](jtbd.md#related-jobs-on-the-path-to-the-main-job) pay at once and on time; [J0](jtbd.md#main-job) know what I owe (monthly-bill model); [E4](jtbd.md#emotional-jobs) believe the bill date | S2; **P** (yearly settlement) |
+| **Money** | Bills and payments (list of past bills, Abschlag payments and payments) | `bills.html` | **[ORPHAN]** — no job asks for a list of past bills or payments; payment history and receipts are a removal candidate in jtbd.md | — |
+| **Contract** | Contract and meter (supplier and connection type, Kundennummer, Vertragskonto, Zählernummer, meter type and zones, tariff, billing model, Abschlag, delivery start, reading window; add a contract, record a meter change) | `contract.html` | [J1](jtbd.md#related-jobs-on-the-path-to-the-main-job) the meter type and zones define a correct reading; [J0](jtbd.md#main-job) billing model and tariff define what I owe; [J2](jtbd.md#related-jobs-on-the-path-to-the-main-job) identifiers for the confirmation | **P**, S1, S2 |
+| **Access** | Sign in | `login.html` | **[ORPHAN]** — no job; needed only to reach the account | — |
+
+### Hierarchy
+
+```
+login.html                [ORPHAN]
+home.html                 MAIN — reading panel lives here
+├── reading.html          (from the last-reading status on home, or from the history)
+├── readings.html
+│   └── reading.html
+├── forecast.html         Abschlag contract only
+├── bill.html             monthly-bill contract, or yearly settlement
+├── bills.html            [ORPHAN]
+└── contract.html
+```
+
+### Screens by persona
+
+- **Primary — The Confirmer (P):** `home.html` (main), `reading.html`, `readings.html`, `forecast.html`, `contract.html`; `bill.html` only for the yearly settlement.
+- **Secondary — The Delegator (S1):** `home.html`, `reading.html` (the honest "submitted by you" status matters most), `readings.html` (proof), `contract.html`.
+- **Secondary — The Pay-per-reading customer (S2):** `home.html`, `reading.html`, `bill.html` (pay after each reading), `contract.html`. No `forecast.html`: a monthly-bill contract has no Abschlag.
+
+### States (not screens)
+
+These are states of the screens above. Wireframes draw them inside the screen file; they do not get their own files.
+
+| File | States |
+|---|---|
+| `home.html` | No contract yet (empty → leads to `contract.html`) · Reading due · Reading panel open · Plausibility warning `Needs your check` · Sending · Result after sending (status, consumption, effect on the amount due or forecast) · Nothing due (all done) · Loading · Error |
+| `reading.html` | One state per Meter reading status (see Entities): `Saved`, `Sent to supplier`, `Accepted`, `Rejected — reason and fix`, `Confirmation ready`, `Marked as submitted by you`; `Under check by supplier` `[?]`; Correcting (before acceptance) · Loading · Error |
+| `readings.html` | Empty (no readings) · List · Loading · Error |
+| `forecast.html` | `Refund expected` · `Back-payment expected` · `Not updated: reading under check` · Abschlag change sent (success) · Loading · Error |
+| `bill.html` | `Due` · `Covered by direct debit` · `Paid` · `Overdue` · Pay panel open (method choice; bank transfer with IBAN, Verwendungszweck, GiroCode) · Payment done (success) · Payment failed `[?]` · `Expected (not issued yet)` `[?]` · Loading · Error |
+| `contract.html` | Empty (add the first contract) · View · Edit · Record a meter change · Contract `Not started yet` / `Active` / `Ended` · Saved (success) · Error |
+| `login.html` | Default · Wrong credentials (error) · Loading |
+
+### Open questions
+
+- **`bills.html` [ORPHAN]:** remove, or find a job for it. S2 pays a bill after each reading, but no source shows that people look back at past bills.
+- **`login.html` [ORPHAN]:** a technical need, not a job. Keep it as a technical screen, or treat sign-in as outside the product sitemap.
+- **Language switch (H4, hypothesis):** a control in the page header, not a screen.
+- **Several homes (H1, post-MVP):** no screen now. The `contract.html` data must allow more than one contract per user (brief §2).
+
