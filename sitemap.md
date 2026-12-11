@@ -115,3 +115,77 @@ These are states of the screens above. Wireframes draw them inside the screen fi
 - **Language switch (H4, hypothesis):** a control in the page header, not a screen.
 - **Several homes (H1, post-MVP):** no screen now. The `contract.html` data must allow more than one contract per user (brief §2).
 
+
+## Navigation
+
+**Draft, 11 Dec 2026.** Uses only the screens in the registry above. No new screens.
+
+### Widths (brief §8)
+- **Desktop first, from 1280 px.** Global navigation is a **sidebar** on the left.
+- **Mobile, from 360 px.** Global navigation is a **tab bar** at the bottom.
+- **Switch point:** sidebar from 1024 px, tab bar below 1024 px. The brief gives only the two design widths (1280, 360); 1024 px is our decision so that tablets in landscape keep the sidebar.
+- The product sidebar is product UI. It is not the repository navigator (`_nav/`), which is a project tool.
+
+### 1. Global navigation (3 items)
+
+| Item | Leads to | Job it stands for | Why it is global |
+|---|---|---|---|
+| **Home** | `home.html` (main) | [J0](jtbd.md#main-job) hand over the reading and know at once what I owe | The monthly routine starts and ends here: the reading panel, the status of the last reading and what to pay are on this screen. |
+| **Readings** | `readings.html` → `reading.html` | [J2](jtbd.md#related-jobs-on-the-path-to-the-main-job) be sure it was accepted, and be able to prove what I sent and when | Reviews show that people come back to check or prove a reading (research.md § Follow-up F2). That is a repeated task, so it needs a fixed place. |
+| **Money** | `forecast.html` (Abschlag contract) or `bill.html` (monthly-bill contract) | [J4](jtbd.md#related-jobs-on-the-path-to-the-main-job) does the advance cover real use · [J5](jtbd.md#related-jobs-on-the-path-to-the-main-job) pay the bill | One item for "what about my money". The target follows the contract's billing model, so each persona sees one money screen, not two. |
+
+**Not in global navigation:**
+- `contract.html`: deep (see screen types). Setting up the contract and recording a meter change are rare. It sits in the account area at the bottom of the sidebar and behind the account button in the mobile header.
+- `bills.html` **[ORPHAN]**: not linked until a job needs it.
+- `login.html` **[ORPHAN]**: before sign-in, outside the navigation.
+- No 4th or 5th item. More items would only fill the bar; no other job needs a fixed entry point.
+
+### 2. Depth: clicks from the home screen to the main job
+
+**Main job:** [J0](jtbd.md#main-job) "hand over the reading and know at once what I owe".
+**Primary persona and context** ([personas.md](personas.md), The Confirmer): a returning user, submits a reading every month, single-rate meter (mock data, brief §8), Abschlag contract, the Abschlag is paid by direct debit. "Know what I owe" means: the reading status and its effect on the forecast.
+**Rule:** the limit is 3 clicks. J0 is frequent (monthly) and short (one number), so the goal is **1 click**. Typing the number is not counted as a click.
+
+| Scenario (The Confirmer) | Steps from `home.html` | Clicks |
+|---|---|---|
+| **Reading is due, connected supplier, value is plausible** (the usual case) | The reading field is already open on the home card during the due window → type the value → **Send**. The result appears in place: status (`Sent to supplier` → `Accepted`), consumption and the new forecast. | **1** |
+| Reading before the due window opens | **Submit reading** (opens the panel) → type → **Send** | 2 |
+| Plausibility warning (`Needs your check`) | … → **Send** → **Yes, this is correct** | 2 (3 outside the due window) |
+| Non-connected supplier | **Send** → state `Confirmation ready` → **Send the email** (or download the PDF) → **Mark as submitted** | 3 |
+| Later: "was it accepted?" ([J2](jtbd.md#related-jobs-on-the-path-to-the-main-job)) | The status is on the home card | 0 (1 to open `reading.html` for proof) |
+| "Why this forecast?" ([J4](jtbd.md#related-jobs-on-the-path-to-the-main-job)) | **Money** (or the forecast figure on home) | 1 |
+
+**Result: 1 click** from the home screen to the main job in the usual case. No scenario goes over the limit of 3.
+
+**Trade-offs that this structure accepts:**
+- **The reading field is open on home only during the due window.** This gives the 1-click path for the monthly routine. Outside the window the field is closed (2 clicks), so home stays calm (brief §6.4) and nobody submits by accident. Cost: an early reading needs one more click.
+- **Non-connected supplier: 3 clicks.** The two extra clicks cannot be removed: Electro Depo cannot deliver the reading itself, and marking it as submitted automatically would be a false status (research.md § Patterns, Pattern E note: "submitted by you, not confirmed by the supplier").
+- **Plausibility warning: +1 click.** This is on purpose: the warning stops a wrong value (J1, J3). It appears only when a check fails.
+- **No separate reading screen.** A separate form would make J0 at least 2 clicks every month.
+
+**Secondary personas, for comparison:**
+- **The Delegator:** same path as The Confirmer (1 click; 3 with a non-connected supplier).
+- **The Pay-per-reading customer (2-zone meter, monthly bill):** type 2 values → **Send** = 1 click; the bill appears on home. To pay: **Pay** → choose method → **Confirm** = 3 clicks (0 with direct debit).
+
+### 3. Screen types
+
+| File | Type | Where it appears |
+|---|---|---|
+| `home.html` | **global** (main) | Sidebar / tab bar "Home"; the first screen after sign-in |
+| `readings.html` | **global** | Sidebar / tab bar "Readings" |
+| `forecast.html` | **global** for an Abschlag contract | Sidebar / tab bar "Money"; also from the forecast figure on home |
+| `bill.html` | **global** for a monthly-bill contract; **contextual** for the yearly settlement | "Money" (monthly bill); from "what to pay" on home or from a settlement notice (Abschlag contract) |
+| `reading.html` | **contextual** | From the last-reading status on home, from a row in `readings.html`, or from the result after sending |
+| `contract.html` | **deep** | Account area of the sidebar / account button in the mobile header; also from the empty state on home (no contract yet) |
+| `bills.html` | **deep** · **[ORPHAN]** | Not linked until a job needs it |
+| `login.html` | outside the navigation · **[ORPHAN]** | Before sign-in |
+
+### Toggle (switch between instances)
+
+- **Candidate entity:** **Contract** (with its Meter). Other entities with many instances (Meter reading, Bill) are lists inside a screen, not a context to switch.
+- **MVP: no toggle.** Each persona in the mock data has one contract and one meter (brief §8). A 2-zone meter is one meter with two zones, not two meters.
+- **When it becomes needed:** when a user has more than one contract or meter. Examples: several homes (H1, post-MVP, brief §5.4), or a second meter for a heat pump (one Yello review mentions a heat-pump tariff, research.md § Follow-up F3). The brief already requires the data model to allow this (§2).
+- **Where it will go:**
+  - Desktop: at the top of the sidebar, above "Home".
+  - Mobile: in the header of the home screen.
+  - It sets the context for Home, Readings and Money together. It is hidden while the user has only one contract.
