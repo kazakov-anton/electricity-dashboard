@@ -20,5 +20,11 @@ window.NAV_TREE = [
     { title: "Conclusions", path: "research/research.html#conclusions" },
     { title: "Screens", path: "research/research.html#screens" },
     { title: "Resources", path: "research/research.html#resources" }
+  ] },
+  { title: "Personas", path: "personas.html", children: [
+    { title: "Personas", path: "personas.html#personas" },
+    { title: "Jobs", path: "personas.html#jobs" },
+    { title: "JTBD matrix", path: "personas.html#matrix" },
+    { title: "MVP core", path: "personas.html#mvp" }
   ] }
 ];
