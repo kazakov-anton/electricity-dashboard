@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>User flows — Electro Depo</title>
+  <link rel="stylesheet" href="_nav/nav.css">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --color-paper: #f5f5f5;
+      --color-ink: #2d3142;
+      --color-muted: #4f5d75;
+      --color-accent: #bf4520;
+      --color-ok: #2f7a57;
+      --color-ok-tint: #e8f3ee;
+      --font-sans: 'Geist', system-ui, sans-serif;
+      --font-serif: 'Instrument Serif', Georgia, serif;
+      --font-mono: 'Geist Mono', ui-monospace, monospace;
+    }
+    body { font-family: var(--font-sans); background: var(--color-paper); color: var(--color-ink); min-height: 100vh; padding: 28px 24px 40px; }
+    .frame { max-width: 1180px; margin: 0 auto; }
+    .eyebrow { font-family: var(--font-mono); font-size: 0.66rem; font-weight: 500; letter-spacing: 0.18em; text-transform: uppercase; color: var(--color-muted); margin-bottom: 0.45rem; }
+    h1 { font-family: var(--font-serif); font-size: clamp(1.5rem, 2.2vw + 0.7rem, 2rem); font-weight: 400; letter-spacing: -0.02em; line-height: 1.15; margin-bottom: 0.35rem; }
+    .lede { color: var(--color-muted); font-size: 13px; margin-bottom: 14px; max-width: 760px; line-height: 1.55; }
+    .lede strong { color: var(--color-ink); font-weight: 600; }
+    .diagram-container { width: 100%; overflow: auto; border: 1px solid rgba(45,49,66,0.10); background: #f5f5f5; border-radius: 6px; }
+    svg { width: 100%; height: auto; max-height: calc(100vh - 170px); min-width: 0; display: block; }
+    .hint { margin-top: 10px; font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.04em; color: var(--color-muted); }
+    .hint span { color: var(--color-ok); }
+    @media print {
+      .diagram-container { overflow: visible; }
+      svg { min-width: 0; max-height: none; }
+      body { padding: 0; }
+    }
+  </style>
+</head>
+<body data-root="./">
+  <div class="frame">
+    <p class="eyebrow">User flow · Diagram Design</p>
+    <h1>J0 — Submit a reading and know what you owe</h1>
+    <p class="lede"><strong>Happy path</strong> is highlighted in green. Click any step to focus on its incoming and outgoing connections; click empty space to show the full flow. Source: flows.md (J0 / J2 / J3 context).</p>
+
+    <div class="diagram-container">
+      <svg id="flow" viewBox="0 0 960 520" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="flows-title flows-desc">
+        <title id="flows-title">J0 user flow — submit reading and know amount due</title>
+        <desc id="flows-desc">Flowchart showing the main meter-reading submission flow from reading due to accepted result, with branches for sign-in, plausibility check, non-connected supplier, and rejection.</desc>
+        <defs>
+          <marker id="arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#4f5d75"/></marker>
+          <marker id="arrow-ok" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#2f7a57"/></marker>
+          <marker id="arrow-link" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#2e5aa8"/></marker>
+          <marker id="arrow-warn" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#bf4520"/></marker>
+        </defs>
+        <rect width="100%" height="100%" fill="#f5f5f5"/>
+
+        <!-- EDGES (drawn first) -->
+        <g id="edges">
+          <!-- start -> home -->
+          <path class="edge happy" data-from="start" data-to="home" d="M 120 84 L 120 120" fill="none" stroke="#2f7a57" stroke-width="1.4" marker-end="url(#arrow-ok)"/>
+          <rect class="edge-label-bg happy" data-from="start" data-to="home" x="126" y="92" width="46" height="12" rx="2" fill="#f5f5f5"/>
+          <text class="edge-label happy" data-from="start" data-to="home" x="149" y="101" fill="#2f7a57" font-size="8" font-family="Geist Mono, ui-monospace, monospace" text-anchor="middle" letter-spacing="0.04em">SIGNED IN</text>
+
+          <!-- start -> login -->
+          <path class="edge" data-from="start" data-to="login" d="M 72 60 L 12 60 L 12 218 L 20 218" fill="none" stroke="#4f5d75" stroke-width="1" stroke-dasharray="5,4" marker-end="url(#arrow)"/>
+          <rect class="edge-label-bg" data-from="start" data-to="login" x="16" y="96" width="18" height="12" rx="2" fill="#f5f5f5"/>
+          <text class="edge-label" data-from="start" data-to="login" x="25" y="105" fill="#7a8597" font-size="8" font-family="Geist Mono, ui-monospace, monospace" text-anchor="middle" letter-spacing="0.04em">NO</text>
+
+          <!-- login -> home -->
+          <path class="edge" data-from="login" data-to="home" d="M 64 196 L 64 180 L 64 164" fill="none" stroke="#4f5d75" stroke-width="1" marker-end="url(#arrow)"/>
+          <rect class="edge-label-bg" data-from="login" data-to="home" x="70" y="174" width="16" height="12" rx="2" fill="#f5f5f5"/>
+          <text class="edge-label" data-from="login" data-to="home" x="78" y="183" fill="#7a8597" font-size="8" font-family="Geist Mono, ui-monospace, monospace" text-anchor="middle" letter-spacing="0.04em">OK</text>
+
+          <!-- home -> valid -->
+          <path class="edge happy" data-from="home" data-to="valid" d="M 220 142 L 252 142" fill="none" stroke="#2f7a57" stroke-width="1.4" marker-end="url(#arrow-ok)"/>
+          <rect class="edge-label-bg happy" data-from="home" data-to="valid" x="220" y="124" width="30" height="12" rx="2" fill="#f5f5f5"/>
+          <text class="edge-label happy" data-from="home" data-to="valid" x="235" y="133" fill="#2f7a57" font-size="8" font-family="Geist Mono, ui-monospace, monospace" text-anchor="middle" letter-spacing="0.04em">SEND</text>
+
+          <!-- valid -> warning (no) -->
+          <path class="edge" data-from="valid" data-to="warning" d="M 292 182 L 292 228" fill="none" stroke="#bf4520" stroke-width="1" marker-end="url(#arrow-warn)"/>
+          <rect class="edge-label-bg" data-from="valid" data-to="warning" x="298" y="198" width="44" height="12" rx="2" fill="#f5f5f5"/>
+          <text class="edge-label" data-from="valid" data-to="warning" x="320" y="207" fill="#bf4520" font-size="8" font-family="Geist Mono, ui-monospace, monospace" text-anchor="middle" letter-spacing="0.04em">NOT OK</text>
+
+          <!-- warning -> home (fix) -->
+          <path class="edge" data-from="warning" data-to="home" d="M 220 250 L 156 250 L 156 164" fill="none" stroke="#4f5d75" stroke-width="1" stroke-dasharray="5,4" marker-end="url(#arrow)"/>
+          <rect class="edge-label-bg" data-from="warning" data-to="home" x="162" y="234" width="44" height="12" rx="2" fill="#f5f5f5"/>
+          <text class="edge-label" data-from="warning" data-to="home" x="184" y="243" fill="#7a8597" font-size="8" font-family="Geist Mono, ui-monospace, monospace" text-anchor="middle" letter-spacing="0.04em">FIX / CONFIRM</text>
+
+          <!-- valid -> connected (yes) -->
+          <path class="edge happy" data-from="valid" data-to="connected" d="M 332 142 L 408 142" fill="none" stroke="#2f7a57" stroke-width="1.4" marker-end="url(#arrow-ok)"/>
+          <rect class="edge-label-bg happy" data-from="valid" data-to="connected" x="356" y="126" width="28" height="12" rx="2" fill="#f5f5f5"/>
+          <text class="edge-label happy" data-from="valid" data-to="connected" x="370" y="135" fill="#2f7a57" font-size="8" font-family="Geist Mono, ui-monospace, monospace" text-anchor="middle" letter-spacing="0.04em">YES</text>
+
+          <!-- connected -> sent (yes) -->
+          <path class="edge happy" data-from="connected" data-to="sent" d="M 488 142 L 548 142" fill="none" stroke="#2f7a57" stroke-width="1.4" marker-end="url(#arrow-ok)"/>
+          <rect class="edge-label-bg happy" data-from="connected" data-to="sent" x="502" y="126" width="28" height="12" rx="2" fill="#f5f5f5"/>
+          <text class="edge-label happy" data-from="connected" data-to="sent" x="516" y="135" fill="#2f7a57" font-size="8" font-family="Geist Mono, ui-monospace, monospace" text-anchor="middle" letter-spacing="0.04em">YES</text>
+
+          <!-- connected -> confirm (no) -->
+          <path class="edge" data-from="connected" data-to="confirm" d="M 448 182 L 448 228" fill="none" stroke="#4f5d75" stroke-width="1" marker-end="url(#arrow)"/>
+          <rect class="edge-label-bg" data-from="connected" data-to="confirm" x="454" y="198" width="16" height="12" rx="2" fill="#f5f5f5"/>
+          <text class="edge-label" data-from="connected" data-to="confirm" x="462" y="207" fill="#7a8597" font-size="8" font-family="Geist Mono, ui-monospace, monospace" text-anchor="middle" letter-spacing="0.04em">NO</text>
+
+          <!-- confirm -> result-manual -->
+          <path class="edge" data-from="confirm" data-to="manual" d="M 448 272 L 448 304 L 500 304" fill="none" stroke="#4f5d75" stroke-width="1" marker-end="url(#arrow)"/>
+          <rect class="edge-label-bg" data-from="confirm" data-to="manual" x="386" y="286" width="56" height="12" rx="2" fill="#f5f5f5"/>
+          <text class="edge-label" data-from="confirm" data-to="manual" x="414" y="295" fill="#7a8597" font-size="8" font-family="Geist Mono, ui-monospace, monospace" text-anchor="middle" letter-spacing="0.04em">MARK SENT</text>
+
+          <!-- sent -> accepted (happy) -->
+          <path class="edge happy" data-from="sent" data-to="accepted" d="M 676 142 L 736 142" fill="none" stroke="#2f7a57" stroke-width="1.4" marker-end="url(#arrow-ok)"/>
+          <rect class="edge-label-bg happy" data-from="sent" data-to="accepted" x="686" y="126" width="40" height="12" rx="2" fill="#f5f5f5"/>
+          <text class="edge-label happy" data-from="sent" data-to="accepted" x="706" y="135" fill="#2f7a57" font-size="8" font-family="Geist Mono, ui-monospace, monospace" text-anchor="middle" letter-spacing="0.04em">ACCEPTED</text>
+
+          <!-- sent -> problem -->
+          <path class="edge" data-from="sent" data-to="problem" d="M 612 164 L 612 228" fill="none" stroke="#bf4520" stroke-width="1" stroke-dasharray="5,4" marker-end="url(#arrow-warn)"/>
+          <rect class="edge-label-bg" data-from="sent" data-to="problem" x="618" y="188" width="70" height="12" rx="2" fill="#f5f5f5"/>
+          <text class="edge-label" data-from="sent" data-to="problem" x="653" y="197" fill="#bf4520" font-size="8" font-family="Geist Mono, ui-monospace, monospace" text-anchor="middle" letter-spacing="0.04em">REJECTED / LATE</text>
+
+          <!-- problem -> sent (retry/fix) -->
+          <path class="edge" data-from="problem" data-to="sent" d="M 684 250 L 720 250 L 720 188 L 660 188 L 660 164" fill="none" stroke="#4f5d75" stroke-width="1" stroke-dasharray="5,4" marker-end="url(#arrow)"/>
+          <rect class="edge-label-bg" data-from="problem" data-to="sent" x="726" y="206" width="30" height="12" rx="2" fill="#f5f5f5"/>
+          <text class="edge-label" data-from="problem" data-to="sent" x="741" y="215" fill="#7a8597" font-size="8" font-family="Geist Mono, ui-monospace, monospace" text-anchor="middle" letter-spacing="0.04em">FIX</text>
+        </g>
+        <!-- NODES -->
+        <g id="nodes">
+          <!-- start -->
+          <g class="node happy" data-node="start" tabindex="0" role="button" aria-label="Start: reading due">
+            <rect x="72" y="36" width="96" height="48" rx="24" fill="#e8f3ee"/>
+            <rect x="72" y="36" width="96" height="48" rx="24" fill="none" stroke="#2f7a57" stroke-width="1.2"/>
+            <text x="120" y="57" fill="#2d3142" font-size="12" font-weight="600" font-family="Geist, system-ui, sans-serif" text-anchor="middle">Reading due</text>
+            <text x="120" y="72" fill="#4f5d75" font-size="9" font-family="Geist Mono, ui-monospace, monospace" text-anchor="middle">start</text>
+          </g>
+
+          <!-- login -->
+          <g class="node" data-node="login" tabindex="0" role="button" aria-label="Sign in">
+            <rect x="20" y="196" width="88" height="44" rx="6" fill="#f5f5f5"/>
+            <rect x="20" y="196" width="88" height="44" rx="6" fill="none" stroke="#4f5d75" stroke-width="1"/>
+            <text x="64" y="215" fill="#2d3142" font-size="11" font-weight="600" font-family="Geist, system-ui, sans-serif" text-anchor="middle">Sign in</text>
+            <text x="64" y="230" fill="#4f5d75" font-size="8.5" font-family="Geist Mono, ui-monospace, monospace" text-anchor="middle">login.html</text>
+          </g>
+
+          <!-- home -->
+          <g class="node happy" data-node="home" tabindex="0" role="button" aria-label="Home main screen">
+            <rect x="20" y="120" width="200" height="44" rx="6" fill="#e8f3ee"/>
+            <rect x="20" y="120" width="200" height="44" rx="6" fill="none" stroke="#2f7a57" stroke-width="1.4"/>
+            <rect x="28" y="126" width="32" height="12" rx="2" fill="transparent" stroke="rgba(47,122,87,0.45)" stroke-width="0.8"/>
+            <text x="44" y="135" fill="rgba(47,122,87,0.9)" font-size="7" font-family="Geist Mono, ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">MAIN</text>
+            <text x="120" y="142" fill="#2d3142" font-size="12" font-weight="600" font-family="Geist, system-ui, sans-serif" text-anchor="middle">Home</text>
+            <text x="120" y="157" fill="#4f5d75" font-size="8.5" font-family="Geist Mono, ui-monospace, monospace" text-anchor="middle">enter value</text>
+          </g>
+
+          <!-- valid decision -->
+          <g class="node happy" data-node="valid" tabindex="0" role="button" aria-label="Plausibility check">
+            <polygon points="292,102 332,142 292,182 252,142" fill="#e8f3ee" stroke="#2f7a57" stroke-width="1.2"/>
+            <text x="292" y="139" fill="#2d3142" font-size="10" font-weight="600" font-family="Geist, system-ui, sans-serif" text-anchor="middle">Plausible?</text>
+            <text x="292" y="152" fill="#4f5d75" font-size="8" font-family="Geist Mono, ui-monospace, monospace" text-anchor="middle">check</text>
+          </g>
+
+          <!-- warning -->
+          <g class="node" data-node="warning" tabindex="0" role="button" aria-label="Needs check warning">
+            <rect x="220" y="228" width="144" height="44" rx="6" fill="#fbefed"/>
+            <rect x="220" y="228" width="144" height="44" rx="6" fill="none" stroke="#bf4520" stroke-width="1"/>
+            <text x="292" y="247" fill="#2d3142" font-size="11" font-weight="600" font-family="Geist, system-ui, sans-serif" text-anchor="middle">Needs your check</text>
+            <text x="292" y="262" fill="#4f5d75" font-size="8.5" font-family="Geist Mono, ui-monospace, monospace" text-anchor="middle">fix or confirm</text>
+          </g>
+
+          <!-- connected decision -->
+          <g class="node happy" data-node="connected" tabindex="0" role="button" aria-label="Supplier connected">
+            <polygon points="448,102 488,142 448,182 408,142" fill="#f5f5f5" stroke="#4f5d75" stroke-width="1"/>
+            <text x="448" y="139" fill="#2d3142" font-size="10" font-weight="600" font-family="Geist, system-ui, sans-serif" text-anchor="middle">Connected</text>
+            <text x="448" y="152" fill="#4f5d75" font-size="8" font-family="Geist Mono, ui-monospace, monospace" text-anchor="middle">supplier?</text>
+          </g>
+
+          <!-- sent -->
+          <g class="node happy" data-node="sent" tabindex="0" role="button" aria-label="Sent to supplier">
+            <rect x="548" y="120" width="128" height="44" rx="6" fill="#e8f3ee"/>
+            <rect x="548" y="120" width="128" height="44" rx="6" fill="none" stroke="#2f7a57" stroke-width="1.2"/>
+            <text x="612" y="139" fill="#2d3142" font-size="11" font-weight="600" font-family="Geist, system-ui, sans-serif" text-anchor="middle">Sent to supplier</text>
+            <text x="612" y="154" fill="#4f5d75" font-size="8.5" font-family="Geist Mono, ui-monospace, monospace" text-anchor="middle">status: sent</text>
+          </g>
+
+          <!-- accepted / result -->
+          <g class="node happy" data-node="accepted" tabindex="0" role="button" aria-label="Accepted and amount known">
+            <rect x="736" y="120" width="168" height="52" rx="26" fill="#e8f3ee"/>
+            <rect x="736" y="120" width="168" height="52" rx="26" fill="none" stroke="#2f7a57" stroke-width="1.6"/>
+            <text x="820" y="142" fill="#2d3142" font-size="12" font-weight="600" font-family="Geist, system-ui, sans-serif" text-anchor="middle">Accepted · amount known</text>
+            <text x="820" y="158" fill="#2f7a57" font-size="8.5" font-family="Geist Mono, ui-monospace, monospace" text-anchor="middle">job closed</text>
+          </g>
+
+          <!-- confirmation ready (non-connected) -->
+          <g class="node" data-node="confirm" tabindex="0" role="button" aria-label="Confirmation ready">
+            <rect x="376" y="228" width="144" height="44" rx="6" fill="#f5f5f5"/>
+            <rect x="376" y="228" width="144" height="44" rx="6" fill="none" stroke="#4f5d75" stroke-width="1"/>
+            <text x="448" y="247" fill="#2d3142" font-size="11" font-weight="600" font-family="Geist, system-ui, sans-serif" text-anchor="middle">Confirmation ready</text>
+            <text x="448" y="262" fill="#4f5d75" font-size="8.5" font-family="Geist Mono, ui-monospace, monospace" text-anchor="middle">pdf / email</text>
+          </g>
+
+          <!-- manual submitted -->
+          <g class="node" data-node="manual" tabindex="0" role="button" aria-label="Marked submitted by you">
+            <rect x="500" y="282" width="168" height="44" rx="6" fill="#f5f5f5"/>
+            <rect x="500" y="282" width="168" height="44" rx="6" fill="none" stroke="#4f5d75" stroke-width="1"/>
+            <text x="584" y="301" fill="#2d3142" font-size="10.5" font-weight="600" font-family="Geist, system-ui, sans-serif" text-anchor="middle">Marked as submitted by you</text>
+            <text x="584" y="316" fill="#4f5d75" font-size="8.5" font-family="Geist Mono, ui-monospace, monospace" text-anchor="middle">not confirmed by supplier</text>
+          </g>
+
+          <!-- problem / rejected or late -->
+          <g class="node" data-node="problem" tabindex="0" role="button" aria-label="Rejected or no answer">
+            <rect x="548" y="228" width="136" height="44" rx="6" fill="#fbefed"/>
+            <rect x="548" y="228" width="136" height="44" rx="6" fill="none" stroke="#bf4520" stroke-width="1"/>
+            <text x="616" y="247" fill="#2d3142" font-size="11" font-weight="600" font-family="Geist, system-ui, sans-serif" text-anchor="middle">Rejected / no answer</text>
+            <text x="616" y="262" fill="#4f5d75" font-size="8.5" font-family="Geist Mono, ui-monospace, monospace" text-anchor="middle">see J2 / J3</text>
+          </g>
+        </g>
+
+        <!-- Legend -->
+        <line x1="30" y1="392" x2="930" y2="392" stroke="rgba(45,49,66,0.10)" stroke-width="0.8"/>
+        <text x="30" y="412" fill="#4f5d75" font-size="8" font-family="Geist Mono, ui-monospace, monospace" letter-spacing="0.14em">LEGEND</text>
+        <rect x="30" y="426" width="12" height="12" rx="3" fill="#e8f3ee" stroke="#2f7a57" stroke-width="1"/>
+        <text x="48" y="436" fill="#4f5d75" font-size="9" font-family="Geist, system-ui, sans-serif">Happy path (main scenario)</text>
+        <rect x="210" y="426" width="12" height="12" rx="3" fill="#f5f5f5" stroke="#4f5d75" stroke-width="1"/>
+        <text x="228" y="436" fill="#4f5d75" font-size="9" font-family="Geist, system-ui, sans-serif">Alternative / branch</text>
+        <rect x="360" y="426" width="12" height="12" rx="3" fill="#fbefed" stroke="#bf4520" stroke-width="1"/>
+        <text x="378" y="436" fill="#4f5d75" font-size="9" font-family="Geist, system-ui, sans-serif">Needs attention</text>
+        <line x1="500" y1="432" x2="532" y2="432" stroke="#4f5d75" stroke-width="1" stroke-dasharray="5,4"/>
+        <text x="540" y="436" fill="#4f5d75" font-size="9" font-family="Geist, system-ui, sans-serif">Fallback / retry</text>
+        <text x="660" y="436" fill="#4f5d75" font-size="9" font-family="Geist, system-ui, sans-serif">Click a step to focus its connections</text>
+      </svg>
+    </div>
+    <p class="hint"><span>Happy path:</span> Reading due → Home → Send → Plausible → Connected supplier → Sent → Accepted (amount known). Alternatives stay visible but muted until selected.</p>
+  </div>
+
+  <script>
+  (function () {
+    // Load repo navigator (kept in one script block).
+    ['_nav/tree.js','_nav/nav.js'].forEach(function(src){
+      var s=document.createElement('script'); s.src=src; s.defer=true; document.body.appendChild(s);
+    });
+
+    var svg = document.getElementById('flow');
+    if (!svg) return;
+    var nodes = Array.from(svg.querySelectorAll('.node[data-node]'));
+    var edges = Array.from(svg.querySelectorAll('.edge[data-from][data-to]'));
+    var labels = Array.from(svg.querySelectorAll('.edge-label[data-from][data-to], .edge-label-bg[data-from][data-to]'));
+    var active = null;
+
+    function setOpacity(el, value) { el.style.opacity = value; }
+    function clear() {
+      active = null;
+      nodes.forEach(function(n){ setOpacity(n, 1); n.style.pointerEvents=''; });
+      edges.forEach(function(e){ setOpacity(e, e.classList.contains('happy') ? 1 : 0.75); e.style.pointerEvents=''; });
+      labels.forEach(function(l){ setOpacity(l, l.classList.contains('happy') ? 1 : 0.75); l.style.pointerEvents=''; });
+    }
+    function focus(nodeId) {
+      active = nodeId;
+      var connected = {};
+      connected[nodeId] = true;
+      edges.forEach(function(e){
+        if (e.dataset.from === nodeId || e.dataset.to === nodeId) {
+          connected[e.dataset.from] = true;
+          connected[e.dataset.to] = true;
+        }
+      });
+      nodes.forEach(function(n){ var on = connected[n.dataset.node]; setOpacity(n, on ? 1 : 0); n.style.pointerEvents = on ? '' : 'none'; });
+      edges.forEach(function(e){ var on = e.dataset.from === nodeId || e.dataset.to === nodeId; setOpacity(e, on ? 1 : 0); e.style.pointerEvents = on ? '' : 'none'; });
+      labels.forEach(function(l){ var on = l.dataset.from === nodeId || l.dataset.to === nodeId; setOpacity(l, on ? 1 : 0); l.style.pointerEvents = on ? '' : 'none'; });
+    }
+
+    nodes.forEach(function(n){
+      var id = n.dataset.node;
+      n.style.cursor = 'pointer';
+      n.addEventListener('click', function(ev){ ev.stopPropagation(); if (active === id) clear(); else focus(id); });
+      n.addEventListener('keydown', function(ev){
+        if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); if (active === id) clear(); else focus(id); }
+      });
+    });
+    svg.addEventListener('click', function(ev){ if (ev.target.closest('.node')) return; clear(); });
+    clear();
+  })();
+  </script>
+</body>
+</html>

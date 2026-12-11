@@ -1,0 +1,280 @@
+# User flows
+
+Interactive diagram: [`flows.html`](flows.html) (happy path in green; click a step to focus incoming/outgoing connections).
+
+**Date:** 11 Dec 2026.
+**Input:** [`jtbd.md`](jtbd.md) (jobs), [`personas.md`](personas.md) (primary persona and context), [`sitemap.md`](sitemap.md) (screen names, files, states, navigation).
+**Rule:** every screen node uses a screen name and file from the [screen registry](sitemap.md#screen-registry). No new screens were needed for these flows.
+
+**How to read the diagrams**
+
+| Shape | Meaning |
+|---|---|
+| `[Screen — file.html]` rectangle | A screen from sitemap.md |
+| `(Step)` rounded box | An action or a system step on the current screen |
+| `{Question?}` diamond | A decision point, with `yes` / `no` (or named) branches |
+| `([End])` stadium | The end of the flow: job closed, or a dead end |
+
+Colours mark the state of a node: **loading** (blue), **empty** (grey), **error** (red), **success** (green), **dead end** (dark red, dashed).
+
+**Context of the primary persona** ([personas.md](personas.md), The Confirmer): a returning user who submits a reading every month, single-rate meter, Abschlag contract paid by direct debit (mock data, brief §8). The supplier can be connected or non-connected (brief §5.1).
+
+---
+
+## J0 — Hand over the reading and know at once what I owe
+
+[J0 in jtbd.md](jtbd.md#main-job) · Persona: The Confirmer (primary) · From the home screen to the moment the job is closed.
+
+```mermaid
+flowchart TD
+    S([Monthly reading is due]) --> A{"Signed in?"}
+    A -->|no| L["Sign in — login.html"]
+    L --> L1{"Credentials correct?"}
+    L1 -->|no| L2("Error: wrong email or password"):::error
+    L2 --> L
+    L1 -->|yes| H
+    A -->|yes| H["Home — main — home.html"]
+    H --> H0("Loading account data"):::loading
+    H0 --> H1{"Data loaded?"}
+    H1 -->|no| H2("Error: could not load. Retry"):::error
+    H2 --> H0
+    H1 -->|yes| C{"Contract set up?"}
+    C -->|no| C1("Empty: no contract yet"):::empty
+    C1 --> CT["Contract and meter — contract.html"]
+    CT --> CT1("Add supplier, identifiers, meter, tariff")
+    CT1 --> CT2{"Contract saved?"}
+    CT2 -->|no| CT3("Error: field missing or invalid"):::error
+    CT3 --> CT1
+    CT2 -->|yes| H
+    C -->|yes| W{"Due window open?"}
+    W -->|yes| F("Reading field is open on the home card")
+    W -->|no| W1("Click: Submit reading")
+    W1 --> F
+    F --> T("Type the value")
+    T --> P{"Plausible value?"}
+    P -->|no| P1("Warning: Needs your check")
+    P1 --> P2{"Is the value correct?"}
+    P2 -->|no, fix it| T
+    P2 -->|yes| SND
+    P -->|yes| SND("Click: Send")
+    SND --> K{"Supplier connected?"}
+
+    K -->|yes| K1("Loading: sending to supplier"):::loading
+    K1 --> K2{"Supplier service reachable?"}
+    K2 -->|no| K3("Error: not sent. Reading is Saved, retry later"):::error
+    K3 --> K4{"Retry works?"}
+    K4 -->|yes| K5
+    K4 -->|no| DE1(["Dead end: Saved, never sent"]):::dead
+    K2 -->|yes| K5("Status: Sent to supplier")
+
+    K -->|no| N1("Status: Confirmation ready")
+    N1 --> N2("Send the pre-filled email or download the PDF")
+    N2 --> N3{"Email or PDF created?"}
+    N3 -->|no| N4("Error: copy the identifiers by hand"):::error
+    N4 --> N5
+    N3 -->|yes| N5{"User marks as submitted?"}
+    N5 -->|no| DE2(["Dead end: stays Confirmation ready"]):::dead
+    N5 -->|yes| N6("Status: Marked as submitted by you, not confirmed by the supplier")
+
+    K5 --> R0
+    N6 --> R0("Loading: calculating consumption and forecast"):::loading
+    R0 --> R1{"Forecast calculated?"}
+    R1 -->|no| R2("Forecast not updated: reading under check"):::error
+    R2 --> R3
+    R1 -->|yes| R3("Result on home: status, consumption, next Abschlag, year-end forecast")
+    R3 --> R4{"Abschlag still enough?"}
+    R4 -->|no| R5("Suggestion: adjust the Abschlag")
+    R5 --> R6{"Open the forecast?"}
+    R6 -->|yes| FC["Forecast — forecast.html"]
+    FC --> R7
+    R6 -->|no| R7
+    R4 -->|yes| R7{"Supplier answer?"}
+    R7 -->|Accepted| OK(["Job closed: Accepted, amount known"]):::success
+    R7 -->|Rejected| J3(["Continue in flow J3"])
+    R7 -->|no answer yet| WT("Status stays Sent, with expected time")
+    R7 -->|non-connected| OK2(["Job closed: submitted by you, amount known"]):::success
+    WT --> WT1{"Answer within expected time?"}
+    WT1 -->|yes| R7
+    WT1 -->|no| J2(["Continue in flow J2"])
+
+    classDef loading fill:#1b2233,stroke:#34466a,color:#a9c4f0
+    classDef empty fill:#262a25,stroke:#4a4f48,color:#c9cdc6
+    classDef error fill:#2a1d1b,stroke:#6a3a32,color:#f0b4a6
+    classDef success fill:#1a2a1f,stroke:#36503d,color:#b9dbbf
+    classDef dead fill:#2a1414,stroke:#a04a3a,color:#f0b4a6,stroke-dasharray:4 3
+```
+
+**Branches and states**
+- **Not signed in:** the user goes to **Sign in** (`login.html`). Wrong credentials show an error on the same screen, and the user tries again.
+- **Loading (home):** the home screen loads the account data. If this fails, an error with **Retry** appears on home.
+- **Empty (no contract yet):** home shows the empty state and leads to **Contract and meter** (`contract.html`). The user adds the supplier, identifiers, meter and tariff. A missing or invalid field shows an error on that screen. After saving, the user goes back to home.
+- **Due window:** while the window is open, the reading field is already open on the home card (1 click: **Send**). Before the window opens, the user first clicks **Submit reading** (2 clicks).
+- **Wrong input:** an implausible value (lower than last time, a big jump, wrong number of digits) shows the warning `Needs your check`. The user corrects the value or confirms "Yes, this is correct".
+- **Connected supplier:** loading while sending. If the supplier service does not answer, the reading stays `Saved` and an error says "not sent, retry later". **Dead end:** if the retry never works, the reading stays `Saved` and never reaches the supplier.
+- **Non-connected supplier:** the status is `Confirmation ready`. The user sends the pre-filled email or downloads the PDF. If the file cannot be created, the user copies the identifiers by hand. **Dead end:** if the user never clicks "Mark as submitted", the reading stays `Confirmation ready`.
+- **Loading (result):** consumption and forecast are calculated. If the reading is under check, the result says `Forecast not updated: reading under check`.
+- **Result:** home shows the status, consumption, next Abschlag and the year-end forecast. If the Abschlag is no longer enough, a suggestion to adjust it appears; the user can open **Forecast** (`forecast.html`).
+- **Success:** `Accepted` (connected) or `Marked as submitted by you` (non-connected), and the amount is known. The job is closed.
+- **Not closed yet:** `Rejected` continues in flow J3. No answer within the expected time continues in flow J2.
+
+---
+
+## Why these related jobs
+
+| Job | Why it is in this file |
+|---|---|
+| [J2](jtbd.md#related-jobs-on-the-path-to-the-main-job) — be sure the reading was accepted, and be able to prove it | **Highest risk.** It is MVP core #1 and the most reported failure in reviews: "processing" for hours, readings that disappear, and customers who cannot prove a submission in a dispute (research.md § Follow-up F1, F2). Confirmer 3, Delegator 3. |
+| [J3](jtbd.md#related-jobs-on-the-path-to-the-main-job) — understand a refusal and what to do next | **High risk and core.** MVP core #3. Reviews show refusals with no reason or a reason the user misreads (Rabot "unplausibel", Ostrom "nicht anerkannt") (F1). A refusal without a fix is the main dead end of J0. |
+
+**Not chosen:** J1 (a correct value) is covered inside J0 by the plausibility branch. J4 (does the advance cover) is table stakes, and its path is one click to `forecast.html`. J5 (pay) matters for the secondary persona, and The Confirmer pays by direct debit (0 clicks).
+
+---
+
+## J2 — Be sure the supplier received and accepted the reading, and be able to prove it
+
+[J2 in jtbd.md](jtbd.md#related-jobs-on-the-path-to-the-main-job) · Persona: The Confirmer (primary); also The Delegator. Two entry points: checking the status after sending, and proving a reading later when a bill ignores it.
+
+```mermaid
+flowchart TD
+    S([Need to know or prove a reading]) --> E{"Why now?"}
+    E -->|check the status| H["Home — main — home.html"]
+    E -->|bill ignores my reading| RH["Reading history — readings.html"]
+
+    H --> H1{"Last reading status?"}
+    H1 -->|Accepted| RD
+    H1 -->|Marked as submitted by you| RD
+    H1 -->|Rejected| J3(["Continue in flow J3"])
+    H1 -->|Sent to supplier| W{"Past the expected time?"}
+    W -->|no| W1("Status: Sent, answer expected by date")
+    W1 --> X1(["Closed for now: user knows when to look again"]):::success
+    W -->|yes| W2("Notice: no answer yet, what you can do")
+    W2 --> RD
+
+    RH --> RH0("Loading readings"):::loading
+    RH0 --> RH1{"Readings loaded?"}
+    RH1 -->|no| RH2("Error: could not load. Retry"):::error
+    RH2 --> RH0
+    RH1 -->|yes| RH3{"Any readings for this meter?"}
+    RH3 -->|no| RH4(["Empty: no readings yet. Nothing to prove"]):::empty
+    RH3 -->|yes| RH5{"Reading for that date found?"}
+    RH5 -->|no| DE1(["Dead end: no record of that reading"]):::dead
+    RH5 -->|yes| RD["Reading — reading.html"]
+
+    RD --> P1("Open the submission confirmation")
+    P1 --> P2("Loading: creating the PDF"):::loading
+    P2 --> P3{"PDF created?"}
+    P3 -->|no| P4("Error: show the details on screen to copy"):::error
+    P4 --> P5
+    P3 -->|yes| P5("Proof: values, reading date, time sent, meter and contract numbers, status")
+    P5 --> D{"Status is Accepted?"}
+    D -->|yes| OK(["Job closed: accepted, proof saved"]):::success
+    D -->|no| D1{"Send proof to the supplier?"}
+    D1 -->|yes| D2("Pre-filled email with the proof")
+    D2 --> D3{"Email sent?"}
+    D3 -->|no| D4("Error: download the PDF and send it yourself"):::error
+    D4 --> OK2
+    D3 -->|yes| OK2(["Job closed: proof sent, wait for the supplier"]):::success
+    D1 -->|no| DE2(["Dead end: no confirmation from the supplier"]):::dead
+
+    classDef loading fill:#1b2233,stroke:#34466a,color:#a9c4f0
+    classDef empty fill:#262a25,stroke:#4a4f48,color:#c9cdc6
+    classDef error fill:#2a1d1b,stroke:#6a3a32,color:#f0b4a6
+    classDef success fill:#1a2a1f,stroke:#36503d,color:#b9dbbf
+    classDef dead fill:#2a1414,stroke:#a04a3a,color:#f0b4a6,stroke-dasharray:4 3
+```
+
+**Branches and states**
+- **Check the status (from home):** the home card shows the status of the last reading.
+  - `Accepted` or `Marked as submitted by you`: the user opens **Reading** (`reading.html`) for the proof.
+  - `Rejected`: continues in flow J3.
+  - `Sent to supplier`, still inside the expected time: home shows when an answer is expected. The user can stop checking until then (success for now).
+  - `Sent to supplier`, past the expected time: home shows a calm notice with what the user can do, and leads to **Reading**.
+- **Prove a reading later (from the history):** the user opens **Reading history** (`readings.html`).
+  - **Loading**, then **error with Retry** if the list does not load.
+  - **Empty:** no readings yet, so there is nothing to prove.
+  - **Dead end:** the reading for that date is not in Electro Depo (for example, it was sent through another channel).
+- **Proof on Reading:** the submission confirmation is created as a PDF (loading). If the PDF fails, the details are shown on screen to copy. The proof contains the values, the reading date, the time sent, the meter and contract numbers, and the status.
+- **Success:** the reading is `Accepted` and the proof is saved; or the proof is sent to the supplier by the pre-filled email (if the email fails, the user downloads the PDF and sends it).
+- **Dead end:** the reading is not accepted and the user does not send the proof. The supplier has still not confirmed it.
+
+---
+
+## J3 — Understand a refusal and what to do next
+
+[J3 in jtbd.md](jtbd.md#related-jobs-on-the-path-to-the-main-job) · Persona: The Confirmer (primary); also The Delegator. Starts when a reading is `Rejected` (from flow J0 or J2).
+
+```mermaid
+flowchart TD
+    S([Reading is Rejected]) --> H["Home — main — home.html"]
+    H --> H1("Home card: Rejected, with a short reason")
+    H1 --> RD["Reading — reading.html"]
+    RD --> R0{"Did the supplier give a reason?"}
+    R0 -->|no| N1("Notice: the supplier gave no reason")
+    N1 --> N2("Offer: send the proof and contact the supplier")
+    N2 --> DE1(["Dead end risk: the user must wait for the supplier"]):::dead
+    R0 -->|yes| R1{"Which reason?"}
+
+    R1 -->|implausible value| V1("Show the value, the last reading and the check that failed")
+    V1 --> V2{"Was the value wrong?"}
+    V2 -->|yes| V3("Correct the value")
+    V2 -->|no| V4("Confirm the value, optional meter photo")
+    V3 --> SND
+    V4 --> SND
+
+    R1 -->|date outside the contract| D1["Contract and meter — contract.html"]
+    D1 --> D2("Check the delivery start and end dates")
+    D2 --> D3{"Dates correct?"}
+    D3 -->|no| D4("Fix the contract dates")
+    D4 --> D5{"Saved?"}
+    D5 -->|no| D6("Error: invalid date"):::error
+    D6 --> D4
+    D5 -->|yes| D7
+    D3 -->|yes| D7("Change the reading date")
+    D7 --> SND
+
+    R1 -->|meter was replaced| M1["Contract and meter — contract.html"]
+    M1 --> M2("Record the meter change: new Zählernummer, start reading")
+    M2 --> M3("Enter the reading for the new meter")
+    M3 --> SND
+
+    SND("Send again") --> L("Loading: sending to supplier"):::loading
+    L --> L1{"Supplier service reachable?"}
+    L1 -->|no| L2("Error: not sent, saved, retry later"):::error
+    L2 --> SND
+    L1 -->|yes| A{"Supplier answer?"}
+    A -->|Accepted| OK(["Job closed: Accepted"]):::success
+    A -->|Rejected again| A1{"Second refusal?"}
+    A1 -->|no| RD
+    A1 -->|yes| A2("Stop the loop: send the proof and contact the supplier")
+    A2 --> DE2(["Dead end risk: resolved outside the app"]):::dead
+
+    classDef loading fill:#1b2233,stroke:#34466a,color:#a9c4f0
+    classDef error fill:#2a1d1b,stroke:#6a3a32,color:#f0b4a6
+    classDef success fill:#1a2a1f,stroke:#36503d,color:#b9dbbf
+    classDef dead fill:#2a1414,stroke:#a04a3a,color:#f0b4a6,stroke-dasharray:4 3
+```
+
+**Branches and states**
+- **Entry:** the home card shows `Rejected` with a short reason. The user opens **Reading** (`reading.html`), which shows the full reason and the fix.
+- **No reason from the supplier:** the screen says so honestly and offers to send the proof and contact the supplier. **Dead end risk:** the user must wait for the supplier; the app cannot fix it.
+- **Implausible value:** the screen shows the value, the last reading and the check that failed. The user corrects the value, or confirms it (optionally with a meter photo), and sends again.
+- **Date outside the contract** (the Ostrom case in research.md § Follow-up F1): the user opens **Contract and meter** (`contract.html`), checks the delivery dates, fixes them if needed (an invalid date shows an error), or changes the reading date, then sends again.
+- **Meter was replaced:** the user records the meter change on **Contract and meter** (new Zählernummer and start reading), enters the reading for the new meter and sends again.
+- **Send again:** loading while sending. If the supplier service does not answer, the reading is saved and an error says "retry later".
+- **Success:** the supplier answers `Accepted`. The job is closed.
+- **Second refusal:** the app stops the loop and offers to send the proof and contact the supplier. **Dead end risk:** the problem is resolved outside the app.
+
+---
+
+## Screens used
+
+| Screen (sitemap.md) | File | Flows |
+|---|---|---|
+| Home — main | `home.html` | J0, J2, J3 |
+| Reading | `reading.html` | J2, J3 |
+| Reading history | `readings.html` | J2 |
+| Forecast | `forecast.html` | J0 |
+| Contract and meter | `contract.html` | J0, J3 |
+| Sign in | `login.html` | J0 |
+
+No new screen was added to sitemap.md. `bill.html` and `bills.html` do not appear in these flows.

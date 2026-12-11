@@ -32,11 +32,13 @@ Apartment and house owners and tenants aged 25–65 who want clarity and peace o
 | [`research/notes/05-benchmark.md`](./research/notes/05-benchmark.md) | Benchmark on submission-status transparency: criteria, cross-niche exemplars, MVP takeaways |
 | [`research/notes/06-patterns.md`](./research/notes/06-patterns.md) | UX patterns for the key task: five approaches, best-fit recommendation, unsuitable pattern |
 | [`research/notes/people.md`](./research/notes/people.md) | People: who uses and pays, motivation, fears, mistakes, support reasons — sourced observations from research.md, plus a list of unknowns |
-| [Personas & JTBD (HTML)](https://kazakov-anton.github.io/electricity-dashboard/personas.html) · [`personas.html`](./personas.html) | One dark page: persona cards (primary marked), job hierarchy, JTBD matrix, MVP core; `[?]` and hypothesis markers |
-| [`personas.md`](./personas.md) | Persona registry: The Confirmer (primary), The Delegator, The Pay-per-reading customer — behaviour-based, sourced from research.md |
-| [`jtbd.md`](./jtbd.md) | Jobs to be done: main job, related jobs, emotional and social jobs, and hypotheses — each with persona and research source |
-| [`sitemap.md`](./sitemap.md) | Screen registry: entities (fields, jobs, relationships, statuses) and the draft screen list (group, screen, file, job; main screen `home.html`; orphans marked; states per screen) and the navigation model (global items, click depth to the main job, screen types, toggle) |
-| [`research/notes/personas-review.md`](./research/notes/personas-review.md) | Critical review of personas.md and jtbd.md: status of each statement (confirmed / hypothesis / fabricated), highest-risk assumptions, 3 research questions with where to look |
+| [`personas.md`](./personas.md) | Persona registry (primary: Lena Fischer / The Confirmer), secondary personas, behaviour-based and sourced |
+| [`jtbd.md`](./jtbd.md) | Jobs to be done + JTBD matrix |
+| [Personas & JTBD (HTML)](https://kazakov-anton.github.io/electricity-dashboard/personas.html) · [`personas.html`](./personas.html) | Personas, jobs and matrix (dark page) |
+| [`sitemap.md`](./sitemap.md) | Screen registry, entities, navigation |
+| [`flows.md`](./flows.md) | User flows for J0/J2/J3 (markdown) |
+| [User flows (HTML)](https://kazakov-anton.github.io/electricity-dashboard/flows.html) · [`flows.html`](./flows.html) | Interactive flow diagram (happy path in green; click a step to focus connections) |
+| [`research/notes/personas-review.md`](./research/notes/personas-review.md) | Critical review of personas.md and jtbd.md: evidence status, risks, research questions |
 | [`research/screens/`](./research/screens/) | Screen captures of competitors' public pages (`04-*.png`); `own/` is for redacted captures from our own accounts |
 
 ## Status
