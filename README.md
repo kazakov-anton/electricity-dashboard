@@ -35,6 +35,7 @@ Apartment and house owners and tenants aged 25–65 who want clarity and peace o
 | [Personas & JTBD (HTML)](https://kazakov-anton.github.io/electricity-dashboard/personas.html) · [`personas.html`](./personas.html) | One dark page: persona cards (primary marked), job hierarchy, JTBD matrix, MVP core; `[?]` and hypothesis markers |
 | [`personas.md`](./personas.md) | Persona registry: The Confirmer (primary), The Delegator, The Pay-per-reading customer — behaviour-based, sourced from research.md |
 | [`jtbd.md`](./jtbd.md) | Jobs to be done: main job, related jobs, emotional and social jobs, and hypotheses — each with persona and research source |
+| [`sitemap.md`](./sitemap.md) | Screen registry (screens not defined yet). Entities: fields, the jobs that create them, relationships and statuses; plus entities under consideration |
 | [`research/notes/personas-review.md`](./research/notes/personas-review.md) | Critical review of personas.md and jtbd.md: status of each statement (confirmed / hypothesis / fabricated), highest-risk assumptions, 3 research questions with where to look |
 | [`research/screens/`](./research/screens/) | Screen captures of competitors' public pages (`04-*.png`); `own/` is for redacted captures from our own accounts |
 
