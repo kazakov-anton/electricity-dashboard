@@ -1,29 +1,16 @@
-/* Repository navigator — neutral tooling styles, scoped to .ednav. */
+/*
+ * Repository navigator — neutral tooling styles, scoped to .ednav.
+ *
+ * One fixed dark palette everywhere: the sidebar does not follow the page
+ * theme or the OS color scheme, so every page gets the same navigator.
+ * Page links, nested links and section links share one row geometry, and the
+ * current page (.is-current) and active section (.is-active) share one
+ * highlight. Nodes with children get a disclosure button with a rotating
+ * chevron; collapsed child lists are hidden.
+ */
 
 :root {
   --ednav-width: 232px;
-  --ednav-bg: #f6f6f5;
-  --ednav-border: #e2e2df;
-  --ednav-text: #3b3b38;
-  --ednav-muted: #8a8a85;
-  --ednav-hover: #ebebe8;
-  --ednav-current-bg: #e1e1dd;
-  --ednav-current-text: #111110;
-}
-@media (prefers-color-scheme: dark) {
-  :root {
-    --ednav-bg: #1b1b1a;
-    --ednav-border: #2e2e2c;
-    --ednav-text: #c9c9c4;
-    --ednav-muted: #7c7c77;
-    --ednav-hover: #262624;
-    --ednav-current-bg: #31312e;
-    --ednav-current-text: #f4f4f1;
-  }
-}
-
-/* Dark pages opt in with <body data-nav-theme="dark"> (always dark, any OS setting). */
-body[data-nav-theme="dark"] {
   --ednav-bg: #151714;
   --ednav-border: #2e332d;
   --ednav-text: #c9cdc6;
@@ -48,6 +35,7 @@ html.has-ednav body {
   border-right: 1px solid var(--ednav-border);
   font: 13px/1.4 ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
   color: var(--ednav-text);
+  color-scheme: dark;
   z-index: 1000;
 }
 
@@ -76,11 +64,24 @@ html.has-ednav body {
   padding-left: 6px;
   border-left: 1px solid var(--ednav-border);
 }
+.ednav__list[hidden] { display: none; }
 
+/* Row: page link + (for branches) the disclosure button. */
+.ednav__row {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+/* One geometry for top-level links, nested links and section links. */
 .ednav__link {
   display: block;
+  flex: 1 1 auto;
+  min-width: 0;
   padding: 5px 8px;
   border-radius: 5px;
+  font-size: 13px;
+  line-height: 1.4;
   color: inherit;
   text-decoration: none;
   overflow-wrap: anywhere;
@@ -90,23 +91,49 @@ html.has-ednav body {
   outline: 2px solid var(--ednav-muted);
   outline-offset: 1px;
 }
-.ednav__link.is-current {
+
+/* Current page and active section share one highlight. */
+.ednav__link.is-current,
+.ednav__link--section.is-active {
   background: var(--ednav-current-bg);
   color: var(--ednav-current-text);
   font-weight: 600;
 }
 
-/* Section links (anchors inside a page) */
-.ednav__link--section {
-  padding-top: 3px;
-  padding-bottom: 3px;
-  color: var(--ednav-muted);
-}
+/* Section links (anchors inside a page) stay muted until active. */
+.ednav__link--section { color: var(--ednav-muted); }
 .ednav__link--section:hover { color: var(--ednav-text); }
-.ednav__link--section.is-active {
-  color: var(--ednav-current-text);
+
+/* Disclosure button for branches with children. */
+.ednav__disclosure {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 0;
+  border-radius: 5px;
+  background: transparent;
+  color: var(--ednav-muted);
+  font: inherit;
+  cursor: pointer;
+}
+.ednav__disclosure:hover {
   background: var(--ednav-hover);
-  font-weight: 600;
+  color: var(--ednav-text);
+}
+.ednav__disclosure:focus-visible {
+  outline: 2px solid var(--ednav-muted);
+  outline-offset: 1px;
+}
+.ednav__chevron { display: block; }
+.ednav__disclosure[aria-expanded="true"] .ednav__chevron {
+  transform: rotate(90deg);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ednav__chevron { transition: transform 120ms ease; }
 }
 
 /* Anchored headings do not hide under the top of the window. */
@@ -137,6 +164,10 @@ html.has-ednav [id] { scroll-margin-top: 16px; }
     border-radius: 5px;
     padding: 4px 10px;
     cursor: pointer;
+  }
+  .ednav__toggle:focus-visible {
+    outline: 2px solid var(--ednav-muted);
+    outline-offset: 1px;
   }
   .ednav > .ednav__list { display: none; padding-top: 8px; }
   .ednav.is-open > .ednav__list { display: block; }

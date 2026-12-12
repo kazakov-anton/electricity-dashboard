@@ -2,6 +2,16 @@
  * Repository navigator — renders window.NAV_TREE (from _nav/tree.js) as a
  * left sidebar. Tooling only, not part of the product UI.
  *
+ * Behaviour:
+ * - One fixed dark style on every page (the sidebar ignores the page theme).
+ * - Any node with children is a collapsible branch: the row is the link
+ *   (it navigates to node.path) plus a separate disclosure button that only
+ *   expands/collapses. Works at any depth.
+ * - The branch holding the current page (or a section of it) is expanded on
+ *   load. The user's choice per branch is remembered in localStorage, wrapped
+ *   in try/catch, and overridden by the current-page rule above.
+ * - The current page and the section in view (scroll spy) share one highlight.
+ *
  * Usage on every page (adjust data-root to the page's depth):
  *   <head> … <link rel="stylesheet" href="./_nav/nav.css"> </head>
  *   <body data-root="./">
@@ -31,6 +41,35 @@
     return h ? decodeURIComponent(h.slice(1)) : "";
   }
 
+  // Remembered branch choices, keyed by node.path. Storage may be blocked.
+  var STORAGE_PREFIX = "ednav:branch:";
+  function readChoice(key) {
+    try {
+      var v = window.localStorage.getItem(STORAGE_PREFIX + key);
+      if (v === "open") return true;
+      if (v === "closed") return false;
+    } catch (e) {}
+    return null;
+  }
+  function saveChoice(key, open) {
+    try {
+      window.localStorage.setItem(STORAGE_PREFIX + key, open ? "open" : "closed");
+    } catch (e) {}
+  }
+
+  // True when the node itself or any descendant points at the current page.
+  function pointsHere(node) {
+    if (normalize(root + node.path) === here) return true;
+    if (node.children && node.children.length) {
+      for (var i = 0; i < node.children.length; i++) {
+        if (pointsHere(node.children[i])) return true;
+      }
+    }
+    return false;
+  }
+
+  var branchSeq = 0;
+
   function renderList(nodes, depth) {
     var ul = document.createElement("ul");
     ul.className = "ednav__list" + (depth ? " ednav__list--nested" : "");
@@ -54,11 +93,49 @@
         a.className += " is-current";
         a.setAttribute("aria-current", "page");
       }
-      li.appendChild(a);
 
-      if (node.children && node.children.length) {
-        li.appendChild(renderList(node.children, depth + 1));
+      if (!node.children || !node.children.length) {
+        li.appendChild(a);
+        ul.appendChild(li);
+        return;
       }
+
+      // Branch: the link navigates, the disclosure only toggles the children.
+      var row = document.createElement("div");
+      row.className = "ednav__row";
+
+      var children = renderList(node.children, depth + 1);
+      branchSeq += 1;
+      children.id = "ednav-branch-" + branchSeq;
+
+      var button = document.createElement("button");
+      button.type = "button";
+      button.className = "ednav__disclosure";
+      button.setAttribute("aria-controls", children.id);
+      button.innerHTML =
+        '<svg class="ednav__chevron" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false">' +
+        '<path d="M4.5 2.5 8 6l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.5" ' +
+        'stroke-linecap="round" stroke-linejoin="round"/></svg>';
+
+      var setOpen = function (open, persist) {
+        button.setAttribute("aria-expanded", open ? "true" : "false");
+        button.setAttribute("aria-label", (open ? "Collapse " : "Expand ") + node.title);
+        if (open) children.removeAttribute("hidden");
+        else children.setAttribute("hidden", "");
+        if (persist) saveChoice(node.path, open);
+      };
+
+      // Current-page branches always open; otherwise the stored choice wins.
+      setOpen(pointsHere(node) || readChoice(node.path) === true, false);
+
+      button.addEventListener("click", function () {
+        setOpen(button.getAttribute("aria-expanded") !== "true", true);
+      });
+
+      row.appendChild(a);
+      row.appendChild(button);
+      li.appendChild(row);
+      li.appendChild(children);
       ul.appendChild(li);
     });
     return ul;
