@@ -17,6 +17,7 @@ Each group had at most five entries in the initial scan; H6 Ostrom was added lat
 | H3 | E.ON (Mein E.ON) | HARD | Market leader, so it sets what users expect | Reading submission form without registration |
 | H4 | zähler. (gedachtgemacht) | HARD | Independent, no account, does almost exactly our Abschlag forecast | **Everything** (local-only web app) |
 | H5 | AbschlagPilot | HARD | Independent German startup: AI meter photo plus a back-payment early warning | Live demo without sign-up |
+| H6 | Ostrom | HARD | Digital German supplier with an English/German app: submit readings, track consumption vs. monthly deposit, adjust deposit, download invoices | Public website, help center, and App Store screenshots; meter-reading form only if no app access (linked in help) |
 | S1 | Finanzguru | SOFT | Banking app that finds the electricity contract and Abschlag on its own | Marketing pages only |
 | S2 | Wechselpilot | SOFT | Switching service that also collects readings and documents | Savings calculator (postcode, household size) |
 | S3 | Tibber (+ Pulse) | SOFT | Answers "why so high?" with live consumption and price data | Marketing and support pages only |
