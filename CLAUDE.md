@@ -150,6 +150,7 @@ The navigator is the left sidebar that appears on every HTML page in the reposit
 
 - Wiring: the page sets its depth to the repo root on `<body data-root="…">` (`./` at the root, `../` one level down, `../../` two levels down), links `_nav/nav.css`, and loads `_nav/tree.js` and then `_nav/nav.js` at the end of `<body>`, all through that root.
 - The navigator has one fixed dark style on every page (no per-page theme), regardless of the page design or the OS color scheme.
+- The navigator renders inside a Shadow DOM, so page styles cannot change it; its width is reserved in CSS before it mounts, so pages do not shift.
 - `tree.js` lists only pages that exist. A branch appears with its first page, and nested pages (e.g. screen states) go in `children`.
 - A node with children is a collapsible branch; the branch with the current page opens automatically; the user's choice is remembered per browser.
 

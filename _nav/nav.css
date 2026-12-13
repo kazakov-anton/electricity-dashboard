@@ -1,5 +1,5 @@
 /*
- * Repository navigator — neutral tooling styles, scoped to .ednav.
+ * Repository navigator — neutral tooling styles, not part of the product UI.
  *
  * One fixed dark palette everywhere: the sidebar does not follow the page
  * theme or the OS color scheme, so every page gets the same navigator.
@@ -7,10 +7,50 @@
  * current page (.is-current) and active section (.is-active) share one
  * highlight. Nodes with children get a disclosure button with a rotating
  * chevron; collapsed child lists are hidden.
+ *
+ * This file is loaded twice:
+ *   1. by the page (only the "Page level" block below): it reserves the
+ *      navigator's space before nav.js runs, so nothing shifts when it mounts;
+ *   2. inside the navigator's shadow root (everything below "Shadow root"):
+ *      page CSS cannot reach in there, so the sidebar is identical everywhere.
+ *      `:host` matches only in the shadow root and `body[data-root]` only in
+ *      the page, so the same file is safe in both contexts.
  */
 
+/* ------------------------------------------------------------------ *
+ * Page level — layout reservation only (no navigator visuals here).
+ * ------------------------------------------------------------------ */
 :root {
   --ednav-width: 232px;
+  --ednav-mobile-height: 46px;
+}
+
+/* A vertical scrollbar must not move the page content sideways. */
+html {
+  scrollbar-gutter: stable;
+}
+
+/* Reserve the sidebar before the script mounts it. */
+body[data-root] {
+  margin-left: var(--ednav-width);
+}
+
+/* Anchored headings do not hide under the top of the window. */
+html.has-ednav [id] {
+  scroll-margin-top: 16px;
+}
+
+/* ------------------------------------------------------------------ *
+ * Shadow root — all navigator visuals.
+ * `:host` never matches in the page, so these rules are inert there.
+ * ------------------------------------------------------------------ */
+:host {
+  all: initial; /* nothing inherits from the page */
+  display: block;
+  box-sizing: border-box;
+
+  --ednav-width: 232px;
+  --ednav-mobile-height: 46px;
   --ednav-bg: #151714;
   --ednav-border: #2e332d;
   --ednav-text: #c9cdc6;
@@ -18,10 +58,6 @@
   --ednav-hover: #1f221e;
   --ednav-current-bg: #262a25;
   --ednav-current-text: #f1f2ee;
-}
-
-html.has-ednav body {
-  margin-left: var(--ednav-width);
 }
 
 .ednav {
@@ -33,10 +69,19 @@ html.has-ednav body {
   padding: 16px 10px 24px;
   background: var(--ednav-bg);
   border-right: 1px solid var(--ednav-border);
-  font: 13px/1.4 ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.4;
+  letter-spacing: normal;
+  text-align: left;
   color: var(--ednav-text);
   color-scheme: dark;
   z-index: 1000;
+}
+.ednav,
+.ednav * {
+  box-sizing: border-box;
 }
 
 .ednav__head {
@@ -136,25 +181,30 @@ html.has-ednav body {
   .ednav__chevron { transition: transform 120ms ease; }
 }
 
-/* Anchored headings do not hide under the top of the window. */
-html.has-ednav [id] { scroll-margin-top: 16px; }
-@media (prefers-reduced-motion: no-preference) {
-  html.has-ednav { scroll-behavior: smooth; }
-}
-
-/* Narrow screens: collapse into a top bar with a toggle. */
+/* ------------------------------------------------------------------ *
+ * Narrow screens: a pinned top bar with a toggle. Its height is reserved
+ * on the page (body padding-top) so content does not jump on mount.
+ * ------------------------------------------------------------------ */
 @media (max-width: 760px) {
-  html.has-ednav body { margin-left: 0; }
+  body[data-root] {
+    margin-left: 0;
+    padding-top: var(--ednav-mobile-height);
+  }
+
   .ednav {
-    position: sticky;
-    top: 0;
+    position: fixed;
+    inset: 0 0 auto 0;
     width: auto;
-    max-height: 100vh;
-    padding: 8px 10px;
+    height: var(--ednav-mobile-height);
+    max-height: none;
+    padding: 0 10px;
     border-right: 0;
     border-bottom: 1px solid var(--ednav-border);
   }
-  .ednav__head { padding: 0 6px; }
+  .ednav__head {
+    height: 100%;
+    padding: 0 6px;
+  }
   .ednav__toggle {
     display: inline-block;
     font: inherit;
@@ -169,7 +219,18 @@ html.has-ednav [id] { scroll-margin-top: 16px; }
     outline: 2px solid var(--ednav-muted);
     outline-offset: 1px;
   }
-  .ednav > .ednav__list { display: none; padding-top: 8px; }
+  .ednav > .ednav__list { display: none; padding: 8px 0 10px; }
+  .ednav.is-open {
+    height: auto;
+    max-height: 100vh;
+    overflow-y: auto;
+  }
   .ednav.is-open > .ednav__list { display: block; }
-  html.has-ednav [id] { scroll-margin-top: 64px; }
+  .ednav.is-open .ednav__head {
+    height: calc(var(--ednav-mobile-height) - 1px);
+  }
+
+  html.has-ednav [id] {
+    scroll-margin-top: calc(var(--ednav-mobile-height) + 16px);
+  }
 }
