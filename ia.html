@@ -104,12 +104,12 @@
     footer { margin-top: 40px; padding-top: 16px; border-top: 1px solid var(--line); color: var(--muted); font-size: 13px; }
     @media (max-width: 980px) { .tree-wrap { grid-template-columns: 1fr; } }
     @media (max-width: 700px) { main { padding: 28px 16px 64px; } h1 { font-size: 26px; } }
-    @media (max-width: 1279px) { .flow-canvas svg { min-width: 920px; max-width: none; } }
+    @media (max-width: 1279px) { .flow-canvas svg { min-width: 960px; max-width: none; } }
   </style>
 </head>
 <body data-root="./">
   <main>
-    <p class="meta"><span class="pill">IA preview</span> &nbsp;11 Dec 2026 · assembled from sitemap.md + flows.md</p>
+    <p class="meta"><span class="pill">IA preview</span> &nbsp;13 Dec 2026 · assembled from sitemap.md + flows.md</p>
     <h1>Electro Depo — information architecture</h1>
     <p class="lede">A preview of the product structure: which screens exist, which jobs each screen serves, how users move through the key flows, and where the tracing matrix shows gaps. Sources: <a href="https://github.com/kazakov-anton/electricity-dashboard/blob/main/sitemap.md">sitemap.md</a> and <a href="https://github.com/kazakov-anton/electricity-dashboard/blob/main/flows.md">flows.md</a>.</p>
 
@@ -185,855 +185,252 @@
     </div>
 
     <h2 id="flows">User flows</h2>
-    <p class="meta">Flows are ordered by priority. Every screen node uses a screen from sitemap.md. No dead ends; unresolved external cases return to a visible status/screen. Diagrams use the diagram skill's shipped default paper skin; they can be restyled on request.</p>
+    <p class="meta">Flows are ordered by priority. Each diagram is a simplified overview of 6–9 steps; the full branch set, including loading, empty and error states, stays in <a href="https://github.com/kazakov-anton/electricity-dashboard/blob/main/flows.md">flows.md</a>. Every screen node uses a screen from sitemap.md. No dead ends; unresolved external cases return to a visible status/screen. Diagrams use the diagram-design skill's shipped default paper skin and can be restyled on request.</p>
 
     <div class="flow-legend" role="group" aria-label="Diagram legend">
       <span><span class="sw sw-happy" aria-hidden="true"></span>Happy path (main scenario)</span>
       <span><span class="sw sw-alt" aria-hidden="true"></span>Alternative or branch</span>
-      <span><span class="sw sw-neutral" aria-hidden="true"></span>Loading or empty (neutral)</span>
+      <span><span class="sw sw-neutral" aria-hidden="true"></span>Waiting, loading or empty (neutral)</span>
       <span><span class="sw sw-err" aria-hidden="true"></span>Needs attention (error)</span>
       <span><span class="sw sw-retry" aria-hidden="true"></span>Fallback / retry</span>
       <span class="legend-hint">Click a step to focus its connections · click empty space or press Esc to reset</span>
     </div>
 
-    <!-- Source outline: flows.md → "P1 / J2". Hand-built SVG on the diagram-design paper skin; keep in sync with flows.md. -->
+    <!-- Simplified overview of flows.md → "P1 / J2". Hand-built SVG on the diagram-design paper skin; the full branch set stays in flows.md. -->
     <div class="flow-block" id="flow-j2">
       <h3>P1 / J2 — Be sure the supplier received and accepted the reading, and be able to prove it</h3>
       <div class="flow-meta">MVP core #1. Screens: <code>home.html</code>, <code>readings.html</code>, <code>reading.html</code>. Also serves E1/E3.</div>
       <div class="flow-canvas">
-        <svg class="flowchart" viewBox="0 0 920 2163" role="img" aria-labelledby="flow-j2-t flow-j2-d" xmlns="http://www.w3.org/2000/svg">
-        <title id="flow-j2-t">P1 / J2 — Accepted reading and proof</title>
-        <desc id="flow-j2-d">Flowchart: be sure the supplier received and accepted the reading, and be able to prove it.</desc>
+        <svg class="flowchart" viewBox="0 0 960 472" role="img" aria-labelledby="flow-j2-t flow-j2-d" xmlns="http://www.w3.org/2000/svg">
+        <title id="flow-j2-t">P1 / J2 — Be sure the supplier received and accepted the reading, and be able to prove it</title>
+        <desc id="flow-j2-d">Simplified flowchart: check the status of the last reading and keep the proof.</desc>
         <defs>
-        <marker id="flow-j2-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#4f5d75"/></marker>
+        <marker id="flow-j2-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#6f7883"/></marker>
         <marker id="flow-j2-arrow-ok" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#2f7a57"/></marker>
         <marker id="flow-j2-arrow-warn" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#bf4520"/></marker>
         </defs>
-        <rect width="920" height="2163" fill="#f5f5f5"/>
+        <rect width="960" height="472" fill="#f5f5f5"/>
         <g class="edges">
-        <path class="edge alt" data-from="S" data-to="E" d="M470 72 L470 103Q470 110 463 110 L457 110Q450 110 450 117 L450 126" fill="none" stroke="#6f7883" stroke-width="1.25" stroke-opacity=".8" marker-end="url(#flow-j2-arrow)"/>
-        <path class="edge alt" data-from="E" data-to="H" d="M440 184 L440 195Q440 200 445 200 L445 200Q450 200 450 205 L450 238" fill="none" stroke="#6f7883" stroke-width="1.25" stroke-opacity=".8" marker-end="url(#flow-j2-arrow)"/>
-        <path class="edge alt" data-from="E" data-to="RH" d="M480 184 L480 193Q480 200 487 200 L643 200Q650 200 650 207 L650 238" fill="none" stroke="#6f7883" stroke-width="1.25" stroke-opacity=".8" marker-end="url(#flow-j2-arrow)"/>
-        <path class="edge happy" data-from="H" data-to="H1" d="M450 282 L450 295Q450 300 455 300 L455 300Q460 300 460 305 L460 336" fill="none" stroke="#2f7a57" stroke-width="1.7" stroke-opacity="1" marker-end="url(#flow-j2-arrow-ok)"/>
-        <path class="edge happy" data-from="H1" data-to="RD" d="M480 394 L480 403Q480 410 487 410 L583 410Q590 410 590 417 L590 543Q590 550 597 550 L623 550Q630 550 630 557 L630 653Q630 660 623 660 L547 660Q540 660 540 667 L540 783Q540 790 533 790 L447 790Q440 790 440 797 L440 806" fill="none" stroke="#2f7a57" stroke-width="1.7" stroke-opacity="1" marker-end="url(#flow-j2-arrow-ok)"/>
-        <path class="edge alt" data-from="H1" data-to="RD" d="M500 394 L500 423Q500 430 507 430 L553 430Q560 430 560 437 L560 543Q560 550 553 550 L467 550Q460 550 460 557 L460 633Q460 640 467 640 L553 640Q560 640 560 647 L560 763Q560 770 553 770 L487 770Q480 770 480 777 L480 806" fill="none" stroke="#6f7883" stroke-width="1.25" stroke-opacity=".8" marker-end="url(#flow-j2-arrow)"/>
-        <path class="edge alt" data-from="H1" data-to="J3" d="M420 394 L420 403Q420 410 413 410 L237 410Q230 410 230 417 L230 459" fill="none" stroke="#6f7883" stroke-width="1.25" stroke-opacity=".8" marker-end="url(#flow-j2-arrow)"/>
-        <path class="edge alt" data-from="H1" data-to="W" d="M440 394 L440 448" fill="none" stroke="#6f7883" stroke-width="1.25" stroke-opacity=".8" marker-end="url(#flow-j2-arrow)"/>
-        <path class="edge alt" data-from="W" data-to="W1" d="M430 506 L430 543Q430 550 423 550 L117 550Q110 550 110 557 L110 565" fill="none" stroke="#6f7883" stroke-width="1.25" stroke-opacity=".8" marker-end="url(#flow-j2-arrow)"/>
-        <path class="edge alt" data-from="W1" data-to="X1" d="M110 613 L110 623Q110 630 117 630 L213 630Q220 630 220 637 L220 672" fill="none" stroke="#6f7883" stroke-width="1.25" stroke-opacity=".8" marker-end="url(#flow-j2-arrow)"/>
-        <path class="edge alt" data-from="W" data-to="W2" d="M460 506 L460 513Q460 520 453 520 L357 520Q350 520 350 527 L350 565" fill="none" stroke="#6f7883" stroke-width="1.25" stroke-opacity=".8" marker-end="url(#flow-j2-arrow)"/>
-        <path class="edge alt" data-from="W2" data-to="RD" d="M350 613 L350 623Q350 630 343 630 L337 630Q330 630 330 637 L330 783Q330 790 337 790 L413 790Q420 790 420 797 L420 806" fill="none" stroke="#6f7883" stroke-width="1.25" stroke-opacity=".8" marker-end="url(#flow-j2-arrow)"/>
-        <path class="edge alt" data-from="RH" data-to="RH0" d="M650 282 L650 293Q650 300 657 300 L683 300Q690 300 690 307 L690 347" fill="none" stroke="#6f7883" stroke-width="1.25" stroke-opacity=".8" marker-end="url(#flow-j2-arrow)"/>
-        <path class="edge alt" data-from="RH0" data-to="RH1" d="M690 383 L690 395Q690 400 695 400 L695 400Q700 400 700 405 L700 448" fill="none" stroke="#6f7883" stroke-width="1.25" stroke-opacity=".8" marker-end="url(#flow-j2-arrow)"/>
-        <path class="edge warn" data-from="RH1" data-to="RH2" d="M680 506 L680 513Q680 520 673 520 L547 520Q540 520 540 527 L540 565" fill="none" stroke="#bf4520" stroke-width="1.25" stroke-opacity="1" marker-end="url(#flow-j2-arrow-warn)"/>
-        <path class="edge retry" data-from="RH2" data-to="RH0" d="M616.2 580 L653 580Q660 580 660 573 L660 547Q660 540 667 540 L793 540Q800 540 800 533 L800 367Q800 360 793 360 L761.2 360" fill="none" stroke="#6f7883" stroke-width="1.25" stroke-opacity=".85" stroke-dasharray="5 4" marker-end="url(#flow-j2-arrow)"/>
-        <path class="edge alt" data-from="RH1" data-to="RH3" d="M710 506 L710 513Q710 520 717 520 L773 520Q780 520 780 527 L780 560" fill="none" stroke="#6f7883" stroke-width="1.25" stroke-opacity=".8" marker-end="url(#flow-j2-arrow)"/>
-        <path class="edge alt" data-from="RH3" data-to="RH4" d="M770 618 L770 624Q770 630 764 630 L527 630Q520 630 520 637 L520 653Q520 660 513 660 L447 660Q440 660 440 667 L440 679.5" fill="none" stroke="#6f7883" stroke-width="1.25" stroke-opacity=".8" marker-end="url(#flow-j2-arrow)"/>
-        <path class="edge alt" data-from="RH3" data-to="RH5" d="M800 618 L800 653Q800 660 793 660 L687 660Q680 660 680 667 L680 674.5" fill="none" stroke="#6f7883" stroke-width="1.25" stroke-opacity=".8" marker-end="url(#flow-j2-arrow)"/>
-        <path class="edge warn" data-from="RH5" data-to="NF" d="M700 732.5 L700 763Q700 770 693 770 L677 770Q670 770 670 777 L670 789" fill="none" stroke="#bf4520" stroke-width="1.25" stroke-opacity="1" marker-end="url(#flow-j2-arrow-warn)"/>
-        <path class="edge alt" data-from="NF" data-to="RH" d="M582 830 L567 830Q560 830 560 823 L560 787Q560 780 567 780 L893 780Q900 780 900 773 L900 327Q900 320 893 320 L567 320Q560 320 560 313 L560 267Q560 260 567 260 L582 260" fill="none" stroke="#6f7883" stroke-width="1.25" stroke-opacity=".8" marker-end="url(#flow-j2-arrow)"/>
-        <path class="edge alt" data-from="RH5" data-to="RD" d="M670 732.5 L670 743Q670 750 663 750 L507 750Q500 750 500 757 L500 806" fill="none" stroke="#6f7883" stroke-width="1.25" stroke-opacity=".8" marker-end="url(#flow-j2-arrow)"/>
-        <path class="edge happy" data-from="RD" data-to="P1" d="M450 850 L450 921" fill="none" stroke="#2f7a57" stroke-width="1.7" stroke-opacity="1" marker-end="url(#flow-j2-arrow-ok)"/>
-        <path class="edge happy" data-from="P1" data-to="P2" d="M450 969 L450 985Q450 990 455 990 L455 990Q460 990 460 995 L460 1023" fill="none" stroke="#2f7a57" stroke-width="1.7" stroke-opacity="1" marker-end="url(#flow-j2-arrow-ok)"/>
-        <path class="edge happy" data-from="P2" data-to="P3" d="M460 1071 L460 1085Q460 1090 465 1090 L465 1090Q470 1090 470 1095 L470 1125" fill="none" stroke="#2f7a57" stroke-width="1.7" stroke-opacity="1" marker-end="url(#flow-j2-arrow-ok)"/>
-        <path class="edge warn" data-from="P3" data-to="P4" d="M450 1183 L450 1237" fill="none" stroke="#bf4520" stroke-width="1.25" stroke-opacity="1" marker-end="url(#flow-j2-arrow-warn)"/>
-        <path class="edge alt" data-from="P4" data-to="P5" d="M450 1300 L450 1354" fill="none" stroke="#6f7883" stroke-width="1.25" stroke-opacity=".8" marker-end="url(#flow-j2-arrow)"/>
-        <path class="edge happy" data-from="P3" data-to="P5" d="M480 1183 L480 1193Q480 1200 487 1200 L553 1200Q560 1200 560 1207 L560 1333Q560 1340 553 1340 L487 1340Q480 1340 480 1347 L480 1354" fill="none" stroke="#2f7a57" stroke-width="1.7" stroke-opacity="1" marker-end="url(#flow-j2-arrow-ok)"/>
-        <path class="edge happy" data-from="P5" data-to="D" d="M460 1432 L460 1445Q460 1450 465 1450 L465 1450Q470 1450 470 1455 L470 1486" fill="none" stroke="#2f7a57" stroke-width="1.7" stroke-opacity="1" marker-end="url(#flow-j2-arrow-ok)"/>
-        <path class="edge happy" data-from="D" data-to="OK" d="M450 1544 L450 1555Q450 1560 455 1560 L455 1560Q460 1560 460 1565 L460 1603" fill="none" stroke="#2f7a57" stroke-width="1.7" stroke-opacity="1" marker-end="url(#flow-j2-arrow-ok)"/>
-        <path class="edge alt" data-from="D" data-to="D1" d="M480 1544 L480 1553Q480 1560 487 1560 L683 1560Q690 1560 690 1567 L690 1598" fill="none" stroke="#6f7883" stroke-width="1.25" stroke-opacity=".8" marker-end="url(#flow-j2-arrow)"/>
-        <path class="edge alt" data-from="D1" data-to="D2" d="M680 1656 L680 1693Q680 1700 673 1700 L357 1700Q350 1700 350 1707 L350 1717.5" fill="none" stroke="#6f7883" stroke-width="1.25" stroke-opacity=".8" marker-end="url(#flow-j2-arrow)"/>
-        <path class="edge alt" data-from="D2" data-to="D3" d="M350 1765.5 L350 1773Q350 1780 357 1780 L463 1780Q470 1780 470 1787 L470 1827" fill="none" stroke="#6f7883" stroke-width="1.25" stroke-opacity=".8" marker-end="url(#flow-j2-arrow)"/>
-        <path class="edge warn" data-from="D3" data-to="D4" d="M480 1885 L480 1913Q480 1920 473 1920 L457 1920Q450 1920 450 1927 L450 1939" fill="none" stroke="#bf4520" stroke-width="1.25" stroke-opacity="1" marker-end="url(#flow-j2-arrow-warn)"/>
-        <path class="edge alt" data-from="D4" data-to="OK2" d="M450 2002 L450 2013Q450 2020 457 2020 L463 2020Q470 2020 470 2027 L470 2056" fill="none" stroke="#6f7883" stroke-width="1.25" stroke-opacity=".8" marker-end="url(#flow-j2-arrow)"/>
-        <path class="edge alt" data-from="D3" data-to="OK2" d="M440 1885 L440 1893Q440 1900 433 1900 L377 1900Q370 1900 370 1907 L370 2033Q370 2040 377 2040 L433 2040Q440 2040 440 2047 L440 2056" fill="none" stroke="#6f7883" stroke-width="1.25" stroke-opacity=".8" marker-end="url(#flow-j2-arrow)"/>
-        <path class="edge alt" data-from="D1" data-to="KEEP" d="M710 1656 L710 1663Q710 1670 703 1670 L587 1670Q580 1670 580 1677 L580 1710" fill="none" stroke="#6f7883" stroke-width="1.25" stroke-opacity=".8" marker-end="url(#flow-j2-arrow)"/>
-        <path class="edge alt" data-from="KEEP" data-to="RD" d="M492 1750 L477 1750Q470 1750 470 1743 L470 1667Q470 1660 463 1660 L347 1660Q340 1660 340 1653 L340 827Q340 820 347 820 L394 820" fill="none" stroke="#6f7883" stroke-width="1.25" stroke-opacity=".8" marker-end="url(#flow-j2-arrow)"/>
+        <path class="edge happy" data-from="S" data-to="H" d="M 200 116 L 232 116" fill="none" stroke="#2f7a57" stroke-width="1.7" stroke-opacity="1" marker-end="url(#flow-j2-arrow-ok)"/>
+        <path class="edge happy" data-from="H" data-to="ST" d="M 392 116 L 444 116" fill="none" stroke="#2f7a57" stroke-width="1.7" stroke-opacity="1" marker-end="url(#flow-j2-arrow-ok)"/>
+        <path class="edge happy" data-from="ST" data-to="R" d="M 548 116 L 616 116" fill="none" stroke="#2f7a57" stroke-width="1.7" stroke-opacity="1" marker-end="url(#flow-j2-arrow-ok)"/>
+        <path class="edge alt" data-from="ST" data-to="W" d="M 496 160 L 496 232" fill="none" stroke="#6f7883" stroke-width="1.25" stroke-opacity=".8" marker-end="url(#flow-j2-arrow)"/>
+        <path class="edge error" data-from="W" data-to="J" d="M 496 288 L 496 376" fill="none" stroke="#bf4520" stroke-width="1.25" stroke-opacity="1" marker-end="url(#flow-j2-arrow-warn)"/>
         </g>
         <g class="edge-labels">
-        <g class="edge-label alt" data-from="E" data-to="H"><rect x="397" y="212" width="106" height="14" rx="3" fill="#f5f5f5"/><text x="450" y="222.2" text-anchor="middle" font-family="'Geist Mono', ui-monospace, 'SF Mono', monospace" font-size="9.5" letter-spacing=".2" fill="#4f5d75" fill-opacity=".9">check the status</text></g>
-        <g class="edge-label alt" data-from="E" data-to="RH"><rect x="492" y="193" width="146" height="14" rx="3" fill="#f5f5f5"/><text x="565" y="203.2" text-anchor="middle" font-family="'Geist Mono', ui-monospace, 'SF Mono', monospace" font-size="9.5" letter-spacing=".2" fill="#4f5d75" fill-opacity=".9">bill ignores my reading</text></g>
-        <g class="edge-label happy" data-from="H1" data-to="RD"><rect x="506" y="403" width="58" height="14" rx="3" fill="#f5f5f5"/><text x="535" y="413.2" text-anchor="middle" font-family="'Geist Mono', ui-monospace, 'SF Mono', monospace" font-size="9.5" letter-spacing=".2" fill="#2f7a57" fill-opacity="1">Accepted</text></g>
-        <g class="edge-label alt" data-from="H1" data-to="RD"><rect x="366" y="728" width="164" height="14" rx="3" fill="#f5f5f5"/><text x="448" y="738.2" text-anchor="middle" font-family="'Geist Mono', ui-monospace, 'SF Mono', monospace" font-size="9.5" letter-spacing=".2" fill="#4f5d75" fill-opacity=".9">Marked as submitted by you</text></g>
-        <g class="edge-label alt" data-from="H1" data-to="J3"><rect x="296" y="403" width="58" height="14" rx="3" fill="#f5f5f5"/><text x="325" y="413.2" text-anchor="middle" font-family="'Geist Mono', ui-monospace, 'SF Mono', monospace" font-size="9.5" letter-spacing=".2" fill="#4f5d75" fill-opacity=".9">Rejected</text></g>
-        <g class="edge-label alt" data-from="H1" data-to="W"><rect x="387" y="414" width="106" height="14" rx="3" fill="#f5f5f5"/><text x="440" y="424.2" text-anchor="middle" font-family="'Geist Mono', ui-monospace, 'SF Mono', monospace" font-size="9.5" letter-spacing=".2" fill="#4f5d75" fill-opacity=".9">Sent to supplier</text></g>
-        <g class="edge-label alt" data-from="W" data-to="W1"><rect x="419" y="528.04" width="22" height="14" rx="3" fill="#f5f5f5"/><text x="430" y="538.24" text-anchor="middle" font-family="'Geist Mono', ui-monospace, 'SF Mono', monospace" font-size="9.5" letter-spacing=".2" fill="#4f5d75" fill-opacity=".9">no</text></g>
-        <g class="edge-label alt" data-from="W" data-to="W2"><rect x="391" y="513" width="28" height="14" rx="3" fill="#f5f5f5"/><text x="405" y="523.2" text-anchor="middle" font-family="'Geist Mono', ui-monospace, 'SF Mono', monospace" font-size="9.5" letter-spacing=".2" fill="#4f5d75" fill-opacity=".9">yes</text></g>
-        <g class="edge-label warn" data-from="RH1" data-to="RH2"><rect x="599" y="513" width="22" height="14" rx="3" fill="#f5f5f5"/><text x="610" y="523.2" text-anchor="middle" font-family="'Geist Mono', ui-monospace, 'SF Mono', monospace" font-size="9.5" letter-spacing=".2" fill="#bf4520" fill-opacity="1">no</text></g>
-        <g class="edge-label alt" data-from="RH1" data-to="RH3"><rect x="731" y="513" width="28" height="14" rx="3" fill="#f5f5f5"/><text x="745" y="523.2" text-anchor="middle" font-family="'Geist Mono', ui-monospace, 'SF Mono', monospace" font-size="9.5" letter-spacing=".2" fill="#4f5d75" fill-opacity=".9">yes</text></g>
-        <g class="edge-label alt" data-from="RH3" data-to="RH4"><rect x="634" y="623" width="22" height="14" rx="3" fill="#f5f5f5"/><text x="645" y="633.2" text-anchor="middle" font-family="'Geist Mono', ui-monospace, 'SF Mono', monospace" font-size="9.5" letter-spacing=".2" fill="#4f5d75" fill-opacity=".9">no</text></g>
-        <g class="edge-label alt" data-from="RH3" data-to="RH5"><rect x="786" y="632" width="28" height="14" rx="3" fill="#f5f5f5"/><text x="800" y="642.2" text-anchor="middle" font-family="'Geist Mono', ui-monospace, 'SF Mono', monospace" font-size="9.5" letter-spacing=".2" fill="#4f5d75" fill-opacity=".9">yes</text></g>
-        <g class="edge-label warn" data-from="RH5" data-to="NF"><rect x="689" y="744.25" width="22" height="14" rx="3" fill="#f5f5f5"/><text x="700" y="754.45" text-anchor="middle" font-family="'Geist Mono', ui-monospace, 'SF Mono', monospace" font-size="9.5" letter-spacing=".2" fill="#bf4520" fill-opacity="1">no</text></g>
-        <g class="edge-label alt" data-from="RH5" data-to="RD"><rect x="571" y="743" width="28" height="14" rx="3" fill="#f5f5f5"/><text x="585" y="753.2" text-anchor="middle" font-family="'Geist Mono', ui-monospace, 'SF Mono', monospace" font-size="9.5" letter-spacing=".2" fill="#4f5d75" fill-opacity=".9">yes</text></g>
-        <g class="edge-label warn" data-from="P3" data-to="P4"><rect x="439" y="1203" width="22" height="14" rx="3" fill="#f5f5f5"/><text x="450" y="1213.2" text-anchor="middle" font-family="'Geist Mono', ui-monospace, 'SF Mono', monospace" font-size="9.5" letter-spacing=".2" fill="#bf4520" fill-opacity="1">no</text></g>
-        <g class="edge-label happy" data-from="P3" data-to="P5"><rect x="506" y="1193" width="28" height="14" rx="3" fill="#f5f5f5"/><text x="520" y="1203.2" text-anchor="middle" font-family="'Geist Mono', ui-monospace, 'SF Mono', monospace" font-size="9.5" letter-spacing=".2" fill="#2f7a57" fill-opacity="1">yes</text></g>
-        <g class="edge-label happy" data-from="D" data-to="OK"><rect x="446" y="1574.5" width="28" height="14" rx="3" fill="#f5f5f5"/><text x="460" y="1584.7" text-anchor="middle" font-family="'Geist Mono', ui-monospace, 'SF Mono', monospace" font-size="9.5" letter-spacing=".2" fill="#2f7a57" fill-opacity="1">yes</text></g>
-        <g class="edge-label alt" data-from="D" data-to="D1"><rect x="574" y="1553" width="22" height="14" rx="3" fill="#f5f5f5"/><text x="585" y="1563.2" text-anchor="middle" font-family="'Geist Mono', ui-monospace, 'SF Mono', monospace" font-size="9.5" letter-spacing=".2" fill="#4f5d75" fill-opacity=".9">no</text></g>
-        <g class="edge-label alt" data-from="D1" data-to="D2"><rect x="666" y="1678.04" width="28" height="14" rx="3" fill="#f5f5f5"/><text x="680" y="1688.24" text-anchor="middle" font-family="'Geist Mono', ui-monospace, 'SF Mono', monospace" font-size="9.5" letter-spacing=".2" fill="#4f5d75" fill-opacity=".9">yes</text></g>
-        <g class="edge-label warn" data-from="D3" data-to="D4"><rect x="469" y="1895.5" width="22" height="14" rx="3" fill="#f5f5f5"/><text x="480" y="1905.7" text-anchor="middle" font-family="'Geist Mono', ui-monospace, 'SF Mono', monospace" font-size="9.5" letter-spacing=".2" fill="#bf4520" fill-opacity="1">no</text></g>
-        <g class="edge-label alt" data-from="D3" data-to="OK2"><rect x="391" y="1893" width="28" height="14" rx="3" fill="#f5f5f5"/><text x="405" y="1903.2" text-anchor="middle" font-family="'Geist Mono', ui-monospace, 'SF Mono', monospace" font-size="9.5" letter-spacing=".2" fill="#4f5d75" fill-opacity=".9">yes</text></g>
-        <g class="edge-label alt" data-from="D1" data-to="KEEP"><rect x="634" y="1663" width="22" height="14" rx="3" fill="#f5f5f5"/><text x="645" y="1673.2" text-anchor="middle" font-family="'Geist Mono', ui-monospace, 'SF Mono', monospace" font-size="9.5" letter-spacing=".2" fill="#4f5d75" fill-opacity=".9">no</text></g>
+        <g class="edge-label happy" data-from="ST" data-to="R"><rect x="567.0" y="94.0" width="30" height="14" rx="3" fill="#f5f5f5"/><text x="582.0" y="104.2" text-anchor="middle" font-family="'Geist Mono', ui-monospace, 'SF Mono', monospace" font-size="9.5" letter-spacing=".2" fill="#2f7a57" fill-opacity="1">YES</text></g>
+        <g class="edge-label alt" data-from="ST" data-to="W"><rect x="504.0" y="189.0" width="54" height="14" rx="3" fill="#f5f5f5"/><text x="531.0" y="199.2" text-anchor="middle" font-family="'Geist Mono', ui-monospace, 'SF Mono', monospace" font-size="9.5" letter-spacing=".2" fill="#4f5d75" fill-opacity=".8">NOT YET</text></g>
+        <g class="edge-label error" data-from="W" data-to="J"><rect x="504.0" y="325.0" width="65" height="14" rx="3" fill="#f5f5f5"/><text x="536.5" y="335.2" text-anchor="middle" font-family="'Geist Mono', ui-monospace, 'SF Mono', monospace" font-size="9.5" letter-spacing=".2" fill="#bf4520" fill-opacity="1">NO ANSWER</text></g>
         </g>
         <g class="nodes">
-        <g class="node stadium" data-node="S" tabindex="0" role="button" aria-label="Need to know or prove a reading">
-        <rect x="372" y="24" width="175.2" height="48" rx="24" fill="#fdfdfc" stroke="#b9bdb6" stroke-width="1.3"/>
-        <text x="459.6" y="44.5" text-anchor="middle" font-family="Geist, 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#2d3142">Need to know or prove</text>
-        <text x="459.6" y="59.5" text-anchor="middle" font-family="Geist, 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#2d3142">a reading</text>
+        <g class="node stadium is-happy" data-node="S" tabindex="0" role="button" aria-label="Status or proof — be sure, then prove">
+        <rect x="40" y="88" width="160" height="56" rx="28" fill="#f5f5f5"/>
+        <rect x="40" y="88" width="160" height="56" rx="28" fill="#e8f3ee" stroke="#2f7a57" stroke-width="1.3"/>
+        <text x="120" y="109" text-anchor="middle" font-family="Geist, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="600" fill="#22402f">Status or proof</text>
+        <text x="120" y="127" text-anchor="middle" font-family="'Geist Mono', ui-monospace, 'SF Mono', monospace" font-size="9.5" fill="#4f5d75">be sure, then prove</text>
         </g>
-        <g class="node diamond" data-node="E" tabindex="0" role="button" aria-label="Why now?">
-        <path d="M460 126L535 155L460 184L385 155Z" fill="#fdfdfc" stroke="#b9bdb6" stroke-width="1.3"/>
-        <text x="460" y="159" text-anchor="middle" font-family="Geist, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" fill="#2d3142">Why now?</text>
+        <g class="node rect is-happy" data-node="H" tabindex="0" role="button" aria-label="Home — last reading status">
+        <rect x="232" y="88" width="160" height="56" rx="6" fill="#f5f5f5"/>
+        <rect x="232" y="88" width="160" height="56" rx="6" fill="#e8f3ee" stroke="#2f7a57" stroke-width="1.3"/>
+        <text x="312" y="110" text-anchor="middle" font-family="Geist, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="600" fill="#22402f">Home</text>
+        <text x="312" y="129" text-anchor="middle" font-family="'Geist Mono', ui-monospace, 'SF Mono', monospace" font-size="9.5" fill="#4f5d75">last reading status</text>
         </g>
-        <g class="node rect is-happy" data-node="H" tabindex="0" role="button" aria-label="Home main · home.html">
-        <rect x="394" y="238" width="132" height="44" rx="6" fill="#e8f3ee" stroke="#2f7a57" stroke-width="1.3"/>
-        <text x="406" y="257" font-family="Geist, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="600" fill="#22402f">Home</text>
-        <text x="406" y="271" font-family="'Geist Mono', ui-monospace, 'SF Mono', monospace" font-size="9.5" fill="#4f5d75">main · home.html</text>
+        <g class="node diamond" data-node="ST" tabindex="0" role="button" aria-label="Accepted?">
+        <path d="M496 72L548 116L496 160L444 116Z" fill="#fdfdfc" stroke="#b9bdb6" stroke-width="1.3"/>
+        <text x="496" y="120" text-anchor="middle" font-family="Geist, 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="600" fill="#2d3142">Accepted?</text>
         </g>
-        <g class="node rect" data-node="RH" tabindex="0" role="button" aria-label="Reading history readings.html">
-        <rect x="582" y="238" width="136.5" height="44" rx="6" fill="#fdfdfc" stroke="#b9bdb6" stroke-width="1.3"/>
-        <text x="594" y="257" font-family="Geist, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="600" fill="#2d3142">Reading history</text>
-        <text x="594" y="271" font-family="'Geist Mono', ui-monospace, 'SF Mono', monospace" font-size="9.5" fill="#4f5d75">readings.html</text>
+        <g class="node rect is-neutral" data-node="W" tabindex="0" role="button" aria-label="Sent: answer due — check back on 22 Dec">
+        <rect x="416" y="232" width="160" height="56" rx="6" fill="#f5f5f5"/>
+        <rect x="416" y="232" width="160" height="56" rx="6" fill="#eef0f2" stroke="#9aa3ad" stroke-width="1.3"/>
+        <text x="496" y="254" text-anchor="middle" font-family="Geist, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="600" fill="#3f4854">Sent: answer due</text>
+        <text x="496" y="273" text-anchor="middle" font-family="'Geist Mono', ui-monospace, 'SF Mono', monospace" font-size="9.5" fill="#4f5d75">check back on 22 Dec</text>
         </g>
-        <g class="node diamond is-happy" data-node="H1" tabindex="0" role="button" aria-label="Last reading status?">
-        <path d="M460 336L566 365L460 394L354 365Z" fill="#e8f3ee" stroke="#2f7a57" stroke-width="1.3"/>
-        <text x="460" y="369" text-anchor="middle" font-family="Geist, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" fill="#22402f">Last reading status?</text>
+        <g class="node stadium is-happy" data-node="R" tabindex="0" role="button" aria-label="Proof saved — values · dates · status">
+        <rect x="616" y="86" width="200" height="60" rx="30" fill="#f5f5f5"/>
+        <rect x="616" y="86" width="200" height="60" rx="30" fill="#e8f3ee" stroke="#2f7a57" stroke-width="1.3"/>
+        <text x="716" y="109" text-anchor="middle" font-family="Geist, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="600" fill="#22402f">Proof saved</text>
+        <text x="716" y="127" text-anchor="middle" font-family="'Geist Mono', ui-monospace, 'SF Mono', monospace" font-size="9.5" fill="#4f5d75">values · dates · status</text>
         </g>
-        <g class="node rect is-happy" data-node="RD" tabindex="0" role="button" aria-label="Reading reading.html">
-        <rect x="394" y="806" width="132" height="44" rx="6" fill="#e8f3ee" stroke="#2f7a57" stroke-width="1.3"/>
-        <text x="406" y="825" font-family="Geist, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="600" fill="#22402f">Reading</text>
-        <text x="406" y="839" font-family="'Geist Mono', ui-monospace, 'SF Mono', monospace" font-size="9.5" fill="#4f5d75">reading.html</text>
-        </g>
-        <g class="node stadium" data-node="J3" tabindex="0" role="button" aria-label="Continue in flow J3">
-        <rect x="137" y="459" width="160.8" height="36" rx="18" fill="#fdfdfc" stroke="#b9bdb6" stroke-width="1.3"/>
-        <text x="217.4" y="481" text-anchor="middle" font-family="Geist, 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#2d3142">Continue in flow J3</text>
-        </g>
-        <g class="node diamond" data-node="W" tabindex="0" role="button" aria-label="Past the expected time?">
-        <path d="M449.2 448L544.4 477L449.2 506L354 477Z" fill="#fdfdfc" stroke="#b9bdb6" stroke-width="1.3"/>
-        <text x="449.2" y="474" text-anchor="middle" font-family="Geist, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" fill="#2d3142">Past the expected</text>
-        <text x="449.2" y="488" text-anchor="middle" font-family="Geist, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" fill="#2d3142">time?</text>
-        </g>
-        <g class="node round" data-node="W1" tabindex="0" role="button" aria-label="Status: Sent, answer expected by date">
-        <rect x="29" y="565" width="168" height="48" rx="10" fill="#fdfdfc" stroke="#b9bdb6" stroke-width="1.3"/>
-        <text x="113" y="585.5" text-anchor="middle" font-family="Geist, 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#2d3142">Status: Sent, answer</text>
-        <text x="113" y="600.5" text-anchor="middle" font-family="Geist, 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#2d3142">expected by date</text>
-        </g>
-        <g class="node stadium" data-node="X1" tabindex="0" role="button" aria-label="Closed for now: user knows when to look again">
-        <rect x="123" y="672" width="168" height="63" rx="31.5" fill="#fdfdfc" stroke="#b9bdb6" stroke-width="1.3"/>
-        <text x="207" y="692.5" text-anchor="middle" font-family="Geist, 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#2d3142">Closed for now: user</text>
-        <text x="207" y="707.5" text-anchor="middle" font-family="Geist, 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#2d3142">knows when to look</text>
-        <text x="207" y="722.5" text-anchor="middle" font-family="Geist, 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#2d3142">again</text>
-        </g>
-        <g class="node round" data-node="W2" tabindex="0" role="button" aria-label="Notice: no answer yet, what you can do">
-        <rect x="253" y="565" width="168" height="48" rx="10" fill="#fdfdfc" stroke="#b9bdb6" stroke-width="1.3"/>
-        <text x="337" y="585.5" text-anchor="middle" font-family="Geist, 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#2d3142">Notice: no answer</text>
-        <text x="337" y="600.5" text-anchor="middle" font-family="Geist, 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#2d3142">yet, what you can do</text>
-        </g>
-        <g class="node round" data-node="RH0" tabindex="0" role="button" aria-label="Loading readings">
-        <rect x="622" y="347" width="139.2" height="36" rx="10" fill="#eef0f2" stroke="#9aa3ad" stroke-width="1.3"/>
-        <text x="691.6" y="369" text-anchor="middle" font-family="Geist, 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#3f4854">Loading readings</text>
-        </g>
-        <g class="node diamond" data-node="RH1" tabindex="0" role="button" aria-label="Readings loaded?">
-        <path d="M691.6 448L783.2 477L691.6 506L600 477Z" fill="#fdfdfc" stroke="#b9bdb6" stroke-width="1.3"/>
-        <text x="691.6" y="481" text-anchor="middle" font-family="Geist, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" fill="#2d3142">Readings loaded?</text>
-        </g>
-        <g class="node round" data-node="RH2" tabindex="0" role="button" aria-label="Error: could not load. Retry">
-        <rect x="477" y="565" width="139.2" height="48" rx="10" fill="#fbefed" stroke="#bf4520" stroke-width="1.3"/>
-        <text x="546.6" y="585.5" text-anchor="middle" font-family="Geist, 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#7c2a14">Error: could not</text>
-        <text x="546.6" y="600.5" text-anchor="middle" font-family="Geist, 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#7c2a14">load. Retry</text>
-        </g>
-        <g class="node diamond" data-node="RH3" tabindex="0" role="button" aria-label="Any readings for this meter?">
-        <path d="M781.6 560L891.2 589L781.6 618L672 589Z" fill="#fdfdfc" stroke="#b9bdb6" stroke-width="1.3"/>
-        <text x="781.6" y="586" text-anchor="middle" font-family="Geist, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" fill="#2d3142">Any readings for this</text>
-        <text x="781.6" y="600" text-anchor="middle" font-family="Geist, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" fill="#2d3142">meter?</text>
-        </g>
-        <g class="node stadium" data-node="RH4" tabindex="0" role="button" aria-label="Empty: no readings yet. Nothing to prove">
-        <rect x="347" y="679.5" width="175.2" height="48" rx="24" fill="#eef0f2" stroke="#9aa3ad" stroke-width="1.3"/>
-        <text x="434.6" y="700" text-anchor="middle" font-family="Geist, 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#3f4854">Empty: no readings</text>
-        <text x="434.6" y="715" text-anchor="middle" font-family="Geist, 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#3f4854">yet. Nothing to prove</text>
-        </g>
-        <g class="node diamond" data-node="RH5" tabindex="0" role="button" aria-label="Reading for that date found?">
-        <path d="M687.6 674.5L797.2 703.5L687.6 732.5L578 703.5Z" fill="#fdfdfc" stroke="#b9bdb6" stroke-width="1.3"/>
-        <text x="687.6" y="700.5" text-anchor="middle" font-family="Geist, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" fill="#2d3142">Reading for that date</text>
-        <text x="687.6" y="714.5" text-anchor="middle" font-family="Geist, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" fill="#2d3142">found?</text>
-        </g>
-        <g class="node round" data-node="NF" tabindex="0" role="button" aria-label="No record in Electro Depo: show guidance to check supplier channel">
-        <rect x="582" y="789" width="168" height="78" rx="10" fill="#fbefed" stroke="#bf4520" stroke-width="1.3"/>
-        <text x="666" y="809.5" text-anchor="middle" font-family="Geist, 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#7c2a14">No record in Electro</text>
-        <text x="666" y="824.5" text-anchor="middle" font-family="Geist, 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#7c2a14">Depo: show guidance</text>
-        <text x="666" y="839.5" text-anchor="middle" font-family="Geist, 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#7c2a14">to check supplier</text>
-        <text x="666" y="854.5" text-anchor="middle" font-family="Geist, 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#7c2a14">channel</text>
-        </g>
-        <g class="node round is-happy" data-node="P1" tabindex="0" role="button" aria-label="Open the submission confirmation">
-        <rect x="380" y="921" width="160.8" height="48" rx="10" fill="#e8f3ee" stroke="#2f7a57" stroke-width="1.3"/>
-        <text x="460.4" y="941.5" text-anchor="middle" font-family="Geist, 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#22402f">Open the submission</text>
-        <text x="460.4" y="956.5" text-anchor="middle" font-family="Geist, 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#22402f">confirmation</text>
-        </g>
-        <g class="node round is-happy" data-node="P2" tabindex="0" role="button" aria-label="Loading: creating the PDF">
-        <rect x="372" y="1023" width="175.2" height="48" rx="10" fill="#e8f3ee" stroke="#2f7a57" stroke-width="1.3"/>
-        <text x="459.6" y="1043.5" text-anchor="middle" font-family="Geist, 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#22402f">Loading: creating the</text>
-        <text x="459.6" y="1058.5" text-anchor="middle" font-family="Geist, 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#22402f">PDF</text>
-        </g>
-        <g class="node diamond is-happy" data-node="P3" tabindex="0" role="button" aria-label="PDF created?">
-        <path d="M460.2 1125L537.4 1154L460.2 1183L383 1154Z" fill="#e8f3ee" stroke="#2f7a57" stroke-width="1.3"/>
-        <text x="460.2" y="1158" text-anchor="middle" font-family="Geist, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" fill="#22402f">PDF created?</text>
-        </g>
-        <g class="node round" data-node="P4" tabindex="0" role="button" aria-label="Error: show the details on screen to copy">
-        <rect x="376" y="1237" width="168" height="63" rx="10" fill="#fbefed" stroke="#bf4520" stroke-width="1.3"/>
-        <text x="460" y="1257.5" text-anchor="middle" font-family="Geist, 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#7c2a14">Error: show the</text>
-        <text x="460" y="1272.5" text-anchor="middle" font-family="Geist, 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#7c2a14">details on screen to</text>
-        <text x="460" y="1287.5" text-anchor="middle" font-family="Geist, 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#7c2a14">copy</text>
-        </g>
-        <g class="node round is-happy" data-node="P5" tabindex="0" role="button" aria-label="Proof: values, reading date, time sent, meter and contract numbers, status">
-        <rect x="369" y="1354" width="182.4" height="78" rx="10" fill="#e8f3ee" stroke="#2f7a57" stroke-width="1.3"/>
-        <text x="460.2" y="1374.5" text-anchor="middle" font-family="Geist, 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#22402f">Proof: values, reading</text>
-        <text x="460.2" y="1389.5" text-anchor="middle" font-family="Geist, 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#22402f">date, time sent, meter</text>
-        <text x="460.2" y="1404.5" text-anchor="middle" font-family="Geist, 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#22402f">and contract numbers,</text>
-        <text x="460.2" y="1419.5" text-anchor="middle" font-family="Geist, 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#22402f">status</text>
-        </g>
-        <g class="node diamond is-happy" data-node="D" tabindex="0" role="button" aria-label="Status is Accepted?">
-        <path d="M460.4 1486L562.8 1515L460.4 1544L358 1515Z" fill="#e8f3ee" stroke="#2f7a57" stroke-width="1.3"/>
-        <text x="460.4" y="1519" text-anchor="middle" font-family="Geist, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" fill="#22402f">Status is Accepted?</text>
-        </g>
-        <g class="node stadium is-happy" data-node="OK" tabindex="0" role="button" aria-label="Job closed: accepted, proof saved">
-        <rect x="372" y="1603" width="175.2" height="48" rx="24" fill="#e8f3ee" stroke="#2f7a57" stroke-width="1.3"/>
-        <text x="459.6" y="1623.5" text-anchor="middle" font-family="Geist, 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#22402f">Job closed: accepted,</text>
-        <text x="459.6" y="1638.5" text-anchor="middle" font-family="Geist, 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#22402f">proof saved</text>
-        </g>
-        <g class="node diamond" data-node="D1" tabindex="0" role="button" aria-label="Send proof to the supplier?">
-        <path d="M699.2 1598L794.4 1627L699.2 1656L604 1627Z" fill="#fdfdfc" stroke="#b9bdb6" stroke-width="1.3"/>
-        <text x="699.2" y="1624" text-anchor="middle" font-family="Geist, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" fill="#2d3142">Send proof to the</text>
-        <text x="699.2" y="1638" text-anchor="middle" font-family="Geist, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" fill="#2d3142">supplier?</text>
-        </g>
-        <g class="node round" data-node="D2" tabindex="0" role="button" aria-label="Pre-filled email with the proof">
-        <rect x="260" y="1717.5" width="175.2" height="48" rx="10" fill="#fdfdfc" stroke="#b9bdb6" stroke-width="1.3"/>
-        <text x="347.6" y="1738" text-anchor="middle" font-family="Geist, 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#2d3142">Pre-filled email with</text>
-        <text x="347.6" y="1753" text-anchor="middle" font-family="Geist, 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#2d3142">the proof</text>
-        </g>
-        <g class="node diamond" data-node="D3" tabindex="0" role="button" aria-label="Email sent?">
-        <path d="M460 1827L535 1856L460 1885L385 1856Z" fill="#fdfdfc" stroke="#b9bdb6" stroke-width="1.3"/>
-        <text x="460" y="1860" text-anchor="middle" font-family="Geist, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" fill="#2d3142">Email sent?</text>
-        </g>
-        <g class="node round" data-node="D4" tabindex="0" role="button" aria-label="Error: download the PDF and send it yourself">
-        <rect x="380" y="1939" width="160.8" height="63" rx="10" fill="#fbefed" stroke="#bf4520" stroke-width="1.3"/>
-        <text x="460.4" y="1959.5" text-anchor="middle" font-family="Geist, 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#7c2a14">Error: download the</text>
-        <text x="460.4" y="1974.5" text-anchor="middle" font-family="Geist, 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#7c2a14">PDF and send it</text>
-        <text x="460.4" y="1989.5" text-anchor="middle" font-family="Geist, 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#7c2a14">yourself</text>
-        </g>
-        <g class="node stadium" data-node="OK2" tabindex="0" role="button" aria-label="Job closed: proof sent, wait for the supplier">
-        <rect x="383" y="2056" width="153.6" height="63" rx="31.5" fill="#fdfdfc" stroke="#b9bdb6" stroke-width="1.3"/>
-        <text x="459.8" y="2076.5" text-anchor="middle" font-family="Geist, 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#2d3142">Job closed: proof</text>
-        <text x="459.8" y="2091.5" text-anchor="middle" font-family="Geist, 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#2d3142">sent, wait for the</text>
-        <text x="459.8" y="2106.5" text-anchor="middle" font-family="Geist, 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#2d3142">supplier</text>
-        </g>
-        <g class="node round" data-node="KEEP" tabindex="0" role="button" aria-label="Keep proof saved in Electro Depo; return to Reading">
-        <rect x="492" y="1710" width="168" height="63" rx="10" fill="#fdfdfc" stroke="#b9bdb6" stroke-width="1.3"/>
-        <text x="576" y="1730.5" text-anchor="middle" font-family="Geist, 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#2d3142">Keep proof saved in</text>
-        <text x="576" y="1745.5" text-anchor="middle" font-family="Geist, 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#2d3142">Electro Depo; return</text>
-        <text x="576" y="1760.5" text-anchor="middle" font-family="Geist, 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#2d3142">to Reading</text>
+        <g class="node rect is-error" data-node="J" tabindex="0" role="button" aria-label="Continue in J3 — rejected or no answer">
+        <rect x="416" y="376" width="160" height="56" rx="6" fill="#f5f5f5"/>
+        <rect x="416" y="376" width="160" height="56" rx="6" fill="#fbefed" stroke="#bf4520" stroke-width="1.3"/>
+        <text x="496" y="398" text-anchor="middle" font-family="Geist, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="600" fill="#7c2a14">Continue in J3</text>
+        <text x="496" y="417" text-anchor="middle" font-family="'Geist Mono', ui-monospace, 'SF Mono', monospace" font-size="9.5" fill="#4f5d75">rejected or no answer</text>
         </g>
         </g>
         </svg>
       </div>
-      <p class="flow-hint"><b>Happy path:</b> check the status from Home → last status Accepted → Reading → proof PDF created → job closed (accepted, proof saved).</p>
-      <div class="flow-note">No dead end: missing record shows guidance and returns to history; unsent proof stays saved and returns to Reading.</div>
+      <p class="flow-hint"><b>Happy path:</b> Status or proof → Home → last status Accepted → Proof saved.</p>
+      <div class="flow-note">No dead end: a sent reading shows the date an answer is due; a rejection or a missing answer continues in J3.</div>
     </div>
 
-    <!-- Source outline: flows.md → "P2 / J0". Hand-built SVG on the diagram-design paper skin; keep in sync with flows.md. -->
+    <!-- Simplified overview of flows.md → "P2 / J0". Hand-built SVG on the diagram-design paper skin; the full branch set stays in flows.md. -->
     <div class="flow-block" id="flow-j0">
       <h3>P2 / J0 — Hand over the reading and know at once what I owe</h3>
       <div class="flow-meta">Main job. Screens: <code>home.html</code>, <code>contract.html</code>, <code>forecast.html</code>. Connects to J2/J3 when unresolved.</div>
       <div class="flow-canvas">
-        <svg class="flowchart" viewBox="0 0 920 3524" role="img" aria-labelledby="flow-j0-t flow-j0-d" xmlns="http://www.w3.org/2000/svg">
-        <title id="flow-j0-t">P2 / J0 — Hand over the reading, know what you owe</title>
-        <desc id="flow-j0-d">Flowchart: submit the monthly reading and know at once what is due.</desc>
+        <svg class="flowchart" viewBox="0 0 960 472" role="img" aria-labelledby="flow-j0-t flow-j0-d" xmlns="http://www.w3.org/2000/svg">
+        <title id="flow-j0-t">P2 / J0 — Hand over the reading and know at once what I owe</title>
+        <desc id="flow-j0-d">Simplified flowchart: submit the monthly reading and know what is due.</desc>
         <defs>
-        <marker id="flow-j0-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#4f5d75"/></marker>
+        <marker id="flow-j0-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#6f7883"/></marker>
         <marker id="flow-j0-arrow-ok" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#2f7a57"/></marker>
         <marker id="flow-j0-arrow-warn" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#bf4520"/></marker>
         </defs>
-        <rect width="920" height="3524" fill="#f5f5f5"/>
+        <rect width="960" height="472" fill="#f5f5f5"/>
         <g class="edges">
-        <path class="edge alt" data-from="S" data-to="H" d="M470 72 L470 103Q470 110 463 110 L457 110Q450 110 450 117 L450 126" fill="none" stroke="#6f7883" stroke-width="1.25" stroke-opacity=".8" marker-end="url(#flow-j0-arrow)"/>
-        <path class="edge happy" data-from="H" data-to="H0" d="M450 170 L450 224" fill="none" stroke="#2f7a57" stroke-width="1.7" stroke-opacity="1" marker-end="url(#flow-j0-arrow-ok)"/>
-        <path class="edge happy" data-from="H0" data-to="H1" d="M450 260 L450 275Q450 280 455 280 L455 280Q460 280 460 285 L460 314" fill="none" stroke="#2f7a57" stroke-width="1.7" stroke-opacity="1" marker-end="url(#flow-j0-arrow-ok)"/>
-        <path class="edge warn" data-from="H1" data-to="H2" d="M480 372 L480 383Q480 390 487 390 L683 390Q690 390 690 397 L690 431" fill="none" stroke="#bf4520" stroke-width="1.25" stroke-opacity="1" marker-end="url(#flow-j0-arrow-warn)"/>
-        <path class="edge retry" data-from="H2" data-to="H0" d="M608 460 L597 460Q590 460 590 453 L590 417Q590 410 583 410 L367 410Q360 410 360 403 L360 237Q360 230 367 230 L376 230" fill="none" stroke="#6f7883" stroke-width="1.25" stroke-opacity=".85" stroke-dasharray="5 4" marker-end="url(#flow-j0-arrow)"/>
-        <path class="edge happy" data-from="H1" data-to="C" d="M450 372 L450 385Q450 390 455 390 L455 390Q460 390 460 395 L460 426" fill="none" stroke="#2f7a57" stroke-width="1.7" stroke-opacity="1" marker-end="url(#flow-j0-arrow-ok)"/>
-        <path class="edge alt" data-from="C" data-to="C1" d="M470 484 L470 493Q470 500 477 500 L683 500Q690 500 690 507 L690 543" fill="none" stroke="#6f7883" stroke-width="1.25" stroke-opacity=".8" marker-end="url(#flow-j0-arrow)"/>
-        <path class="edge alt" data-from="C1" data-to="CT" d="M690 591 L690 623Q690 630 683 630 L377 630Q370 630 370 637 L370 652" fill="none" stroke="#6f7883" stroke-width="1.25" stroke-opacity=".8" marker-end="url(#flow-j0-arrow)"/>
-        <path class="edge alt" data-from="CT" data-to="CT1" d="M370 696 L370 703Q370 710 377 710 L673 710Q680 710 680 717 L680 752" fill="none" stroke="#6f7883" stroke-width="1.25" stroke-opacity=".8" marker-end="url(#flow-j0-arrow)"/>
-        <path class="edge alt" data-from="CT1" data-to="CT2" d="M680 815 L680 843Q680 850 673 850 L667 850Q660 850 660 857 L660 869" fill="none" stroke="#6f7883" stroke-width="1.25" stroke-opacity=".8" marker-end="url(#flow-j0-arrow)"/>
-        <path class="edge warn" data-from="CT2" data-to="CT3" d="M660 927 L660 933.5Q660 940 666.5 940 L683 940Q690 940 690 947 L690 986" fill="none" stroke="#bf4520" stroke-width="1.25" stroke-opacity="1" marker-end="url(#flow-j0-arrow-warn)"/>
-        <path class="edge retry" data-from="CT3" data-to="CT1" d="M608 1010 L577 1010Q570 1010 570 1003 L570 797Q570 790 577 790 L586 790" fill="none" stroke="#6f7883" stroke-width="1.25" stroke-opacity=".85" stroke-dasharray="5 4" marker-end="url(#flow-j0-arrow)"/>
-        <path class="edge alt" data-from="CT2" data-to="H" d="M579 890 L547 890Q540 890 540 883 L540 837Q540 830 533 830 L287 830Q280 830 280 823 L280 147Q280 140 287 140 L394 140" fill="none" stroke="#6f7883" stroke-width="1.25" stroke-opacity=".8" marker-end="url(#flow-j0-arrow)"/>
-        <path class="edge happy" data-from="C" data-to="W" d="M440 484 L440 495Q440 500 445 500 L445 500Q450 500 450 505 L450 538" fill="none" stroke="#2f7a57" stroke-width="1.7" stroke-opacity="1" marker-end="url(#flow-j0-arrow-ok)"/>
-        <path class="edge happy" data-from="W" data-to="F" d="M440 596 L440 603Q440 610 447 610 L453 610Q460 610 460 617 L460 723Q460 730 453 730 L447 730Q440 730 440 737 L440 752" fill="none" stroke="#2f7a57" stroke-width="1.7" stroke-opacity="1" marker-end="url(#flow-j0-arrow-ok)"/>
-        <path class="edge alt" data-from="W" data-to="W1" d="M470 596 L470 603Q470 610 477 610 L563 610Q570 610 570 617 L570 650" fill="none" stroke="#6f7883" stroke-width="1.25" stroke-opacity=".8" marker-end="url(#flow-j0-arrow)"/>
-        <path class="edge alt" data-from="W1" data-to="F" d="M570 698 L570 723Q570 730 563 730 L477 730Q470 730 470 737 L470 752" fill="none" stroke="#6f7883" stroke-width="1.25" stroke-opacity=".8" marker-end="url(#flow-j0-arrow)"/>
-        <path class="edge happy" data-from="F" data-to="T" d="M460 815 L460 855Q460 860 455 860 L455 860Q450 860 450 865 L450 880" fill="none" stroke="#2f7a57" stroke-width="1.7" stroke-opacity="1" marker-end="url(#flow-j0-arrow-ok)"/>
-        <path class="edge happy" data-from="T" data-to="P" d="M450 916 L450 923Q450 930 457 930 L463 930Q470 930 470 937 L470 981" fill="none" stroke="#2f7a57" stroke-width="1.7" stroke-opacity="1" marker-end="url(#flow-j0-arrow-ok)"/>
-        <path class="edge alt" data-from="P" data-to="P1" d="M470 1039 L470 1073Q470 1080 463 1080 L456.5 1080Q450 1080 450 1086.5 L450 1093" fill="none" stroke="#6f7883" stroke-width="1.25" stroke-opacity=".8" marker-end="url(#flow-j0-arrow)"/>
-        <path class="edge alt" data-from="P1" data-to="P2" d="M450 1141 L450 1155Q450 1160 455 1160 L455 1160Q460 1160 460 1165 L460 1195" fill="none" stroke="#6f7883" stroke-width="1.25" stroke-opacity=".8" marker-end="url(#flow-j0-arrow)"/>
-        <path class="edge alt" data-from="P2" data-to="T" d="M383 1220 L357 1220Q350 1220 350 1213 L350 897Q350 890 357 890 L397 890" fill="none" stroke="#6f7883" stroke-width="1.25" stroke-opacity=".8" marker-end="url(#flow-j0-arrow)"/>
-        <path class="edge alt" data-from="P2" data-to="SND" d="M460 1253 L460 1263Q460 1270 467 1270 L473 1270Q480 1270 480 1277 L480 1307" fill="none" stroke="#6f7883" stroke-width="1.25" stroke-opacity=".8" marker-end="url(#flow-j0-arrow)"/>
-        <path class="edge happy" data-from="P" data-to="SND" d="M440 1039 L440 1053Q440 1060 433 1060 L377 1060Q370 1060 370 1067 L370 1283Q370 1290 377 1290 L433 1290Q440 1290 440 1297 L440 1307" fill="none" stroke="#2f7a57" stroke-width="1.7" stroke-opacity="1" marker-end="url(#flow-j0-arrow-ok)"/>
-        <path class="edge happy" data-from="SND" data-to="K" d="M460 1343 L460 1375Q460 1380 455 1380 L455 1380Q450 1380 450 1385 L450 1397" fill="none" stroke="#2f7a57" stroke-width="1.7" stroke-opacity="1" marker-end="url(#flow-j0-arrow-ok)"/>
-        <path class="edge happy" data-from="K" data-to="K1" d="M450 1455 L450 1465Q450 1470 455 1470 L455 1470Q460 1470 460 1475 L460 1509" fill="none" stroke="#2f7a57" stroke-width="1.7" stroke-opacity="1" marker-end="url(#flow-j0-arrow-ok)"/>
-        <path class="edge happy" data-from="K1" data-to="K2" d="M460 1557 L460 1575Q460 1580 465 1580 L465 1580Q470 1580 470 1585 L470 1613.5" fill="none" stroke="#2f7a57" stroke-width="1.7" stroke-opacity="1" marker-end="url(#flow-j0-arrow-ok)"/>
-        <path class="edge warn" data-from="K2" data-to="K3" d="M440 1671.5 L440 1703Q440 1710 433 1710 L267 1710Q260 1710 260 1717 L260 1728" fill="none" stroke="#bf4520" stroke-width="1.25" stroke-opacity="1" marker-end="url(#flow-j0-arrow-warn)"/>
-        <path class="edge alt" data-from="K3" data-to="K4" d="M260 1791 L260 1803Q260 1810 267 1810 L343 1810Q350 1810 350 1817 L350 1845" fill="none" stroke="#6f7883" stroke-width="1.25" stroke-opacity=".8" marker-end="url(#flow-j0-arrow)"/>
-        <path class="edge retry" data-from="K4" data-to="K1" d="M435.8 1870 L443 1870Q450 1870 450 1863 L450 1807Q450 1800 457 1800 L553 1800Q560 1800 560 1793 L560 1537Q560 1530 553 1530 L540.8 1530" fill="none" stroke="#6f7883" stroke-width="1.25" stroke-opacity=".85" stroke-dasharray="5 4" marker-end="url(#flow-j0-arrow)"/>
-        <path class="edge retry" data-from="K4" data-to="SAVED" d="M350 1903 L350 1915Q350 1920 355 1920 L355 1920Q360 1920 360 1925 L360 1962" fill="none" stroke="#6f7883" stroke-width="1.25" stroke-opacity=".85" stroke-dasharray="5 4" marker-end="url(#flow-j0-arrow)"/>
-        <path class="edge alt" data-from="SAVED" data-to="H" d="M435 2000 L443 2000Q450 2000 450 1993 L450 1917Q450 1910 457 1910 L783 1910Q790 1910 790 1903 L790 147Q790 140 783 140 L526 140" fill="none" stroke="#6f7883" stroke-width="1.25" stroke-opacity=".8" marker-end="url(#flow-j0-arrow)"/>
-        <path class="edge happy" data-from="K2" data-to="K5" d="M470 1671.5 L470 1735.5" fill="none" stroke="#2f7a57" stroke-width="1.7" stroke-opacity="1" marker-end="url(#flow-j0-arrow-ok)"/>
-        <path class="edge alt" data-from="K" data-to="N1" d="M480 1455 L480 1463Q480 1470 487 1470 L673 1470Q680 1470 680 1477 L680 1509" fill="none" stroke="#6f7883" stroke-width="1.25" stroke-opacity=".8" marker-end="url(#flow-j0-arrow)"/>
-        <path class="edge alt" data-from="N1" data-to="N2" d="M680 1557 L680 1573Q680 1580 687 1580 L693 1580Q700 1580 700 1587 L700 1611" fill="none" stroke="#6f7883" stroke-width="1.25" stroke-opacity=".8" marker-end="url(#flow-j0-arrow)"/>
-        <path class="edge alt" data-from="N2" data-to="N3" d="M700 1674 L700 1703Q700 1710 693 1710 L657 1710Q650 1710 650 1717 L650 1730.5" fill="none" stroke="#6f7883" stroke-width="1.25" stroke-opacity=".8" marker-end="url(#flow-j0-arrow)"/>
-        <path class="edge warn" data-from="N3" data-to="N4" d="M670 1788.5 L670 1823Q670 1830 663 1830 L577 1830Q570 1830 570 1837 L570 1850" fill="none" stroke="#bf4520" stroke-width="1.25" stroke-opacity="1" marker-end="url(#flow-j0-arrow-warn)"/>
-        <path class="edge alt" data-from="N4" data-to="N5" d="M570 1898 L570 1935Q570 1940 565 1940 L565 1940Q560 1940 560 1945 L560 1957" fill="none" stroke="#6f7883" stroke-width="1.25" stroke-opacity=".8" marker-end="url(#flow-j0-arrow)"/>
-        <path class="edge alt" data-from="N3" data-to="N5" d="M640 1788.5 L640 1803Q640 1810 647 1810 L673 1810Q680 1810 680 1817 L680 1933Q680 1940 673 1940 L597 1940Q590 1940 590 1947 L590 1957" fill="none" stroke="#6f7883" stroke-width="1.25" stroke-opacity=".8" marker-end="url(#flow-j0-arrow)"/>
-        <path class="edge alt" data-from="N5" data-to="READY" d="M560 2015 L560 2023Q560 2030 553 2030 L357 2030Q350 2030 350 2037 L350 2084" fill="none" stroke="#6f7883" stroke-width="1.25" stroke-opacity=".8" marker-end="url(#flow-j0-arrow)"/>
-        <path class="edge alt" data-from="READY" data-to="H" d="M424.6 2110 L433 2110Q440 2110 440 2103 L440 2057Q440 2050 447 2050 L803 2050Q810 2050 810 2043 L810 167Q810 160 803 160 L545 160Q540 160 540 155 L540 155Q540 150 535 150 L526 150" fill="none" stroke="#6f7883" stroke-width="1.25" stroke-opacity=".8" marker-end="url(#flow-j0-arrow)"/>
-        <path class="edge alt" data-from="N5" data-to="N6" d="M590 2015 L590 2033Q590 2040 583 2040 L567 2040Q560 2040 560 2047 L560 2069" fill="none" stroke="#6f7883" stroke-width="1.25" stroke-opacity=".8" marker-end="url(#flow-j0-arrow)"/>
-        <path class="edge happy" data-from="K5" data-to="R0" d="M470 1783.5 L470 2173Q470 2180 463 2180 L447 2180Q440 2180 440 2187 L440 2201" fill="none" stroke="#2f7a57" stroke-width="1.7" stroke-opacity="1" marker-end="url(#flow-j0-arrow-ok)"/>
-        <path class="edge alt" data-from="N6" data-to="R0" d="M560 2147 L560 2173Q560 2180 553 2180 L487 2180Q480 2180 480 2187 L480 2201" fill="none" stroke="#6f7883" stroke-width="1.25" stroke-opacity=".8" marker-end="url(#flow-j0-arrow)"/>
-        <path class="edge happy" data-from="R0" data-to="R1" d="M460 2264 L460 2275Q460 2280 465 2280 L465 2280Q470 2280 470 2285 L470 2318" fill="none" stroke="#2f7a57" stroke-width="1.7" stroke-opacity="1" marker-end="url(#flow-j0-arrow-ok)"/>
-        <path class="edge warn" data-from="R1" data-to="R2" d="M440 2376 L440 2385Q440 2390 445 2390 L445 2390Q450 2390 450 2395 L450 2430" fill="none" stroke="#bf4520" stroke-width="1.25" stroke-opacity="1" marker-end="url(#flow-j0-arrow-warn)"/>
-        <path class="edge alt" data-from="R2" data-to="R3" d="M450 2493 L450 2525Q450 2530 445 2530 L445 2530Q440 2530 440 2535 L440 2547" fill="none" stroke="#6f7883" stroke-width="1.25" stroke-opacity=".8" marker-end="url(#flow-j0-arrow)"/>
-        <path class="edge happy" data-from="R1" data-to="R3" d="M480 2376 L480 2383Q480 2390 487 2390 L533 2390Q540 2390 540 2397 L540 2523Q540 2530 533 2530 L487 2530Q480 2530 480 2537 L480 2547" fill="none" stroke="#2f7a57" stroke-width="1.7" stroke-opacity="1" marker-end="url(#flow-j0-arrow-ok)"/>
-        <path class="edge happy" data-from="R3" data-to="R4" d="M460 2625 L460 2635Q460 2640 465 2640 L465 2640Q470 2640 470 2645 L470 2679" fill="none" stroke="#2f7a57" stroke-width="1.7" stroke-opacity="1" marker-end="url(#flow-j0-arrow-ok)"/>
-        <path class="edge alt" data-from="R4" data-to="R5" d="M480 2737 L480 2763Q480 2770 473 2770 L457 2770Q450 2770 450 2777 L450 2791" fill="none" stroke="#6f7883" stroke-width="1.25" stroke-opacity=".8" marker-end="url(#flow-j0-arrow)"/>
-        <path class="edge alt" data-from="R5" data-to="R6" d="M450 2839 L450 2855Q450 2860 455 2860 L455 2860Q460 2860 460 2865 L460 2893" fill="none" stroke="#6f7883" stroke-width="1.25" stroke-opacity=".8" marker-end="url(#flow-j0-arrow)"/>
-        <path class="edge alt" data-from="R6" data-to="FC" d="M470 2951 L470 3005" fill="none" stroke="#6f7883" stroke-width="1.25" stroke-opacity=".8" marker-end="url(#flow-j0-arrow)"/>
-        <path class="edge alt" data-from="FC" data-to="R7" d="M470 3049 L470 3075Q470 3080 465 3080 L465 3080Q460 3080 460 3085 L460 3103" fill="none" stroke="#6f7883" stroke-width="1.25" stroke-opacity=".8" marker-end="url(#flow-j0-arrow)"/>
-        <path class="edge alt" data-from="R6" data-to="R7" d="M440 2951 L440 2963Q440 2970 433 2970 L387 2970Q380 2970 380 2977 L380 3073Q380 3080 387 3080 L423 3080Q430 3080 430 3087 L430 3103" fill="none" stroke="#6f7883" stroke-width="1.25" stroke-opacity=".8" marker-end="url(#flow-j0-arrow)"/>
-        <path class="edge happy" data-from="R4" data-to="R7" d="M450 2737 L450 2753Q450 2760 457 2760 L563 2760Q570 2760 570 2767 L570 3073Q570 3080 563 3080 L497 3080Q490 3080 490 3087 L490 3103" fill="none" stroke="#2f7a57" stroke-width="1.7" stroke-opacity="1" marker-end="url(#flow-j0-arrow-ok)"/>
-        <path class="edge happy" data-from="R7" data-to="OK" d="M440 3161 L440 3195Q440 3200 435 3200 L435 3200Q430 3200 430 3205 L430 3215" fill="none" stroke="#2f7a57" stroke-width="1.7" stroke-opacity="1" marker-end="url(#flow-j0-arrow-ok)"/>
-        <path class="edge alt" data-from="R7" data-to="J3" d="M410 3161 L410 3173Q410 3180 403 3180 L237 3180Q230 3180 230 3187 L230 3228.5" fill="none" stroke="#6f7883" stroke-width="1.25" stroke-opacity=".8" marker-end="url(#flow-j0-arrow)"/>
-        <path class="edge alt" data-from="R7" data-to="WT" d="M470 3161 L470 3173Q470 3180 477 3180 L613 3180Q620 3180 620 3187 L620 3222.5" fill="none" stroke="#6f7883" stroke-width="1.25" stroke-opacity=".8" marker-end="url(#flow-j0-arrow)"/>
-        <path class="edge alt" data-from="R7" data-to="OK2" d="M500 3161 L500 3193Q500 3200 507 3200 L823 3200Q830 3200 830 3207 L830 3215" fill="none" stroke="#6f7883" stroke-width="1.25" stroke-opacity=".8" marker-end="url(#flow-j0-arrow)"/>
-        <path class="edge alt" data-from="WT" data-to="WT1" d="M620 3270.5 L620 3303Q620 3310 613 3310 L467 3310Q460 3310 460 3317 L460 3332" fill="none" stroke="#6f7883" stroke-width="1.25" stroke-opacity=".8" marker-end="url(#flow-j0-arrow)"/>
-        <path class="edge retry" data-from="WT1" data-to="R7" d="M376 3360 L357 3360Q350 3360 350 3353 L350 3147Q350 3140 357 3140 L368 3140" fill="none" stroke="#6f7883" stroke-width="1.25" stroke-opacity=".85" stroke-dasharray="5 4" marker-end="url(#flow-j0-arrow)"/>
-        <path class="edge alt" data-from="WT1" data-to="J2" d="M460 3390 L460 3444" fill="none" stroke="#6f7883" stroke-width="1.25" stroke-opacity=".8" marker-end="url(#flow-j0-arrow)"/>
+        <path class="edge happy" data-from="S" data-to="H" d="M 176 116 L 208 116" fill="none" stroke="#2f7a57" stroke-width="1.7" stroke-opacity="1" marker-end="url(#flow-j0-arrow-ok)"/>
+        <path class="edge happy" data-from="H" data-to="P" d="M 352 116 L 372 116" fill="none" stroke="#2f7a57" stroke-width="1.7" stroke-opacity="1" marker-end="url(#flow-j0-arrow-ok)"/>
+        <path class="edge happy" data-from="P" data-to="K" d="M 476 116 L 532 116" fill="none" stroke="#2f7a57" stroke-width="1.7" stroke-opacity="1" marker-end="url(#flow-j0-arrow-ok)"/>
+        <path class="edge happy" data-from="K" data-to="SENT" d="M 636 116 L 680 116" fill="none" stroke="#2f7a57" stroke-width="1.7" stroke-opacity="1" marker-end="url(#flow-j0-arrow-ok)"/>
+        <path class="edge error" data-from="P" data-to="W" d="M 424 160 L 424 232" fill="none" stroke="#bf4520" stroke-width="1.25" stroke-opacity="1" marker-end="url(#flow-j0-arrow-warn)"/>
+        <path class="edge retry" data-from="W" data-to="H" d="M 352 260 L 288.0 260.0 Q 280 260 280.0 252.0 L 280 144" fill="none" stroke="#6f7883" stroke-width="1.25" stroke-opacity=".85" stroke-dasharray="5 4" marker-end="url(#flow-j0-arrow)"/>
+        <path class="edge alt" data-from="K" data-to="C" d="M 584 160 L 584 232" fill="none" stroke="#6f7883" stroke-width="1.25" stroke-opacity=".8" marker-end="url(#flow-j0-arrow)"/>
+        <path class="edge happy" data-from="SENT" data-to="OK" d="M 752 144 L 752 228" fill="none" stroke="#2f7a57" stroke-width="1.7" stroke-opacity="1" marker-end="url(#flow-j0-arrow-ok)"/>
+        <path class="edge error" data-from="SENT" data-to="J" d="M 824 116 L 848.0 116.0 Q 856 116 856.0 124.0 L 856.0 396.0 Q 856 404 848.0 404.0 L 824 404" fill="none" stroke="#bf4520" stroke-width="1.25" stroke-opacity="1" marker-end="url(#flow-j0-arrow-warn)"/>
+        <path class="edge alt" data-from="C" data-to="OK" d="M 584 288 L 584.0 336.0 Q 584 344 592.0 344.0 L 744.0 344.0 Q 752 344 752.0 336.0 L 752 288" fill="none" stroke="#6f7883" stroke-width="1.25" stroke-opacity=".8" marker-end="url(#flow-j0-arrow)"/>
         </g>
         <g class="edge-labels">
-        <g class="edge-label warn" data-from="H1" data-to="H2"><rect x="574" y="383" width="22" height="14" rx="3" fill="#f5f5f5"/><text x="585" y="393.2" text-anchor="middle" font-family="'Geist Mono', ui-monospace, 'SF Mono', monospace" font-size="9.5" letter-spacing=".2" fill="#bf4520" fill-opacity="1">no</text></g>
-        <g class="edge-label happy" data-from="H1" data-to="C"><rect x="446" y="390.92" width="28" height="14" rx="3" fill="#f5f5f5"/><text x="460" y="401.12" text-anchor="middle" font-family="'Geist Mono', ui-monospace, 'SF Mono', monospace" font-size="9.5" letter-spacing=".2" fill="#2f7a57" fill-opacity="1">yes</text></g>
-        <g class="edge-label alt" data-from="C" data-to="C1"><rect x="569" y="493" width="22" height="14" rx="3" fill="#f5f5f5"/><text x="580" y="503.2" text-anchor="middle" font-family="'Geist Mono', ui-monospace, 'SF Mono', monospace" font-size="9.5" letter-spacing=".2" fill="#4f5d75" fill-opacity=".9">no</text></g>
-        <g class="edge-label warn" data-from="CT2" data-to="CT3"><rect x="664" y="933" width="22" height="14" rx="3" fill="#f5f5f5"/><text x="675" y="943.2" text-anchor="middle" font-family="'Geist Mono', ui-monospace, 'SF Mono', monospace" font-size="9.5" letter-spacing=".2" fill="#bf4520" fill-opacity="1">no</text></g>
-        <g class="edge-label alt" data-from="CT2" data-to="H"><rect x="534.58" y="883" width="28" height="14" rx="3" fill="#f5f5f5"/><text x="548.58" y="893.2" text-anchor="middle" font-family="'Geist Mono', ui-monospace, 'SF Mono', monospace" font-size="9.5" letter-spacing=".2" fill="#4f5d75" fill-opacity=".9">yes</text></g>
-        <g class="edge-label happy" data-from="C" data-to="W"><rect x="436" y="512" width="28" height="14" rx="3" fill="#f5f5f5"/><text x="450" y="522.2" text-anchor="middle" font-family="'Geist Mono', ui-monospace, 'SF Mono', monospace" font-size="9.5" letter-spacing=".2" fill="#2f7a57" fill-opacity="1">yes</text></g>
-        <g class="edge-label happy" data-from="W" data-to="F"><rect x="436" y="603" width="28" height="14" rx="3" fill="#f5f5f5"/><text x="450" y="613.2" text-anchor="middle" font-family="'Geist Mono', ui-monospace, 'SF Mono', monospace" font-size="9.5" letter-spacing=".2" fill="#2f7a57" fill-opacity="1">yes</text></g>
-        <g class="edge-label alt" data-from="W" data-to="W1"><rect x="509" y="603" width="22" height="14" rx="3" fill="#f5f5f5"/><text x="520" y="613.2" text-anchor="middle" font-family="'Geist Mono', ui-monospace, 'SF Mono', monospace" font-size="9.5" letter-spacing=".2" fill="#4f5d75" fill-opacity=".9">no</text></g>
-        <g class="edge-label alt" data-from="P" data-to="P1"><rect x="459" y="1052.5" width="22" height="14" rx="3" fill="#f5f5f5"/><text x="470" y="1062.7" text-anchor="middle" font-family="'Geist Mono', ui-monospace, 'SF Mono', monospace" font-size="9.5" letter-spacing=".2" fill="#4f5d75" fill-opacity=".9">no</text></g>
-        <g class="edge-label alt" data-from="P2" data-to="T"><rect x="296" y="1048" width="70" height="14" rx="3" fill="#f5f5f5"/><text x="331" y="1058.2" text-anchor="middle" font-family="'Geist Mono', ui-monospace, 'SF Mono', monospace" font-size="9.5" letter-spacing=".2" fill="#4f5d75" fill-opacity=".9">no, fix it</text></g>
-        <g class="edge-label alt" data-from="P2" data-to="SND"><rect x="456" y="1263" width="28" height="14" rx="3" fill="#f5f5f5"/><text x="470" y="1273.2" text-anchor="middle" font-family="'Geist Mono', ui-monospace, 'SF Mono', monospace" font-size="9.5" letter-spacing=".2" fill="#4f5d75" fill-opacity=".9">yes</text></g>
-        <g class="edge-label happy" data-from="P" data-to="SND"><rect x="426" y="1042.5" width="28" height="14" rx="3" fill="#f5f5f5"/><text x="440" y="1052.7" text-anchor="middle" font-family="'Geist Mono', ui-monospace, 'SF Mono', monospace" font-size="9.5" letter-spacing=".2" fill="#2f7a57" fill-opacity="1">yes</text></g>
-        <g class="edge-label happy" data-from="K" data-to="K1"><rect x="446" y="1482.5" width="28" height="14" rx="3" fill="#f5f5f5"/><text x="460" y="1492.7" text-anchor="middle" font-family="'Geist Mono', ui-monospace, 'SF Mono', monospace" font-size="9.5" letter-spacing=".2" fill="#2f7a57" fill-opacity="1">yes</text></g>
-        <g class="edge-label warn" data-from="K2" data-to="K3"><rect x="429" y="1683.75" width="22" height="14" rx="3" fill="#f5f5f5"/><text x="440" y="1693.95" text-anchor="middle" font-family="'Geist Mono', ui-monospace, 'SF Mono', monospace" font-size="9.5" letter-spacing=".2" fill="#bf4520" fill-opacity="1">no</text></g>
-        <g class="edge-label retry" data-from="K4" data-to="K1"><rect x="436" y="1828" width="28" height="14" rx="3" fill="#f5f5f5"/><text x="450" y="1838.2" text-anchor="middle" font-family="'Geist Mono', ui-monospace, 'SF Mono', monospace" font-size="9.5" letter-spacing=".2" fill="#6f7883" fill-opacity=".9">yes</text></g>
-        <g class="edge-label retry" data-from="K4" data-to="SAVED"><rect x="328" y="1934" width="64" height="14" rx="3" fill="#f5f5f5"/><text x="360" y="1944.2" text-anchor="middle" font-family="'Geist Mono', ui-monospace, 'SF Mono', monospace" font-size="9.5" letter-spacing=".2" fill="#6f7883" fill-opacity=".9">no, later</text></g>
-        <g class="edge-label happy" data-from="K2" data-to="K5"><rect x="456" y="1696.5" width="28" height="14" rx="3" fill="#f5f5f5"/><text x="470" y="1706.7" text-anchor="middle" font-family="'Geist Mono', ui-monospace, 'SF Mono', monospace" font-size="9.5" letter-spacing=".2" fill="#2f7a57" fill-opacity="1">yes</text></g>
-        <g class="edge-label alt" data-from="K" data-to="N1"><rect x="569" y="1463" width="22" height="14" rx="3" fill="#f5f5f5"/><text x="580" y="1473.2" text-anchor="middle" font-family="'Geist Mono', ui-monospace, 'SF Mono', monospace" font-size="9.5" letter-spacing=".2" fill="#4f5d75" fill-opacity=".9">no</text></g>
-        <g class="edge-label warn" data-from="N3" data-to="N4"><rect x="659" y="1790.63" width="22" height="14" rx="3" fill="#f5f5f5"/><text x="670" y="1800.83" text-anchor="middle" font-family="'Geist Mono', ui-monospace, 'SF Mono', monospace" font-size="9.5" letter-spacing=".2" fill="#bf4520" fill-opacity="1">no</text></g>
-        <g class="edge-label alt" data-from="N3" data-to="N5"><rect x="626" y="1792.25" width="28" height="14" rx="3" fill="#f5f5f5"/><text x="640" y="1802.45" text-anchor="middle" font-family="'Geist Mono', ui-monospace, 'SF Mono', monospace" font-size="9.5" letter-spacing=".2" fill="#4f5d75" fill-opacity=".9">yes</text></g>
-        <g class="edge-label alt" data-from="N5" data-to="READY"><rect x="389.4" y="2023" width="64" height="14" rx="3" fill="#f5f5f5"/><text x="421.4" y="2033.2" text-anchor="middle" font-family="'Geist Mono', ui-monospace, 'SF Mono', monospace" font-size="9.5" letter-spacing=".2" fill="#4f5d75" fill-opacity=".9">no, later</text></g>
-        <g class="edge-label alt" data-from="N5" data-to="N6"><rect x="576" y="2020.5" width="28" height="14" rx="3" fill="#f5f5f5"/><text x="590" y="2030.7" text-anchor="middle" font-family="'Geist Mono', ui-monospace, 'SF Mono', monospace" font-size="9.5" letter-spacing=".2" fill="#4f5d75" fill-opacity=".9">yes</text></g>
-        <g class="edge-label warn" data-from="R1" data-to="R2"><rect x="439" y="2403" width="22" height="14" rx="3" fill="#f5f5f5"/><text x="450" y="2413.2" text-anchor="middle" font-family="'Geist Mono', ui-monospace, 'SF Mono', monospace" font-size="9.5" letter-spacing=".2" fill="#bf4520" fill-opacity="1">no</text></g>
-        <g class="edge-label happy" data-from="R1" data-to="R3"><rect x="496" y="2383" width="28" height="14" rx="3" fill="#f5f5f5"/><text x="510" y="2393.2" text-anchor="middle" font-family="'Geist Mono', ui-monospace, 'SF Mono', monospace" font-size="9.5" letter-spacing=".2" fill="#2f7a57" fill-opacity="1">yes</text></g>
-        <g class="edge-label alt" data-from="R4" data-to="R5"><rect x="469" y="2741.22" width="22" height="14" rx="3" fill="#f5f5f5"/><text x="480" y="2751.42" text-anchor="middle" font-family="'Geist Mono', ui-monospace, 'SF Mono', monospace" font-size="9.5" letter-spacing=".2" fill="#4f5d75" fill-opacity=".9">no</text></g>
-        <g class="edge-label alt" data-from="R6" data-to="FC"><rect x="456" y="2971" width="28" height="14" rx="3" fill="#f5f5f5"/><text x="470" y="2981.2" text-anchor="middle" font-family="'Geist Mono', ui-monospace, 'SF Mono', monospace" font-size="9.5" letter-spacing=".2" fill="#4f5d75" fill-opacity=".9">yes</text></g>
-        <g class="edge-label alt" data-from="R6" data-to="R7"><rect x="399" y="2963" width="22" height="14" rx="3" fill="#f5f5f5"/><text x="410" y="2973.2" text-anchor="middle" font-family="'Geist Mono', ui-monospace, 'SF Mono', monospace" font-size="9.5" letter-spacing=".2" fill="#4f5d75" fill-opacity=".9">no</text></g>
-        <g class="edge-label happy" data-from="R4" data-to="R7"><rect x="436" y="2741.5" width="28" height="14" rx="3" fill="#f5f5f5"/><text x="450" y="2751.7" text-anchor="middle" font-family="'Geist Mono', ui-monospace, 'SF Mono', monospace" font-size="9.5" letter-spacing=".2" fill="#2f7a57" fill-opacity="1">yes</text></g>
-        <g class="edge-label happy" data-from="R7" data-to="OK"><rect x="411" y="3184.42" width="58" height="14" rx="3" fill="#f5f5f5"/><text x="440" y="3194.62" text-anchor="middle" font-family="'Geist Mono', ui-monospace, 'SF Mono', monospace" font-size="9.5" letter-spacing=".2" fill="#2f7a57" fill-opacity="1">Accepted</text></g>
-        <g class="edge-label alt" data-from="R7" data-to="J3"><rect x="262.2" y="3173" width="58" height="14" rx="3" fill="#f5f5f5"/><text x="291.2" y="3183.2" text-anchor="middle" font-family="'Geist Mono', ui-monospace, 'SF Mono', monospace" font-size="9.5" letter-spacing=".2" fill="#4f5d75" fill-opacity=".9">Rejected</text></g>
-        <g class="edge-label alt" data-from="R7" data-to="WT"><rect x="525" y="3173" width="88" height="14" rx="3" fill="#f5f5f5"/><text x="569" y="3183.2" text-anchor="middle" font-family="'Geist Mono', ui-monospace, 'SF Mono', monospace" font-size="9.5" letter-spacing=".2" fill="#4f5d75" fill-opacity=".9">no answer yet</text></g>
-        <g class="edge-label alt" data-from="R7" data-to="OK2"><rect x="475" y="3188.32" width="88" height="14" rx="3" fill="#f5f5f5"/><text x="519" y="3198.52" text-anchor="middle" font-family="'Geist Mono', ui-monospace, 'SF Mono', monospace" font-size="9.5" letter-spacing=".2" fill="#4f5d75" fill-opacity=".9">non-connected</text></g>
-        <g class="edge-label retry" data-from="WT1" data-to="R7"><rect x="344.84" y="3353" width="28" height="14" rx="3" fill="#f5f5f5"/><text x="358.84" y="3363.2" text-anchor="middle" font-family="'Geist Mono', ui-monospace, 'SF Mono', monospace" font-size="9.5" letter-spacing=".2" fill="#6f7883" fill-opacity=".9">yes</text></g>
-        <g class="edge-label alt" data-from="WT1" data-to="J2"><rect x="449" y="3410" width="22" height="14" rx="3" fill="#f5f5f5"/><text x="460" y="3420.2" text-anchor="middle" font-family="'Geist Mono', ui-monospace, 'SF Mono', monospace" font-size="9.5" letter-spacing=".2" fill="#4f5d75" fill-opacity=".9">no</text></g>
+        <g class="edge-label happy" data-from="P" data-to="K"><rect x="492.0" y="94.0" width="24" height="14" rx="3" fill="#f5f5f5"/><text x="504.0" y="104.2" text-anchor="middle" font-family="'Geist Mono', ui-monospace, 'SF Mono', monospace" font-size="9.5" letter-spacing=".2" fill="#2f7a57" fill-opacity="1">OK</text></g>
+        <g class="edge-label happy" data-from="K" data-to="SENT"><rect x="643.0" y="94.0" width="30" height="14" rx="3" fill="#f5f5f5"/><text x="658.0" y="104.2" text-anchor="middle" font-family="'Geist Mono', ui-monospace, 'SF Mono', monospace" font-size="9.5" letter-spacing=".2" fill="#2f7a57" fill-opacity="1">YES</text></g>
+        <g class="edge-label error" data-from="P" data-to="W"><rect x="432.0" y="189.0" width="48" height="14" rx="3" fill="#f5f5f5"/><text x="456.0" y="199.2" text-anchor="middle" font-family="'Geist Mono', ui-monospace, 'SF Mono', monospace" font-size="9.5" letter-spacing=".2" fill="#bf4520" fill-opacity="1">NOT OK</text></g>
+        <g class="edge-label retry" data-from="W" data-to="H"><rect x="183.0" y="199.0" width="89" height="14" rx="3" fill="#f5f5f5"/><text x="227.5" y="209.2" text-anchor="middle" font-family="'Geist Mono', ui-monospace, 'SF Mono', monospace" font-size="9.5" letter-spacing=".2" fill="#4f5d75" fill-opacity=".85">FIX / CONFIRM</text></g>
+        <g class="edge-label alt" data-from="K" data-to="C"><rect x="592.0" y="189.0" width="24" height="14" rx="3" fill="#f5f5f5"/><text x="604.0" y="199.2" text-anchor="middle" font-family="'Geist Mono', ui-monospace, 'SF Mono', monospace" font-size="9.5" letter-spacing=".2" fill="#4f5d75" fill-opacity=".8">NO</text></g>
+        <g class="edge-label happy" data-from="SENT" data-to="OK"><rect x="760.0" y="179.0" width="59" height="14" rx="3" fill="#f5f5f5"/><text x="789.5" y="189.2" text-anchor="middle" font-family="'Geist Mono', ui-monospace, 'SF Mono', monospace" font-size="9.5" letter-spacing=".2" fill="#2f7a57" fill-opacity="1">ACCEPTED</text></g>
+        <g class="edge-label error" data-from="SENT" data-to="J"><rect x="864.0" y="245.0" width="59" height="14" rx="3" fill="#f5f5f5"/><text x="893.5" y="255.2" text-anchor="middle" font-family="'Geist Mono', ui-monospace, 'SF Mono', monospace" font-size="9.5" letter-spacing=".2" fill="#bf4520" fill-opacity="1">REJECTED</text></g>
+        <g class="edge-label alt" data-from="C" data-to="OK"><rect x="635.5" y="322.0" width="65" height="14" rx="3" fill="#f5f5f5"/><text x="668.0" y="332.2" text-anchor="middle" font-family="'Geist Mono', ui-monospace, 'SF Mono', monospace" font-size="9.5" letter-spacing=".2" fill="#4f5d75" fill-opacity=".8">MARK SENT</text></g>
         </g>
         <g class="nodes">
-        <g class="node stadium" data-node="S" tabindex="0" role="button" aria-label="Monthly reading is due, signed in">
-        <rect x="383" y="24" width="153.6" height="48" rx="24" fill="#fdfdfc" stroke="#b9bdb6" stroke-width="1.3"/>
-        <text x="459.8" y="44.5" text-anchor="middle" font-family="Geist, 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#2d3142">Monthly reading is</text>
-        <text x="459.8" y="59.5" text-anchor="middle" font-family="Geist, 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#2d3142">due, signed in</text>
+        <g class="node stadium is-happy" data-node="S" tabindex="0" role="button" aria-label="Reading due — in the due window">
+        <rect x="32" y="88" width="144" height="56" rx="28" fill="#f5f5f5"/>
+        <rect x="32" y="88" width="144" height="56" rx="28" fill="#e8f3ee" stroke="#2f7a57" stroke-width="1.3"/>
+        <text x="104" y="109" text-anchor="middle" font-family="Geist, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="600" fill="#22402f">Reading due</text>
+        <text x="104" y="127" text-anchor="middle" font-family="'Geist Mono', ui-monospace, 'SF Mono', monospace" font-size="9.5" fill="#4f5d75">in the due window</text>
         </g>
-        <g class="node rect is-happy" data-node="H" tabindex="0" role="button" aria-label="Home main · home.html">
-        <rect x="394" y="126" width="132" height="44" rx="6" fill="#e8f3ee" stroke="#2f7a57" stroke-width="1.3"/>
-        <text x="406" y="145" font-family="Geist, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="600" fill="#22402f">Home</text>
-        <text x="406" y="159" font-family="'Geist Mono', ui-monospace, 'SF Mono', monospace" font-size="9.5" fill="#4f5d75">main · home.html</text>
+        <g class="node rect is-happy" data-node="H" tabindex="0" role="button" aria-label="Home — type the value">
+        <rect x="208" y="88" width="144" height="56" rx="6" fill="#f5f5f5"/>
+        <rect x="208" y="88" width="144" height="56" rx="6" fill="#e8f3ee" stroke="#2f7a57" stroke-width="1.3"/>
+        <text x="280" y="110" text-anchor="middle" font-family="Geist, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="600" fill="#22402f">Home</text>
+        <text x="280" y="129" text-anchor="middle" font-family="'Geist Mono', ui-monospace, 'SF Mono', monospace" font-size="9.5" fill="#4f5d75">type the value</text>
         </g>
-        <g class="node round is-happy" data-node="H0" tabindex="0" role="button" aria-label="Loading account data">
-        <rect x="376" y="224" width="168" height="36" rx="10" fill="#e8f3ee" stroke="#2f7a57" stroke-width="1.3"/>
-        <text x="460" y="246" text-anchor="middle" font-family="Geist, 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#22402f">Loading account data</text>
+        <g class="node diamond is-happy" data-node="P" tabindex="0" role="button" aria-label="Plausible?">
+        <path d="M424 72L476 116L424 160L372 116Z" fill="#e8f3ee" stroke="#2f7a57" stroke-width="1.3"/>
+        <text x="424" y="120" text-anchor="middle" font-family="Geist, 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="600" fill="#22402f">Plausible?</text>
         </g>
-        <g class="node diamond is-happy" data-node="H1" tabindex="0" role="button" aria-label="Data loaded?">
-        <path d="M460.2 314L537.4 343L460.2 372L383 343Z" fill="#e8f3ee" stroke="#2f7a57" stroke-width="1.3"/>
-        <text x="460.2" y="347" text-anchor="middle" font-family="Geist, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" fill="#22402f">Data loaded?</text>
+        <g class="node rect is-error" data-node="W" tabindex="0" role="button" aria-label="Needs your check — fix or confirm">
+        <rect x="352" y="232" width="144" height="56" rx="6" fill="#f5f5f5"/>
+        <rect x="352" y="232" width="144" height="56" rx="6" fill="#fbefed" stroke="#bf4520" stroke-width="1.3"/>
+        <text x="424" y="254" text-anchor="middle" font-family="Geist, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="600" fill="#7c2a14">Needs your check</text>
+        <text x="424" y="273" text-anchor="middle" font-family="'Geist Mono', ui-monospace, 'SF Mono', monospace" font-size="9.5" fill="#4f5d75">fix or confirm</text>
         </g>
-        <g class="node round" data-node="H2" tabindex="0" role="button" aria-label="Error: could not load. Retry">
-        <rect x="608" y="431" width="139.2" height="48" rx="10" fill="#fbefed" stroke="#bf4520" stroke-width="1.3"/>
-        <text x="677.6" y="451.5" text-anchor="middle" font-family="Geist, 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#7c2a14">Error: could not</text>
-        <text x="677.6" y="466.5" text-anchor="middle" font-family="Geist, 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#7c2a14">load. Retry</text>
+        <g class="node diamond" data-node="K" tabindex="0" role="button" aria-label="Connected?">
+        <path d="M584 72L636 116L584 160L532 116Z" fill="#fdfdfc" stroke="#b9bdb6" stroke-width="1.3"/>
+        <text x="584" y="120" text-anchor="middle" font-family="Geist, 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="600" fill="#2d3142">Connected?</text>
         </g>
-        <g class="node diamond is-happy" data-node="C" tabindex="0" role="button" aria-label="Contract set up?">
-        <path d="M459.6 426L551.2 455L459.6 484L368 455Z" fill="#e8f3ee" stroke="#2f7a57" stroke-width="1.3"/>
-        <text x="459.6" y="459" text-anchor="middle" font-family="Geist, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" fill="#22402f">Contract set up?</text>
+        <g class="node rect is-neutral" data-node="C" tabindex="0" role="button" aria-label="Confirmation ready — PDF or email">
+        <rect x="512" y="232" width="144" height="56" rx="6" fill="#f5f5f5"/>
+        <rect x="512" y="232" width="144" height="56" rx="6" fill="#eef0f2" stroke="#9aa3ad" stroke-width="1.3"/>
+        <text x="584" y="254" text-anchor="middle" font-family="Geist, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="600" fill="#3f4854">Confirmation ready</text>
+        <text x="584" y="273" text-anchor="middle" font-family="'Geist Mono', ui-monospace, 'SF Mono', monospace" font-size="9.5" fill="#4f5d75">PDF or email</text>
         </g>
-        <g class="node round" data-node="C1" tabindex="0" role="button" aria-label="Empty: no contract yet">
-        <rect x="608" y="543" width="153.6" height="48" rx="10" fill="#eef0f2" stroke="#9aa3ad" stroke-width="1.3"/>
-        <text x="684.8" y="563.5" text-anchor="middle" font-family="Geist, 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#3f4854">Empty: no contract</text>
-        <text x="684.8" y="578.5" text-anchor="middle" font-family="Geist, 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#3f4854">yet</text>
+        <g class="node rect is-happy" data-node="SENT" tabindex="0" role="button" aria-label="Sent to supplier — status: sent">
+        <rect x="680" y="88" width="144" height="56" rx="6" fill="#f5f5f5"/>
+        <rect x="680" y="88" width="144" height="56" rx="6" fill="#e8f3ee" stroke="#2f7a57" stroke-width="1.3"/>
+        <text x="752" y="110" text-anchor="middle" font-family="Geist, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="600" fill="#22402f">Sent to supplier</text>
+        <text x="752" y="129" text-anchor="middle" font-family="'Geist Mono', ui-monospace, 'SF Mono', monospace" font-size="9.5" fill="#4f5d75">status: sent</text>
         </g>
-        <g class="node rect" data-node="CT" tabindex="0" role="button" aria-label="Contract and meter contract.html">
-        <rect x="290" y="652" width="159" height="44" rx="6" fill="#fdfdfc" stroke="#b9bdb6" stroke-width="1.3"/>
-        <text x="302" y="671" font-family="Geist, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="600" fill="#2d3142">Contract and meter</text>
-        <text x="302" y="685" font-family="'Geist Mono', ui-monospace, 'SF Mono', monospace" font-size="9.5" fill="#4f5d75">contract.html</text>
+        <g class="node stadium is-happy" data-node="OK" tabindex="0" role="button" aria-label="Accepted — amount known">
+        <rect x="680" y="228" width="144" height="60" rx="30" fill="#f5f5f5"/>
+        <rect x="680" y="228" width="144" height="60" rx="30" fill="#e8f3ee" stroke="#2f7a57" stroke-width="1.3"/>
+        <text x="752" y="251" text-anchor="middle" font-family="Geist, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="600" fill="#22402f">Accepted</text>
+        <text x="752" y="269" text-anchor="middle" font-family="'Geist Mono', ui-monospace, 'SF Mono', monospace" font-size="9.5" fill="#4f5d75">amount known</text>
         </g>
-        <g class="node round" data-node="CT1" tabindex="0" role="button" aria-label="Add supplier, identifiers, meter, tariff">
-        <rect x="586" y="752" width="160.8" height="63" rx="10" fill="#fdfdfc" stroke="#b9bdb6" stroke-width="1.3"/>
-        <text x="666.4" y="772.5" text-anchor="middle" font-family="Geist, 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#2d3142">Add supplier,</text>
-        <text x="666.4" y="787.5" text-anchor="middle" font-family="Geist, 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#2d3142">identifiers, meter,</text>
-        <text x="666.4" y="802.5" text-anchor="middle" font-family="Geist, 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#2d3142">tariff</text>
-        </g>
-        <g class="node diamond" data-node="CT2" tabindex="0" role="button" aria-label="Contract saved?">
-        <path d="M667 869L755 898L667 927L579 898Z" fill="#fdfdfc" stroke="#b9bdb6" stroke-width="1.3"/>
-        <text x="667" y="902" text-anchor="middle" font-family="Geist, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" fill="#2d3142">Contract saved?</text>
-        </g>
-        <g class="node round" data-node="CT3" tabindex="0" role="button" aria-label="Error: field missing or invalid">
-        <rect x="608" y="986" width="168" height="48" rx="10" fill="#fbefed" stroke="#bf4520" stroke-width="1.3"/>
-        <text x="692" y="1006.5" text-anchor="middle" font-family="Geist, 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#7c2a14">Error: field missing</text>
-        <text x="692" y="1021.5" text-anchor="middle" font-family="Geist, 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#7c2a14">or invalid</text>
-        </g>
-        <g class="node diamond is-happy" data-node="W" tabindex="0" role="button" aria-label="Due window open?">
-        <path d="M459.6 538L551.2 567L459.6 596L368 567Z" fill="#e8f3ee" stroke="#2f7a57" stroke-width="1.3"/>
-        <text x="459.6" y="571" text-anchor="middle" font-family="Geist, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" fill="#22402f">Due window open?</text>
-        </g>
-        <g class="node round is-happy" data-node="F" tabindex="0" role="button" aria-label="Reading field is open on the home card">
-        <rect x="390" y="752" width="139.2" height="63" rx="10" fill="#e8f3ee" stroke="#2f7a57" stroke-width="1.3"/>
-        <text x="459.6" y="772.5" text-anchor="middle" font-family="Geist, 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#22402f">Reading field is</text>
-        <text x="459.6" y="787.5" text-anchor="middle" font-family="Geist, 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#22402f">open on the home</text>
-        <text x="459.6" y="802.5" text-anchor="middle" font-family="Geist, 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#22402f">card</text>
-        </g>
-        <g class="node round" data-node="W1" tabindex="0" role="button" aria-label="Click: Submit reading">
-        <rect x="504" y="650" width="126" height="48" rx="10" fill="#fdfdfc" stroke="#b9bdb6" stroke-width="1.3"/>
-        <text x="567" y="670.5" text-anchor="middle" font-family="Geist, 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#2d3142">Click: Submit</text>
-        <text x="567" y="685.5" text-anchor="middle" font-family="Geist, 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#2d3142">reading</text>
-        </g>
-        <g class="node round is-happy" data-node="T" tabindex="0" role="button" aria-label="Type the value">
-        <rect x="397" y="880" width="126" height="36" rx="10" fill="#e8f3ee" stroke="#2f7a57" stroke-width="1.3"/>
-        <text x="460" y="902" text-anchor="middle" font-family="Geist, 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#22402f">Type the value</text>
-        </g>
-        <g class="node diamond is-happy" data-node="P" tabindex="0" role="button" aria-label="Plausible value?">
-        <path d="M459.6 981L551.2 1010L459.6 1039L368 1010Z" fill="#e8f3ee" stroke="#2f7a57" stroke-width="1.3"/>
-        <text x="459.6" y="1014" text-anchor="middle" font-family="Geist, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" fill="#22402f">Plausible value?</text>
-        </g>
-        <g class="node round" data-node="P1" tabindex="0" role="button" aria-label="Warning: Needs your check">
-        <rect x="380" y="1093" width="160.8" height="48" rx="10" fill="#fdfdfc" stroke="#b9bdb6" stroke-width="1.3"/>
-        <text x="460.4" y="1113.5" text-anchor="middle" font-family="Geist, 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#2d3142">Warning: Needs your</text>
-        <text x="460.4" y="1128.5" text-anchor="middle" font-family="Geist, 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#2d3142">check</text>
-        </g>
-        <g class="node diamond" data-node="P2" tabindex="0" role="button" aria-label="Is the value correct?">
-        <path d="M460.2 1195L537.4 1224L460.2 1253L383 1224Z" fill="#fdfdfc" stroke="#b9bdb6" stroke-width="1.3"/>
-        <text x="460.2" y="1221" text-anchor="middle" font-family="Geist, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" fill="#2d3142">Is the value</text>
-        <text x="460.2" y="1235" text-anchor="middle" font-family="Geist, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" fill="#2d3142">correct?</text>
-        </g>
-        <g class="node round is-happy" data-node="SND" tabindex="0" role="button" aria-label="Click: Send">
-        <rect x="397" y="1307" width="126" height="36" rx="10" fill="#e8f3ee" stroke="#2f7a57" stroke-width="1.3"/>
-        <text x="460" y="1329" text-anchor="middle" font-family="Geist, 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#22402f">Click: Send</text>
-        </g>
-        <g class="node diamond is-happy" data-node="K" tabindex="0" role="button" aria-label="Supplier connected?">
-        <path d="M460.4 1397L562.8 1426L460.4 1455L358 1426Z" fill="#e8f3ee" stroke="#2f7a57" stroke-width="1.3"/>
-        <text x="460.4" y="1430" text-anchor="middle" font-family="Geist, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" fill="#22402f">Supplier connected?</text>
-        </g>
-        <g class="node round is-happy" data-node="K1" tabindex="0" role="button" aria-label="Loading: sending to supplier">
-        <rect x="380" y="1509" width="160.8" height="48" rx="10" fill="#e8f3ee" stroke="#2f7a57" stroke-width="1.3"/>
-        <text x="460.4" y="1529.5" text-anchor="middle" font-family="Geist, 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#22402f">Loading: sending to</text>
-        <text x="460.4" y="1544.5" text-anchor="middle" font-family="Geist, 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#22402f">supplier</text>
-        </g>
-        <g class="node diamond is-happy" data-node="K2" tabindex="0" role="button" aria-label="Supplier service reachable?">
-        <path d="M459.6 1613.5L551.2 1642.5L459.6 1671.5L368 1642.5Z" fill="#e8f3ee" stroke="#2f7a57" stroke-width="1.3"/>
-        <text x="459.6" y="1639.5" text-anchor="middle" font-family="Geist, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" fill="#22402f">Supplier service</text>
-        <text x="459.6" y="1653.5" text-anchor="middle" font-family="Geist, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" fill="#22402f">reachable?</text>
-        </g>
-        <g class="node round" data-node="K3" tabindex="0" role="button" aria-label="Error: not sent. Reading is Saved, retry later">
-        <rect x="192" y="1728" width="146.4" height="63" rx="10" fill="#fbefed" stroke="#bf4520" stroke-width="1.3"/>
-        <text x="265.2" y="1748.5" text-anchor="middle" font-family="Geist, 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#7c2a14">Error: not sent.</text>
-        <text x="265.2" y="1763.5" text-anchor="middle" font-family="Geist, 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#7c2a14">Reading is Saved,</text>
-        <text x="265.2" y="1778.5" text-anchor="middle" font-family="Geist, 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#7c2a14">retry later</text>
-        </g>
-        <g class="node diamond" data-node="K4" tabindex="0" role="button" aria-label="Try again now?">
-        <path d="M351.4 1845L435.8 1874L351.4 1903L267 1874Z" fill="#fdfdfc" stroke="#b9bdb6" stroke-width="1.3"/>
-        <text x="351.4" y="1878" text-anchor="middle" font-family="Geist, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" fill="#2d3142">Try again now?</text>
-        </g>
-        <g class="node round" data-node="SAVED" tabindex="0" role="button" aria-label="Saved on home. Retry when ready">
-        <rect x="267" y="1962" width="168" height="48" rx="10" fill="#fdfdfc" stroke="#b9bdb6" stroke-width="1.3"/>
-        <text x="351" y="1982.5" text-anchor="middle" font-family="Geist, 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#2d3142">Saved on home. Retry</text>
-        <text x="351" y="1997.5" text-anchor="middle" font-family="Geist, 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#2d3142">when ready</text>
-        </g>
-        <g class="node round is-happy" data-node="K5" tabindex="0" role="button" aria-label="Status: Sent to supplier">
-        <rect x="394" y="1735.5" width="132" height="48" rx="10" fill="#e8f3ee" stroke="#2f7a57" stroke-width="1.3"/>
-        <text x="460" y="1756" text-anchor="middle" font-family="Geist, 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#22402f">Status: Sent to</text>
-        <text x="460" y="1771" text-anchor="middle" font-family="Geist, 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#22402f">supplier</text>
-        </g>
-        <g class="node round" data-node="N1" tabindex="0" role="button" aria-label="Status: Confirmation ready">
-        <rect x="596" y="1509" width="168" height="48" rx="10" fill="#fdfdfc" stroke="#b9bdb6" stroke-width="1.3"/>
-        <text x="680" y="1529.5" text-anchor="middle" font-family="Geist, 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#2d3142">Status: Confirmation</text>
-        <text x="680" y="1544.5" text-anchor="middle" font-family="Geist, 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#2d3142">ready</text>
-        </g>
-        <g class="node round" data-node="N2" tabindex="0" role="button" aria-label="Send the pre-filled email or download the PDF">
-        <rect x="608" y="1611" width="160.8" height="63" rx="10" fill="#fdfdfc" stroke="#b9bdb6" stroke-width="1.3"/>
-        <text x="688.4" y="1631.5" text-anchor="middle" font-family="Geist, 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#2d3142">Send the pre-filled</text>
-        <text x="688.4" y="1646.5" text-anchor="middle" font-family="Geist, 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#2d3142">email or download</text>
-        <text x="688.4" y="1661.5" text-anchor="middle" font-family="Geist, 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#2d3142">the PDF</text>
-        </g>
-        <g class="node diamond" data-node="N3" tabindex="0" role="button" aria-label="Email or PDF created?">
-        <path d="M659.2 1730.5L736.4 1759.5L659.2 1788.5L582 1759.5Z" fill="#fdfdfc" stroke="#b9bdb6" stroke-width="1.3"/>
-        <text x="659.2" y="1756.5" text-anchor="middle" font-family="Geist, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" fill="#2d3142">Email or PDF</text>
-        <text x="659.2" y="1770.5" text-anchor="middle" font-family="Geist, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" fill="#2d3142">created?</text>
-        </g>
-        <g class="node round" data-node="N4" tabindex="0" role="button" aria-label="Error: copy the identifiers by hand">
-        <rect x="492" y="1850" width="160.8" height="48" rx="10" fill="#fbefed" stroke="#bf4520" stroke-width="1.3"/>
-        <text x="572.4" y="1870.5" text-anchor="middle" font-family="Geist, 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#7c2a14">Error: copy the</text>
-        <text x="572.4" y="1885.5" text-anchor="middle" font-family="Geist, 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#7c2a14">identifiers by hand</text>
-        </g>
-        <g class="node diamond" data-node="N5" tabindex="0" role="button" aria-label="User marks as submitted?">
-        <path d="M571.8 1957L652.6 1986L571.8 2015L491 1986Z" fill="#fdfdfc" stroke="#b9bdb6" stroke-width="1.3"/>
-        <text x="571.8" y="1983" text-anchor="middle" font-family="Geist, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" fill="#2d3142">User marks as</text>
-        <text x="571.8" y="1997" text-anchor="middle" font-family="Geist, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" fill="#2d3142">submitted?</text>
-        </g>
-        <g class="node round" data-node="READY" tabindex="0" role="button" aria-label="Stays Confirmation ready on home">
-        <rect x="271" y="2084" width="153.6" height="48" rx="10" fill="#fdfdfc" stroke="#b9bdb6" stroke-width="1.3"/>
-        <text x="347.8" y="2104.5" text-anchor="middle" font-family="Geist, 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#2d3142">Stays Confirmation</text>
-        <text x="347.8" y="2119.5" text-anchor="middle" font-family="Geist, 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#2d3142">ready on home</text>
-        </g>
-        <g class="node round" data-node="N6" tabindex="0" role="button" aria-label="Status: Marked as submitted by you, not confirmed by the supplier">
-        <rect x="481" y="2069" width="168" height="78" rx="10" fill="#fdfdfc" stroke="#b9bdb6" stroke-width="1.3"/>
-        <text x="565" y="2089.5" text-anchor="middle" font-family="Geist, 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#2d3142">Status: Marked as</text>
-        <text x="565" y="2104.5" text-anchor="middle" font-family="Geist, 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#2d3142">submitted by you,</text>
-        <text x="565" y="2119.5" text-anchor="middle" font-family="Geist, 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#2d3142">not confirmed by the</text>
-        <text x="565" y="2134.5" text-anchor="middle" font-family="Geist, 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#2d3142">supplier</text>
-        </g>
-        <g class="node round is-happy" data-node="R0" tabindex="0" role="button" aria-label="Loading: calculating consumption and forecast">
-        <rect x="376" y="2201" width="168" height="63" rx="10" fill="#e8f3ee" stroke="#2f7a57" stroke-width="1.3"/>
-        <text x="460" y="2221.5" text-anchor="middle" font-family="Geist, 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#22402f">Loading: calculating</text>
-        <text x="460" y="2236.5" text-anchor="middle" font-family="Geist, 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#22402f">consumption and</text>
-        <text x="460" y="2251.5" text-anchor="middle" font-family="Geist, 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#22402f">forecast</text>
-        </g>
-        <g class="node diamond is-happy" data-node="R1" tabindex="0" role="button" aria-label="Forecast calculated?">
-        <path d="M460 2318L566 2347L460 2376L354 2347Z" fill="#e8f3ee" stroke="#2f7a57" stroke-width="1.3"/>
-        <text x="460" y="2351" text-anchor="middle" font-family="Geist, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" fill="#22402f">Forecast calculated?</text>
-        </g>
-        <g class="node round" data-node="R2" tabindex="0" role="button" aria-label="Forecast not updated: reading under check">
-        <rect x="390" y="2430" width="139.2" height="63" rx="10" fill="#fbefed" stroke="#bf4520" stroke-width="1.3"/>
-        <text x="459.6" y="2450.5" text-anchor="middle" font-family="Geist, 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#7c2a14">Forecast not</text>
-        <text x="459.6" y="2465.5" text-anchor="middle" font-family="Geist, 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#7c2a14">updated: reading</text>
-        <text x="459.6" y="2480.5" text-anchor="middle" font-family="Geist, 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#7c2a14">under check</text>
-        </g>
-        <g class="node round is-happy" data-node="R3" tabindex="0" role="button" aria-label="Result on home: status, consumption, next Abschlag, year-end forecast">
-        <rect x="376" y="2547" width="168" height="78" rx="10" fill="#e8f3ee" stroke="#2f7a57" stroke-width="1.3"/>
-        <text x="460" y="2567.5" text-anchor="middle" font-family="Geist, 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#22402f">Result on home:</text>
-        <text x="460" y="2582.5" text-anchor="middle" font-family="Geist, 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#22402f">status, consumption,</text>
-        <text x="460" y="2597.5" text-anchor="middle" font-family="Geist, 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#22402f">next Abschlag,</text>
-        <text x="460" y="2612.5" text-anchor="middle" font-family="Geist, 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#22402f">year-end forecast</text>
-        </g>
-        <g class="node diamond is-happy" data-node="R4" tabindex="0" role="button" aria-label="Abschlag still enough?">
-        <path d="M460.4 2679L544.8 2708L460.4 2737L376 2708Z" fill="#e8f3ee" stroke="#2f7a57" stroke-width="1.3"/>
-        <text x="460.4" y="2705" text-anchor="middle" font-family="Geist, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" fill="#22402f">Abschlag still</text>
-        <text x="460.4" y="2719" text-anchor="middle" font-family="Geist, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" fill="#22402f">enough?</text>
-        </g>
-        <g class="node round" data-node="R5" tabindex="0" role="button" aria-label="Suggestion: adjust the Abschlag">
-        <rect x="383" y="2791" width="153.6" height="48" rx="10" fill="#fdfdfc" stroke="#b9bdb6" stroke-width="1.3"/>
-        <text x="459.8" y="2811.5" text-anchor="middle" font-family="Geist, 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#2d3142">Suggestion: adjust</text>
-        <text x="459.8" y="2826.5" text-anchor="middle" font-family="Geist, 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#2d3142">the Abschlag</text>
-        </g>
-        <g class="node diamond" data-node="R6" tabindex="0" role="button" aria-label="Open the forecast?">
-        <path d="M459.8 2893L558.6 2922L459.8 2951L361 2922Z" fill="#fdfdfc" stroke="#b9bdb6" stroke-width="1.3"/>
-        <text x="459.8" y="2926" text-anchor="middle" font-family="Geist, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" fill="#2d3142">Open the forecast?</text>
-        </g>
-        <g class="node rect" data-node="FC" tabindex="0" role="button" aria-label="Forecast forecast.html">
-        <rect x="394" y="3005" width="132" height="44" rx="6" fill="#fdfdfc" stroke="#b9bdb6" stroke-width="1.3"/>
-        <text x="406" y="3024" font-family="Geist, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="600" fill="#2d3142">Forecast</text>
-        <text x="406" y="3038" font-family="'Geist Mono', ui-monospace, 'SF Mono', monospace" font-size="9.5" fill="#4f5d75">forecast.html</text>
-        </g>
-        <g class="node diamond is-happy" data-node="R7" tabindex="0" role="button" aria-label="Supplier answer?">
-        <path d="M459.6 3103L551.2 3132L459.6 3161L368 3132Z" fill="#e8f3ee" stroke="#2f7a57" stroke-width="1.3"/>
-        <text x="459.6" y="3136" text-anchor="middle" font-family="Geist, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" fill="#22402f">Supplier answer?</text>
-        </g>
-        <g class="node stadium is-happy" data-node="OK" tabindex="0" role="button" aria-label="Job closed: Accepted, amount known">
-        <rect x="361" y="3215" width="139.2" height="63" rx="31.5" fill="#e8f3ee" stroke="#2f7a57" stroke-width="1.3"/>
-        <text x="430.6" y="3235.5" text-anchor="middle" font-family="Geist, 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#22402f">Job closed:</text>
-        <text x="430.6" y="3250.5" text-anchor="middle" font-family="Geist, 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#22402f">Accepted, amount</text>
-        <text x="430.6" y="3265.5" text-anchor="middle" font-family="Geist, 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#22402f">known</text>
-        </g>
-        <g class="node stadium" data-node="J3" tabindex="0" role="button" aria-label="Continue in flow J3">
-        <rect x="145" y="3228.5" width="160.8" height="36" rx="18" fill="#fdfdfc" stroke="#b9bdb6" stroke-width="1.3"/>
-        <text x="225.4" y="3250.5" text-anchor="middle" font-family="Geist, 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#2d3142">Continue in flow J3</text>
-        </g>
-        <g class="node round" data-node="WT" tabindex="0" role="button" aria-label="Status stays Sent, with expected time">
-        <rect x="557" y="3222.5" width="153.6" height="48" rx="10" fill="#fdfdfc" stroke="#b9bdb6" stroke-width="1.3"/>
-        <text x="633.8" y="3243" text-anchor="middle" font-family="Geist, 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#2d3142">Status stays Sent,</text>
-        <text x="633.8" y="3258" text-anchor="middle" font-family="Geist, 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#2d3142">with expected time</text>
-        </g>
-        <g class="node stadium" data-node="OK2" tabindex="0" role="button" aria-label="Job closed: submitted by you, amount known">
-        <rect x="766" y="3215" width="146.4" height="63" rx="31.5" fill="#fdfdfc" stroke="#b9bdb6" stroke-width="1.3"/>
-        <text x="839.2" y="3235.5" text-anchor="middle" font-family="Geist, 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#2d3142">Job closed:</text>
-        <text x="839.2" y="3250.5" text-anchor="middle" font-family="Geist, 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#2d3142">submitted by you,</text>
-        <text x="839.2" y="3265.5" text-anchor="middle" font-family="Geist, 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#2d3142">amount known</text>
-        </g>
-        <g class="node diamond" data-node="WT1" tabindex="0" role="button" aria-label="Answer within expected time?">
-        <path d="M460.4 3332L544.8 3361L460.4 3390L376 3361Z" fill="#fdfdfc" stroke="#b9bdb6" stroke-width="1.3"/>
-        <text x="460.4" y="3358" text-anchor="middle" font-family="Geist, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" fill="#2d3142">Answer within</text>
-        <text x="460.4" y="3372" text-anchor="middle" font-family="Geist, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" fill="#2d3142">expected time?</text>
-        </g>
-        <g class="node stadium" data-node="J2" tabindex="0" role="button" aria-label="Continue in flow J2">
-        <rect x="380" y="3444" width="160.8" height="36" rx="18" fill="#fdfdfc" stroke="#b9bdb6" stroke-width="1.3"/>
-        <text x="460.4" y="3466" text-anchor="middle" font-family="Geist, 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#2d3142">Continue in flow J2</text>
+        <g class="node rect is-error" data-node="J" tabindex="0" role="button" aria-label="Rejected or late — continue in J2 or J3">
+        <rect x="680" y="376" width="144" height="56" rx="6" fill="#f5f5f5"/>
+        <rect x="680" y="376" width="144" height="56" rx="6" fill="#fbefed" stroke="#bf4520" stroke-width="1.3"/>
+        <text x="752" y="398" text-anchor="middle" font-family="Geist, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="600" fill="#7c2a14">Rejected or late</text>
+        <text x="752" y="417" text-anchor="middle" font-family="'Geist Mono', ui-monospace, 'SF Mono', monospace" font-size="9.5" fill="#4f5d75">continue in J2 or J3</text>
         </g>
         </g>
         </svg>
       </div>
-      <p class="flow-hint"><b>Happy path:</b> Home → data loaded → contract set up → due window open → type the value → plausible → Send → supplier connected → service reachable → Sent to supplier → forecast calculated → result on home → Abschlag still enough → Accepted → job closed.</p>
-      <div class="flow-note">No dead end: send failure keeps reading Saved with retry; non-connected confirmation can remain ready and be completed later.</div>
+      <p class="flow-hint"><b>Happy path:</b> Reading due → Home → plausible → connected supplier → Sent to supplier → Accepted (amount known).</p>
+      <div class="flow-note">No dead end: a failed plausibility check returns to Home; the non-connected supplier path marks the confirmation as sent to reach the amount.</div>
     </div>
 
-    <!-- Source outline: flows.md → "P3 / J3". Hand-built SVG on the diagram-design paper skin; keep in sync with flows.md. -->
+    <!-- Simplified overview of flows.md → "P3 / J3". Hand-built SVG on the diagram-design paper skin; the full branch set stays in flows.md. -->
     <div class="flow-block" id="flow-j3">
       <h3>P3 / J3 — Understand a refusal and what to do next</h3>
       <div class="flow-meta">MVP core #3. Screens: <code>home.html</code>, <code>reading.html</code>, <code>contract.html</code>. Triggered by a rejected reading.</div>
       <div class="flow-canvas">
-        <svg class="flowchart" viewBox="0 0 920 2065" role="img" aria-labelledby="flow-j3-t flow-j3-d" xmlns="http://www.w3.org/2000/svg">
-        <title id="flow-j3-t">P3 / J3 — Understand a refusal</title>
-        <desc id="flow-j3-d">Flowchart: understand a supplier refusal and what to do next.</desc>
+        <svg class="flowchart" viewBox="0 0 960 472" role="img" aria-labelledby="flow-j3-t flow-j3-d" xmlns="http://www.w3.org/2000/svg">
+        <title id="flow-j3-t">P3 / J3 — Understand a refusal and what to do next</title>
+        <desc id="flow-j3-d">Simplified flowchart: understand a supplier refusal and what to do next.</desc>
         <defs>
-        <marker id="flow-j3-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#4f5d75"/></marker>
+        <marker id="flow-j3-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#6f7883"/></marker>
         <marker id="flow-j3-arrow-ok" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#2f7a57"/></marker>
         <marker id="flow-j3-arrow-warn" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#bf4520"/></marker>
         </defs>
-        <rect width="920" height="2065" fill="#f5f5f5"/>
+        <rect width="960" height="472" fill="#f5f5f5"/>
         <g class="edges">
-        <path class="edge happy" data-from="S" data-to="H" d="M470 60 L470 93Q470 100 463 100 L457 100Q450 100 450 107 L450 114" fill="none" stroke="#2f7a57" stroke-width="1.7" stroke-opacity="1" marker-end="url(#flow-j3-arrow-ok)"/>
-        <path class="edge happy" data-from="H" data-to="H1" d="M450 158 L450 175Q450 180 455 180 L455 180Q460 180 460 185 L460 212" fill="none" stroke="#2f7a57" stroke-width="1.7" stroke-opacity="1" marker-end="url(#flow-j3-arrow-ok)"/>
-        <path class="edge happy" data-from="H1" data-to="RD" d="M460 260 L460 295Q460 300 455 300 L455 300Q450 300 450 305 L450 314" fill="none" stroke="#2f7a57" stroke-width="1.7" stroke-opacity="1" marker-end="url(#flow-j3-arrow-ok)"/>
-        <path class="edge happy" data-from="RD" data-to="R0" d="M450 358 L450 375Q450 380 455 380 L455 380Q460 380 460 385 L460 412" fill="none" stroke="#2f7a57" stroke-width="1.7" stroke-opacity="1" marker-end="url(#flow-j3-arrow-ok)"/>
-        <path class="edge alt" data-from="R0" data-to="N1" d="M470 470 L470 483Q470 490 477 490 L673 490Q680 490 680 497 L680 529" fill="none" stroke="#6f7883" stroke-width="1.25" stroke-opacity=".8" marker-end="url(#flow-j3-arrow)"/>
-        <path class="edge alt" data-from="N1" data-to="N2" d="M680 577 L680 593Q680 600 673 600 L187 600Q180 600 180 607 L180 636" fill="none" stroke="#6f7883" stroke-width="1.25" stroke-opacity=".8" marker-end="url(#flow-j3-arrow)"/>
-        <path class="edge alt" data-from="N2" data-to="N3" d="M180 699 L180 733Q180 740 173 740 L127 740Q120 740 120 747 L120 760.5" fill="none" stroke="#6f7883" stroke-width="1.25" stroke-opacity=".8" marker-end="url(#flow-j3-arrow)"/>
-        <path class="edge alt" data-from="N3" data-to="H" d="M210 780 L223 780Q230 780 230 773 L230 717Q230 710 237 710 L293 710Q300 710 300 703 L300 207Q300 200 307 200 L533 200Q540 200 540 193 L540 137Q540 130 533 130 L526 130" fill="none" stroke="#6f7883" stroke-width="1.25" stroke-opacity=".8" marker-end="url(#flow-j3-arrow)"/>
-        <path class="edge happy" data-from="R0" data-to="R1" d="M440 470 L440 483Q440 490 447 490 L463 490Q470 490 470 497 L470 524" fill="none" stroke="#2f7a57" stroke-width="1.7" stroke-opacity="1" marker-end="url(#flow-j3-arrow-ok)"/>
-        <path class="edge happy" data-from="R1" data-to="V1" d="M430 582 L430 613Q430 620 423 620 L397 620Q390 620 390 627 L390 636" fill="none" stroke="#2f7a57" stroke-width="1.7" stroke-opacity="1" marker-end="url(#flow-j3-arrow-ok)"/>
-        <path class="edge happy" data-from="V1" data-to="V2" d="M390 699 L390 733Q390 740 383 740 L377 740Q370 740 370 747 L370 763" fill="none" stroke="#2f7a57" stroke-width="1.7" stroke-opacity="1" marker-end="url(#flow-j3-arrow-ok)"/>
-        <path class="edge happy" data-from="V2" data-to="V3" d="M390 821 L390 896" fill="none" stroke="#2f7a57" stroke-width="1.7" stroke-opacity="1" marker-end="url(#flow-j3-arrow-ok)"/>
-        <path class="edge alt" data-from="V2" data-to="V4" d="M360 821 L360 863Q360 870 353 870 L167 870Q160 870 160 877 L160 890" fill="none" stroke="#6f7883" stroke-width="1.25" stroke-opacity=".8" marker-end="url(#flow-j3-arrow)"/>
-        <path class="edge happy" data-from="V3" data-to="SND" d="M390 932 L390 943Q390 950 383 950 L377 950Q370 950 370 957 L370 1193Q370 1200 377 1200 L443 1200Q450 1200 450 1207 L450 1295Q450 1300 445 1300 L445 1300Q440 1300 440 1305 L440 1313" fill="none" stroke="#2f7a57" stroke-width="1.7" stroke-opacity="1" marker-end="url(#flow-j3-arrow-ok)"/>
-        <path class="edge alt" data-from="V4" data-to="SND" d="M160 938 L160 1293Q160 1300 167 1300 L413.5 1300Q420 1300 420 1306.5 L420 1313" fill="none" stroke="#6f7883" stroke-width="1.25" stroke-opacity=".8" marker-end="url(#flow-j3-arrow)"/>
-        <path class="edge alt" data-from="R1" data-to="D1" d="M460 582 L460 613Q460 620 467 620 L603 620Q610 620 610 627 L610 645.5" fill="none" stroke="#6f7883" stroke-width="1.25" stroke-opacity=".8" marker-end="url(#flow-j3-arrow)"/>
-        <path class="edge alt" data-from="D1" data-to="D2" d="M610 689.5 L610 768" fill="none" stroke="#6f7883" stroke-width="1.25" stroke-opacity=".8" marker-end="url(#flow-j3-arrow)"/>
-        <path class="edge alt" data-from="D2" data-to="D3" d="M610 816 L610 885" fill="none" stroke="#6f7883" stroke-width="1.25" stroke-opacity=".8" marker-end="url(#flow-j3-arrow)"/>
-        <path class="edge alt" data-from="D3" data-to="D4" d="M580 943 L580 973Q580 980 573 980 L457 980Q450 980 450 987 L450 997" fill="none" stroke="#6f7883" stroke-width="1.25" stroke-opacity=".8" marker-end="url(#flow-j3-arrow)"/>
-        <path class="edge alt" data-from="D4" data-to="D5" d="M450 1045 L450 1075Q450 1080 445 1080 L445 1080Q440 1080 440 1085 L440 1099" fill="none" stroke="#6f7883" stroke-width="1.25" stroke-opacity=".8" marker-end="url(#flow-j3-arrow)"/>
-        <path class="edge warn" data-from="D5" data-to="D6" d="M420 1157 L420 1173Q420 1180 413 1180 L367 1180Q360 1180 360 1187 L360 1217" fill="none" stroke="#bf4520" stroke-width="1.25" stroke-opacity="1" marker-end="url(#flow-j3-arrow-warn)"/>
-        <path class="edge alt" data-from="D6" data-to="D4" d="M435.8 1240 L473 1240Q480 1240 480 1233 L480 1177Q480 1170 487 1170 L543 1170Q550 1170 550 1163 L550 1017Q550 1010 543 1010 L529.2 1010" fill="none" stroke="#6f7883" stroke-width="1.25" stroke-opacity=".8" marker-end="url(#flow-j3-arrow)"/>
-        <path class="edge alt" data-from="D5" data-to="D7" d="M460 1157 L460 1183Q460 1190 467 1190 L543 1190Q550 1190 550 1197 L550 1211" fill="none" stroke="#6f7883" stroke-width="1.25" stroke-opacity=".8" marker-end="url(#flow-j3-arrow)"/>
-        <path class="edge alt" data-from="D3" data-to="D7" d="M610 943 L610 1183Q610 1190 603 1190 L587 1190Q580 1190 580 1197 L580 1211" fill="none" stroke="#6f7883" stroke-width="1.25" stroke-opacity=".8" marker-end="url(#flow-j3-arrow)"/>
-        <path class="edge alt" data-from="D7" data-to="SND" d="M560 1259 L560 1293Q560 1300 553 1300 L486.5 1300Q480 1300 480 1306.5 L480 1313" fill="none" stroke="#6f7883" stroke-width="1.25" stroke-opacity=".8" marker-end="url(#flow-j3-arrow)"/>
-        <path class="edge alt" data-from="R1" data-to="M1" d="M490 582 L490 623Q490 630 497 630 L813 630Q820 630 820 637 L820 645.5" fill="none" stroke="#6f7883" stroke-width="1.25" stroke-opacity=".8" marker-end="url(#flow-j3-arrow)"/>
-        <path class="edge alt" data-from="M1" data-to="M2" d="M820 689.5 L820 705Q820 710 825 710 L825 710Q830 710 830 715 L830 753" fill="none" stroke="#6f7883" stroke-width="1.25" stroke-opacity=".8" marker-end="url(#flow-j3-arrow)"/>
-        <path class="edge alt" data-from="M2" data-to="M3" d="M830 831 L830 890" fill="none" stroke="#6f7883" stroke-width="1.25" stroke-opacity=".8" marker-end="url(#flow-j3-arrow)"/>
-        <path class="edge alt" data-from="M3" data-to="SND" d="M830 938 L830 1273Q830 1280 823 1280 L507 1280Q500 1280 500 1287 L500 1313" fill="none" stroke="#6f7883" stroke-width="1.25" stroke-opacity=".8" marker-end="url(#flow-j3-arrow)"/>
-        <path class="edge happy" data-from="SND" data-to="L" d="M460 1349 L460 1403" fill="none" stroke="#2f7a57" stroke-width="1.7" stroke-opacity="1" marker-end="url(#flow-j3-arrow-ok)"/>
-        <path class="edge happy" data-from="L" data-to="L1" d="M460 1451 L460 1465Q460 1470 465 1470 L465 1470Q470 1470 470 1475 L470 1505" fill="none" stroke="#2f7a57" stroke-width="1.7" stroke-opacity="1" marker-end="url(#flow-j3-arrow-ok)"/>
-        <path class="edge warn" data-from="L1" data-to="L2" d="M470 1563 L470 1573Q470 1580 477 1580 L673 1580Q680 1580 680 1587 L680 1622" fill="none" stroke="#bf4520" stroke-width="1.25" stroke-opacity="1" marker-end="url(#flow-j3-arrow-warn)"/>
-        <path class="edge retry" data-from="L2" data-to="SND" d="M608 1640 L597 1640Q590 1640 590 1633 L590 1367Q590 1360 583 1360 L387 1360Q380 1360 380 1353 L380 1337Q380 1330 387 1330 L397 1330" fill="none" stroke="#6f7883" stroke-width="1.25" stroke-opacity=".85" stroke-dasharray="5 4" marker-end="url(#flow-j3-arrow)"/>
-        <path class="edge happy" data-from="L1" data-to="A" d="M440 1563 L440 1573Q440 1580 447 1580 L463 1580Q470 1580 470 1587 L470 1617" fill="none" stroke="#2f7a57" stroke-width="1.7" stroke-opacity="1" marker-end="url(#flow-j3-arrow-ok)"/>
-        <path class="edge happy" data-from="A" data-to="OK" d="M440 1675 L440 1683Q440 1690 447 1690 L453 1690Q460 1690 460 1697 L460 1740" fill="none" stroke="#2f7a57" stroke-width="1.7" stroke-opacity="1" marker-end="url(#flow-j3-arrow-ok)"/>
-        <path class="edge alt" data-from="A" data-to="A1" d="M470 1675 L470 1683Q470 1690 477 1690 L673 1690Q680 1690 680 1697 L680 1729" fill="none" stroke="#6f7883" stroke-width="1.25" stroke-opacity=".8" marker-end="url(#flow-j3-arrow)"/>
-        <path class="edge alt" data-from="A1" data-to="RD" d="M600 1750 L587 1750Q580 1750 580 1743 L580 1717Q580 1710 573 1710 L267 1710Q260 1710 260 1703 L260 955Q260 950 265 950 L265 950Q270 950 270 945 L270 837Q270 830 263 830 L257 830Q250 830 250 823 L250 737Q250 730 257 730 L273 730Q280 730 280 723 L280 337Q280 330 287 330 L394 330" fill="none" stroke="#6f7883" stroke-width="1.25" stroke-opacity=".8" marker-end="url(#flow-j3-arrow)"/>
-        <path class="edge alt" data-from="A1" data-to="A2" d="M680 1787 L680 1813Q680 1820 673 1820 L467 1820Q460 1820 460 1827 L460 1841" fill="none" stroke="#6f7883" stroke-width="1.25" stroke-opacity=".8" marker-end="url(#flow-j3-arrow)"/>
-        <path class="edge alt" data-from="A2" data-to="A3" d="M460 1904 L460 1915Q460 1920 465 1920 L465 1920Q470 1920 470 1925 L470 1958" fill="none" stroke="#6f7883" stroke-width="1.25" stroke-opacity=".8" marker-end="url(#flow-j3-arrow)"/>
-        <path class="edge alt" data-from="A3" data-to="RD" d="M547.2 2000 L783 2000Q790 2000 790 1993 L790 957Q790 950 783 950 L727 950Q720 950 720 943 L720 597Q720 590 727 590 L773 590Q780 590 780 583 L780 337Q780 330 773 330 L526 330" fill="none" stroke="#6f7883" stroke-width="1.25" stroke-opacity=".8" marker-end="url(#flow-j3-arrow)"/>
+        <path class="edge happy" data-from="S" data-to="H" d="M 176 116 L 208 116" fill="none" stroke="#2f7a57" stroke-width="1.7" stroke-opacity="1" marker-end="url(#flow-j3-arrow-ok)"/>
+        <path class="edge happy" data-from="H" data-to="R" d="M 352 116 L 384 116" fill="none" stroke="#2f7a57" stroke-width="1.7" stroke-opacity="1" marker-end="url(#flow-j3-arrow-ok)"/>
+        <path class="edge happy" data-from="R" data-to="Q" d="M 528 116 L 564 116" fill="none" stroke="#2f7a57" stroke-width="1.7" stroke-opacity="1" marker-end="url(#flow-j3-arrow-ok)"/>
+        <path class="edge happy" data-from="Q" data-to="F" d="M 668 116 L 720 116" fill="none" stroke="#2f7a57" stroke-width="1.7" stroke-opacity="1" marker-end="url(#flow-j3-arrow-ok)"/>
+        <path class="edge alt" data-from="Q" data-to="N" d="M 616 160 L 616 232" fill="none" stroke="#6f7883" stroke-width="1.25" stroke-opacity=".8" marker-end="url(#flow-j3-arrow)"/>
+        <path class="edge happy" data-from="F" data-to="OK" d="M 792 144 L 792 228" fill="none" stroke="#2f7a57" stroke-width="1.7" stroke-opacity="1" marker-end="url(#flow-j3-arrow-ok)"/>
         </g>
         <g class="edge-labels">
-        <g class="edge-label alt" data-from="R0" data-to="N1"><rect x="478" y="473" width="22" height="14" rx="3" fill="#f5f5f5"/><text x="489" y="483.2" text-anchor="middle" font-family="'Geist Mono', ui-monospace, 'SF Mono', monospace" font-size="9.5" letter-spacing=".2" fill="#4f5d75" fill-opacity=".9">no</text></g>
-        <g class="edge-label happy" data-from="R0" data-to="R1"><rect x="426" y="473" width="28" height="14" rx="3" fill="#f5f5f5"/><text x="440" y="483.2" text-anchor="middle" font-family="'Geist Mono', ui-monospace, 'SF Mono', monospace" font-size="9.5" letter-spacing=".2" fill="#2f7a57" fill-opacity="1">yes</text></g>
-        <g class="edge-label happy" data-from="R1" data-to="V1"><rect x="342.8" y="613" width="112" height="14" rx="3" fill="#f5f5f5"/><text x="398.8" y="623.2" text-anchor="middle" font-family="'Geist Mono', ui-monospace, 'SF Mono', monospace" font-size="9.5" letter-spacing=".2" fill="#2f7a57" fill-opacity="1">implausible value</text></g>
-        <g class="edge-label happy" data-from="V2" data-to="V3"><rect x="376" y="851.5" width="28" height="14" rx="3" fill="#f5f5f5"/><text x="390" y="861.7" text-anchor="middle" font-family="'Geist Mono', ui-monospace, 'SF Mono', monospace" font-size="9.5" letter-spacing=".2" fill="#2f7a57" fill-opacity="1">yes</text></g>
-        <g class="edge-label alt" data-from="V2" data-to="V4"><rect x="349" y="838.5" width="22" height="14" rx="3" fill="#f5f5f5"/><text x="360" y="848.7" text-anchor="middle" font-family="'Geist Mono', ui-monospace, 'SF Mono', monospace" font-size="9.5" letter-spacing=".2" fill="#4f5d75" fill-opacity=".9">no</text></g>
-        <g class="edge-label alt" data-from="R1" data-to="D1"><rect x="531" y="607.9" width="158" height="14" rx="3" fill="#f5f5f5"/><text x="610" y="618.1" text-anchor="middle" font-family="'Geist Mono', ui-monospace, 'SF Mono', monospace" font-size="9.5" letter-spacing=".2" fill="#4f5d75" fill-opacity=".9">date outside the contract</text></g>
-        <g class="edge-label alt" data-from="D3" data-to="D4"><rect x="569" y="954.5" width="22" height="14" rx="3" fill="#f5f5f5"/><text x="580" y="964.7" text-anchor="middle" font-family="'Geist Mono', ui-monospace, 'SF Mono', monospace" font-size="9.5" letter-spacing=".2" fill="#4f5d75" fill-opacity=".9">no</text></g>
-        <g class="edge-label warn" data-from="D5" data-to="D6"><rect x="409" y="1161.5" width="22" height="14" rx="3" fill="#f5f5f5"/><text x="420" y="1171.7" text-anchor="middle" font-family="'Geist Mono', ui-monospace, 'SF Mono', monospace" font-size="9.5" letter-spacing=".2" fill="#bf4520" fill-opacity="1">no</text></g>
-        <g class="edge-label alt" data-from="D5" data-to="D7"><rect x="446" y="1166.5" width="28" height="14" rx="3" fill="#f5f5f5"/><text x="460" y="1176.7" text-anchor="middle" font-family="'Geist Mono', ui-monospace, 'SF Mono', monospace" font-size="9.5" letter-spacing=".2" fill="#4f5d75" fill-opacity=".9">yes</text></g>
-        <g class="edge-label alt" data-from="D3" data-to="D7"><rect x="596" y="1059.5" width="28" height="14" rx="3" fill="#f5f5f5"/><text x="610" y="1069.7" text-anchor="middle" font-family="'Geist Mono', ui-monospace, 'SF Mono', monospace" font-size="9.5" letter-spacing=".2" fill="#4f5d75" fill-opacity=".9">yes</text></g>
-        <g class="edge-label alt" data-from="R1" data-to="M1"><rect x="741.2" y="623" width="118" height="14" rx="3" fill="#f5f5f5"/><text x="800.2" y="633.2" text-anchor="middle" font-family="'Geist Mono', ui-monospace, 'SF Mono', monospace" font-size="9.5" letter-spacing=".2" fill="#4f5d75" fill-opacity=".9">meter was replaced</text></g>
-        <g class="edge-label warn" data-from="L1" data-to="L2"><rect x="564" y="1573" width="22" height="14" rx="3" fill="#f5f5f5"/><text x="575" y="1583.2" text-anchor="middle" font-family="'Geist Mono', ui-monospace, 'SF Mono', monospace" font-size="9.5" letter-spacing=".2" fill="#bf4520" fill-opacity="1">no</text></g>
-        <g class="edge-label happy" data-from="L1" data-to="A"><rect x="441" y="1584" width="28" height="14" rx="3" fill="#f5f5f5"/><text x="455" y="1594.2" text-anchor="middle" font-family="'Geist Mono', ui-monospace, 'SF Mono', monospace" font-size="9.5" letter-spacing=".2" fill="#2f7a57" fill-opacity="1">yes</text></g>
-        <g class="edge-label happy" data-from="A" data-to="OK"><rect x="431" y="1716" width="58" height="14" rx="3" fill="#f5f5f5"/><text x="460" y="1726.2" text-anchor="middle" font-family="'Geist Mono', ui-monospace, 'SF Mono', monospace" font-size="9.5" letter-spacing=".2" fill="#2f7a57" fill-opacity="1">Accepted</text></g>
-        <g class="edge-label alt" data-from="A" data-to="A1"><rect x="528" y="1683" width="94" height="14" rx="3" fill="#f5f5f5"/><text x="575" y="1693.2" text-anchor="middle" font-family="'Geist Mono', ui-monospace, 'SF Mono', monospace" font-size="9.5" letter-spacing=".2" fill="#4f5d75" fill-opacity=".9">Rejected again</text></g>
-        <g class="edge-label alt" data-from="A1" data-to="RD"><rect x="575.8" y="1743" width="22" height="14" rx="3" fill="#f5f5f5"/><text x="586.8" y="1753.2" text-anchor="middle" font-family="'Geist Mono', ui-monospace, 'SF Mono', monospace" font-size="9.5" letter-spacing=".2" fill="#4f5d75" fill-opacity=".9">no</text></g>
-        <g class="edge-label alt" data-from="A1" data-to="A2"><rect x="666" y="1796.5" width="28" height="14" rx="3" fill="#f5f5f5"/><text x="680" y="1806.7" text-anchor="middle" font-family="'Geist Mono', ui-monospace, 'SF Mono', monospace" font-size="9.5" letter-spacing=".2" fill="#4f5d75" fill-opacity=".9">yes</text></g>
+        <g class="edge-label happy" data-from="Q" data-to="F"><rect x="679.0" y="94.0" width="30" height="14" rx="3" fill="#f5f5f5"/><text x="694.0" y="104.2" text-anchor="middle" font-family="'Geist Mono', ui-monospace, 'SF Mono', monospace" font-size="9.5" letter-spacing=".2" fill="#2f7a57" fill-opacity="1">YES</text></g>
+        <g class="edge-label alt" data-from="Q" data-to="N"><rect x="624.0" y="189.0" width="24" height="14" rx="3" fill="#f5f5f5"/><text x="636.0" y="199.2" text-anchor="middle" font-family="'Geist Mono', ui-monospace, 'SF Mono', monospace" font-size="9.5" letter-spacing=".2" fill="#4f5d75" fill-opacity=".8">NO</text></g>
+        <g class="edge-label happy" data-from="F" data-to="OK"><rect x="800.0" y="179.0" width="59" height="14" rx="3" fill="#f5f5f5"/><text x="829.5" y="189.2" text-anchor="middle" font-family="'Geist Mono', ui-monospace, 'SF Mono', monospace" font-size="9.5" letter-spacing=".2" fill="#2f7a57" fill-opacity="1">ACCEPTED</text></g>
         </g>
         <g class="nodes">
-        <g class="node stadium is-happy" data-node="S" tabindex="0" role="button" aria-label="Reading is Rejected">
-        <rect x="380" y="24" width="160.8" height="36" rx="18" fill="#e8f3ee" stroke="#2f7a57" stroke-width="1.3"/>
-        <text x="460.4" y="46" text-anchor="middle" font-family="Geist, 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#22402f">Reading is Rejected</text>
+        <g class="node stadium" data-node="S" tabindex="0" role="button" aria-label="Reading rejected — supplier answer">
+        <rect x="32" y="88" width="144" height="56" rx="28" fill="#f5f5f5"/>
+        <rect x="32" y="88" width="144" height="56" rx="28" fill="#fdfdfc" stroke="#b9bdb6" stroke-width="1.3"/>
+        <text x="104" y="109" text-anchor="middle" font-family="Geist, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="600" fill="#2d3142">Reading rejected</text>
+        <text x="104" y="127" text-anchor="middle" font-family="'Geist Mono', ui-monospace, 'SF Mono', monospace" font-size="9.5" fill="#4f5d75">supplier answer</text>
         </g>
-        <g class="node rect is-happy" data-node="H" tabindex="0" role="button" aria-label="Home main · home.html">
-        <rect x="394" y="114" width="132" height="44" rx="6" fill="#e8f3ee" stroke="#2f7a57" stroke-width="1.3"/>
-        <text x="406" y="133" font-family="Geist, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="600" fill="#22402f">Home</text>
-        <text x="406" y="147" font-family="'Geist Mono', ui-monospace, 'SF Mono', monospace" font-size="9.5" fill="#4f5d75">main · home.html</text>
+        <g class="node rect is-happy" data-node="H" tabindex="0" role="button" aria-label="Home — reason on the card">
+        <rect x="208" y="88" width="144" height="56" rx="6" fill="#f5f5f5"/>
+        <rect x="208" y="88" width="144" height="56" rx="6" fill="#e8f3ee" stroke="#2f7a57" stroke-width="1.3"/>
+        <text x="280" y="110" text-anchor="middle" font-family="Geist, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="600" fill="#22402f">Home</text>
+        <text x="280" y="129" text-anchor="middle" font-family="'Geist Mono', ui-monospace, 'SF Mono', monospace" font-size="9.5" fill="#4f5d75">reason on the card</text>
         </g>
-        <g class="node round is-happy" data-node="H1" tabindex="0" role="button" aria-label="Home card: Rejected, with a short reason">
-        <rect x="376" y="212" width="168" height="48" rx="10" fill="#e8f3ee" stroke="#2f7a57" stroke-width="1.3"/>
-        <text x="460" y="232.5" text-anchor="middle" font-family="Geist, 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#22402f">Home card: Rejected,</text>
-        <text x="460" y="247.5" text-anchor="middle" font-family="Geist, 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#22402f">with a short reason</text>
+        <g class="node rect is-happy" data-node="R" tabindex="0" role="button" aria-label="Reading — the failed check">
+        <rect x="384" y="88" width="144" height="56" rx="6" fill="#f5f5f5"/>
+        <rect x="384" y="88" width="144" height="56" rx="6" fill="#e8f3ee" stroke="#2f7a57" stroke-width="1.3"/>
+        <text x="456" y="110" text-anchor="middle" font-family="Geist, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="600" fill="#22402f">Reading</text>
+        <text x="456" y="129" text-anchor="middle" font-family="'Geist Mono', ui-monospace, 'SF Mono', monospace" font-size="9.5" fill="#4f5d75">the failed check</text>
         </g>
-        <g class="node rect is-happy" data-node="RD" tabindex="0" role="button" aria-label="Reading reading.html">
-        <rect x="394" y="314" width="132" height="44" rx="6" fill="#e8f3ee" stroke="#2f7a57" stroke-width="1.3"/>
-        <text x="406" y="333" font-family="Geist, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="600" fill="#22402f">Reading</text>
-        <text x="406" y="347" font-family="'Geist Mono', ui-monospace, 'SF Mono', monospace" font-size="9.5" fill="#4f5d75">reading.html</text>
+        <g class="node diamond" data-node="Q" tabindex="0" role="button" aria-label="Reason given?">
+        <path d="M616 72L668 116L616 160L564 116Z" fill="#fdfdfc" stroke="#b9bdb6" stroke-width="1.3"/>
+        <text x="616" y="120" text-anchor="middle" font-family="Geist, 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="600" fill="#2d3142">Reason given?</text>
         </g>
-        <g class="node diamond is-happy" data-node="R0" tabindex="0" role="button" aria-label="Did the supplier give a reason?">
-        <path d="M459.6 412L569.2 441L459.6 470L350 441Z" fill="#e8f3ee" stroke="#2f7a57" stroke-width="1.3"/>
-        <text x="459.6" y="438" text-anchor="middle" font-family="Geist, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" fill="#22402f">Did the supplier give a</text>
-        <text x="459.6" y="452" text-anchor="middle" font-family="Geist, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" fill="#22402f">reason?</text>
+        <g class="node rect is-happy" data-node="F" tabindex="0" role="button" aria-label="Fix and send again — value · dates · meter">
+        <rect x="720" y="88" width="144" height="56" rx="6" fill="#f5f5f5"/>
+        <rect x="720" y="88" width="144" height="56" rx="6" fill="#e8f3ee" stroke="#2f7a57" stroke-width="1.3"/>
+        <text x="792" y="110" text-anchor="middle" font-family="Geist, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="600" fill="#22402f">Fix and send again</text>
+        <text x="792" y="129" text-anchor="middle" font-family="'Geist Mono', ui-monospace, 'SF Mono', monospace" font-size="9.5" fill="#4f5d75">value · dates · meter</text>
         </g>
-        <g class="node round" data-node="N1" tabindex="0" role="button" aria-label="Notice: the supplier gave no reason">
-        <rect x="597" y="529" width="168" height="48" rx="10" fill="#fdfdfc" stroke="#b9bdb6" stroke-width="1.3"/>
-        <text x="681" y="549.5" text-anchor="middle" font-family="Geist, 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#2d3142">Notice: the supplier</text>
-        <text x="681" y="564.5" text-anchor="middle" font-family="Geist, 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#2d3142">gave no reason</text>
+        <g class="node rect is-error" data-node="N" tabindex="0" role="button" aria-label="No reason given — send proof to supplier">
+        <rect x="544" y="232" width="144" height="56" rx="6" fill="#f5f5f5"/>
+        <rect x="544" y="232" width="144" height="56" rx="6" fill="#fbefed" stroke="#bf4520" stroke-width="1.3"/>
+        <text x="616" y="254" text-anchor="middle" font-family="Geist, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="600" fill="#7c2a14">No reason given</text>
+        <text x="616" y="273" text-anchor="middle" font-family="'Geist Mono', ui-monospace, 'SF Mono', monospace" font-size="9.5" fill="#4f5d75">send proof to supplier</text>
         </g>
-        <g class="node round" data-node="N2" tabindex="0" role="button" aria-label="Offer: send the proof and contact the supplier">
-        <rect x="83" y="636" width="175.2" height="63" rx="10" fill="#fdfdfc" stroke="#b9bdb6" stroke-width="1.3"/>
-        <text x="170.6" y="656.5" text-anchor="middle" font-family="Geist, 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#2d3142">Offer: send the proof</text>
-        <text x="170.6" y="671.5" text-anchor="middle" font-family="Geist, 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#2d3142">and contact the</text>
-        <text x="170.6" y="686.5" text-anchor="middle" font-family="Geist, 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#2d3142">supplier</text>
-        </g>
-        <g class="node round" data-node="N3" tabindex="0" role="button" aria-label="Keep status visible; user can return when supplier responds">
-        <rect x="42" y="760.5" width="168" height="63" rx="10" fill="#fdfdfc" stroke="#b9bdb6" stroke-width="1.3"/>
-        <text x="126" y="781" text-anchor="middle" font-family="Geist, 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#2d3142">Keep status visible;</text>
-        <text x="126" y="796" text-anchor="middle" font-family="Geist, 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#2d3142">user can return when</text>
-        <text x="126" y="811" text-anchor="middle" font-family="Geist, 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#2d3142">supplier responds</text>
-        </g>
-        <g class="node diamond is-happy" data-node="R1" tabindex="0" role="button" aria-label="Which reason?">
-        <path d="M459.8 524L540.6 553L459.8 582L379 553Z" fill="#e8f3ee" stroke="#2f7a57" stroke-width="1.3"/>
-        <text x="459.8" y="557" text-anchor="middle" font-family="Geist, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" fill="#22402f">Which reason?</text>
-        </g>
-        <g class="node round is-happy" data-node="V1" tabindex="0" role="button" aria-label="Show the value, the last reading and the check that failed">
-        <rect x="314" y="636" width="168" height="63" rx="10" fill="#e8f3ee" stroke="#2f7a57" stroke-width="1.3"/>
-        <text x="398" y="656.5" text-anchor="middle" font-family="Geist, 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#22402f">Show the value, the</text>
-        <text x="398" y="671.5" text-anchor="middle" font-family="Geist, 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#22402f">last reading and the</text>
-        <text x="398" y="686.5" text-anchor="middle" font-family="Geist, 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#22402f">check that failed</text>
-        </g>
-        <g class="node diamond is-happy" data-node="V2" tabindex="0" role="button" aria-label="Was the value wrong?">
-        <path d="M372 763L478 792L372 821L266 792Z" fill="#e8f3ee" stroke="#2f7a57" stroke-width="1.3"/>
-        <text x="372" y="796" text-anchor="middle" font-family="Geist, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" fill="#22402f">Was the value wrong?</text>
-        </g>
-        <g class="node round is-happy" data-node="V3" tabindex="0" role="button" aria-label="Correct the value">
-        <rect x="310" y="896" width="146.4" height="36" rx="10" fill="#e8f3ee" stroke="#2f7a57" stroke-width="1.3"/>
-        <text x="383.2" y="918" text-anchor="middle" font-family="Geist, 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#22402f">Correct the value</text>
-        </g>
-        <g class="node round" data-node="V4" tabindex="0" role="button" aria-label="Confirm the value, optional meter photo">
-        <rect x="86" y="890" width="168" height="48" rx="10" fill="#fdfdfc" stroke="#b9bdb6" stroke-width="1.3"/>
-        <text x="170" y="910.5" text-anchor="middle" font-family="Geist, 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#2d3142">Confirm the value,</text>
-        <text x="170" y="925.5" text-anchor="middle" font-family="Geist, 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#2d3142">optional meter photo</text>
-        </g>
-        <g class="node round is-happy" data-node="SND" tabindex="0" role="button" aria-label="Send again">
-        <rect x="397" y="1313" width="126" height="36" rx="10" fill="#e8f3ee" stroke="#2f7a57" stroke-width="1.3"/>
-        <text x="460" y="1335" text-anchor="middle" font-family="Geist, 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#22402f">Send again</text>
-        </g>
-        <g class="node rect" data-node="D1" tabindex="0" role="button" aria-label="Contract and meter contract.html">
-        <rect x="538" y="645.5" width="159" height="44" rx="6" fill="#fdfdfc" stroke="#b9bdb6" stroke-width="1.3"/>
-        <text x="550" y="664.5" font-family="Geist, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="600" fill="#2d3142">Contract and meter</text>
-        <text x="550" y="678.5" font-family="'Geist Mono', ui-monospace, 'SF Mono', monospace" font-size="9.5" fill="#4f5d75">contract.html</text>
-        </g>
-        <g class="node round" data-node="D2" tabindex="0" role="button" aria-label="Check the delivery start and end dates">
-        <rect x="534" y="768" width="160.8" height="48" rx="10" fill="#fdfdfc" stroke="#b9bdb6" stroke-width="1.3"/>
-        <text x="614.4" y="788.5" text-anchor="middle" font-family="Geist, 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#2d3142">Check the delivery</text>
-        <text x="614.4" y="803.5" text-anchor="middle" font-family="Geist, 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#2d3142">start and end dates</text>
-        </g>
-        <g class="node diamond" data-node="D3" tabindex="0" role="button" aria-label="Dates correct?">
-        <path d="M596.4 885L680.8 914L596.4 943L512 914Z" fill="#fdfdfc" stroke="#b9bdb6" stroke-width="1.3"/>
-        <text x="596.4" y="918" text-anchor="middle" font-family="Geist, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" fill="#2d3142">Dates correct?</text>
-        </g>
-        <g class="node round" data-node="D4" tabindex="0" role="button" aria-label="Fix the contract dates">
-        <rect x="390" y="997" width="139.2" height="48" rx="10" fill="#fdfdfc" stroke="#b9bdb6" stroke-width="1.3"/>
-        <text x="459.6" y="1017.5" text-anchor="middle" font-family="Geist, 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#2d3142">Fix the contract</text>
-        <text x="459.6" y="1032.5" text-anchor="middle" font-family="Geist, 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#2d3142">dates</text>
-        </g>
-        <g class="node diamond" data-node="D5" tabindex="0" role="button" aria-label="Saved?">
-        <path d="M460 1099L535 1128L460 1157L385 1128Z" fill="#fdfdfc" stroke="#b9bdb6" stroke-width="1.3"/>
-        <text x="460" y="1132" text-anchor="middle" font-family="Geist, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" fill="#2d3142">Saved?</text>
-        </g>
-        <g class="node round" data-node="D6" tabindex="0" role="button" aria-label="Error: invalid date">
-        <rect x="275" y="1217" width="160.8" height="36" rx="10" fill="#fbefed" stroke="#bf4520" stroke-width="1.3"/>
-        <text x="355.4" y="1239" text-anchor="middle" font-family="Geist, 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#7c2a14">Error: invalid date</text>
-        </g>
-        <g class="node round" data-node="D7" tabindex="0" role="button" aria-label="Change the reading date">
-        <rect x="492" y="1211" width="153.6" height="48" rx="10" fill="#fdfdfc" stroke="#b9bdb6" stroke-width="1.3"/>
-        <text x="568.8" y="1231.5" text-anchor="middle" font-family="Geist, 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#2d3142">Change the reading</text>
-        <text x="568.8" y="1246.5" text-anchor="middle" font-family="Geist, 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#2d3142">date</text>
-        </g>
-        <g class="node rect" data-node="M1" tabindex="0" role="button" aria-label="Contract and meter contract.html">
-        <rect x="753" y="645.5" width="159" height="44" rx="6" fill="#fdfdfc" stroke="#b9bdb6" stroke-width="1.3"/>
-        <text x="765" y="664.5" font-family="Geist, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="600" fill="#2d3142">Contract and meter</text>
-        <text x="765" y="678.5" font-family="'Geist Mono', ui-monospace, 'SF Mono', monospace" font-size="9.5" fill="#4f5d75">contract.html</text>
-        </g>
-        <g class="node round" data-node="M2" tabindex="0" role="button" aria-label="Record the meter change: new Zählernummer, start reading">
-        <rect x="751" y="753" width="160.8" height="78" rx="10" fill="#fdfdfc" stroke="#b9bdb6" stroke-width="1.3"/>
-        <text x="831.4" y="773.5" text-anchor="middle" font-family="Geist, 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#2d3142">Record the meter</text>
-        <text x="831.4" y="788.5" text-anchor="middle" font-family="Geist, 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#2d3142">change: new</text>
-        <text x="831.4" y="803.5" text-anchor="middle" font-family="Geist, 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#2d3142">Zählernummer, start</text>
-        <text x="831.4" y="818.5" text-anchor="middle" font-family="Geist, 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#2d3142">reading</text>
-        </g>
-        <g class="node round" data-node="M3" tabindex="0" role="button" aria-label="Enter the reading for the new meter">
-        <rect x="737" y="890" width="175.2" height="48" rx="10" fill="#fdfdfc" stroke="#b9bdb6" stroke-width="1.3"/>
-        <text x="824.6" y="910.5" text-anchor="middle" font-family="Geist, 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#2d3142">Enter the reading for</text>
-        <text x="824.6" y="925.5" text-anchor="middle" font-family="Geist, 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#2d3142">the new meter</text>
-        </g>
-        <g class="node round is-happy" data-node="L" tabindex="0" role="button" aria-label="Loading: sending to supplier">
-        <rect x="380" y="1403" width="160.8" height="48" rx="10" fill="#e8f3ee" stroke="#2f7a57" stroke-width="1.3"/>
-        <text x="460.4" y="1423.5" text-anchor="middle" font-family="Geist, 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#22402f">Loading: sending to</text>
-        <text x="460.4" y="1438.5" text-anchor="middle" font-family="Geist, 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#22402f">supplier</text>
-        </g>
-        <g class="node diamond is-happy" data-node="L1" tabindex="0" role="button" aria-label="Supplier service reachable?">
-        <path d="M459.6 1505L551.2 1534L459.6 1563L368 1534Z" fill="#e8f3ee" stroke="#2f7a57" stroke-width="1.3"/>
-        <text x="459.6" y="1531" text-anchor="middle" font-family="Geist, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" fill="#22402f">Supplier service</text>
-        <text x="459.6" y="1545" text-anchor="middle" font-family="Geist, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" fill="#22402f">reachable?</text>
-        </g>
-        <g class="node round" data-node="L2" tabindex="0" role="button" aria-label="Error: not sent, saved, retry later">
-        <rect x="608" y="1622" width="153.6" height="48" rx="10" fill="#fbefed" stroke="#bf4520" stroke-width="1.3"/>
-        <text x="684.8" y="1642.5" text-anchor="middle" font-family="Geist, 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#7c2a14">Error: not sent,</text>
-        <text x="684.8" y="1657.5" text-anchor="middle" font-family="Geist, 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#7c2a14">saved, retry later</text>
-        </g>
-        <g class="node diamond is-happy" data-node="A" tabindex="0" role="button" aria-label="Supplier answer?">
-        <path d="M459.6 1617L551.2 1646L459.6 1675L368 1646Z" fill="#e8f3ee" stroke="#2f7a57" stroke-width="1.3"/>
-        <text x="459.6" y="1650" text-anchor="middle" font-family="Geist, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" fill="#22402f">Supplier answer?</text>
-        </g>
-        <g class="node stadium is-happy" data-node="OK" tabindex="0" role="button" aria-label="Job closed: Accepted">
-        <rect x="376" y="1740" width="168" height="36" rx="18" fill="#e8f3ee" stroke="#2f7a57" stroke-width="1.3"/>
-        <text x="460" y="1762" text-anchor="middle" font-family="Geist, 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#22402f">Job closed: Accepted</text>
-        </g>
-        <g class="node diamond" data-node="A1" tabindex="0" role="button" aria-label="Second refusal?">
-        <path d="M688 1729L776 1758L688 1787L600 1758Z" fill="#fdfdfc" stroke="#b9bdb6" stroke-width="1.3"/>
-        <text x="688" y="1762" text-anchor="middle" font-family="Geist, 'Helvetica Neue', Arial, sans-serif" font-size="11.5" fill="#2d3142">Second refusal?</text>
-        </g>
-        <g class="node round" data-node="A2" tabindex="0" role="button" aria-label="Stop the loop: send the proof and contact the supplier">
-        <rect x="372" y="1841" width="175.2" height="63" rx="10" fill="#fdfdfc" stroke="#b9bdb6" stroke-width="1.3"/>
-        <text x="459.6" y="1861.5" text-anchor="middle" font-family="Geist, 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#2d3142">Stop the loop: send</text>
-        <text x="459.6" y="1876.5" text-anchor="middle" font-family="Geist, 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#2d3142">the proof and contact</text>
-        <text x="459.6" y="1891.5" text-anchor="middle" font-family="Geist, 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#2d3142">the supplier</text>
-        </g>
-        <g class="node round" data-node="A3" tabindex="0" role="button" aria-label="Status stays Rejected with proof/sent record">
-        <rect x="372" y="1958" width="175.2" height="63" rx="10" fill="#fdfdfc" stroke="#b9bdb6" stroke-width="1.3"/>
-        <text x="459.6" y="1978.5" text-anchor="middle" font-family="Geist, 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#2d3142">Status stays Rejected</text>
-        <text x="459.6" y="1993.5" text-anchor="middle" font-family="Geist, 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#2d3142">with proof/sent</text>
-        <text x="459.6" y="2008.5" text-anchor="middle" font-family="Geist, 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#2d3142">record</text>
+        <g class="node stadium is-happy" data-node="OK" tabindex="0" role="button" aria-label="Accepted — job closed">
+        <rect x="720" y="228" width="144" height="60" rx="30" fill="#f5f5f5"/>
+        <rect x="720" y="228" width="144" height="60" rx="30" fill="#e8f3ee" stroke="#2f7a57" stroke-width="1.3"/>
+        <text x="792" y="251" text-anchor="middle" font-family="Geist, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="600" fill="#22402f">Accepted</text>
+        <text x="792" y="269" text-anchor="middle" font-family="'Geist Mono', ui-monospace, 'SF Mono', monospace" font-size="9.5" fill="#4f5d75">job closed</text>
         </g>
         </g>
         </svg>
       </div>
-      <p class="flow-hint"><b>Happy path:</b> Rejected → Home → Reading → supplier gave a reason → implausible value → value was wrong → correct the value → send again → service reachable → Accepted → job closed.</p>
-      <div class="flow-note">No dead end: no-reason and second-refusal cases keep status/proof visible and route back to Home/Reading.</div>
+      <p class="flow-hint"><b>Happy path:</b> Reading rejected → Home → Reading → reason given → fix and send again → Accepted.</p>
+      <div class="flow-note">No dead end: with no reason given, the proof goes to the supplier and the Rejected status stays visible.</div>
     </div>
 
     <h2 id="matrix">Tracing matrix</h2>

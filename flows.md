@@ -1,8 +1,8 @@
 # User flows
 
-Interactive diagrams: [`ia.html#flows`](ia.html#flows) (covers all three flows; happy path in green, click a step to focus incoming/outgoing connections). The diagrams in `ia.html` are hand-built SVG; the Mermaid blocks below are the editable source outline, so update both when a flow changes.
+Interactive diagrams: [`ia.html#flows`](ia.html#flows) (covers all three flows; happy path in green, click a step to focus incoming/outgoing connections). Those diagrams are a **simplified overview** of 6–9 steps each, hand-built SVG on the diagram-design paper skin, limited to one screen so the main answer is visible at a glance. The Mermaid blocks below stay the **detailed source**: they keep every branch and every loading, empty and error state, so update both when a flow changes.
 
-**Date:** 11 Dec 2026.
+**Date:** 13 Dec 2026.
 **Input:** [`jtbd.md`](jtbd.md) (jobs), [`personas.md`](personas.md) (primary persona and context), [`sitemap.md`](sitemap.md) (screen names, files, states, navigation).
 **Rule:** every screen node uses a screen name and file from the [screen registry](sitemap.md#screen-registry). No new screens were needed for these flows.
 
