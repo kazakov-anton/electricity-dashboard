@@ -143,7 +143,7 @@ README.md           summary + index of artifacts
 
 ## 12. Navigator
 
-Research conclusions: `research/research.md` (synthesis of 03–06) and `research/research.html`. Screen map: `sitemap.md`. User routes: `flows.md` (interactive: `flows.html`). IA preview: `ia.html`.
+Research conclusions: `research/research.md` (synthesis of 03–06) and `research/research.html`. Screen map: `sitemap.md`. User routes: `flows.md` (interactive: `ia.html#flows`). IA preview: `ia.html`.
 
 
 The navigator is the left sidebar that appears on every HTML page in the repository. It is a tool for working on the project, not part of the product, so its styling stays neutral.
@@ -154,6 +154,8 @@ The navigator is the left sidebar that appears on every HTML page in the reposit
 - A node with children is a collapsible branch; the branch with the current page opens automatically; the user's choice is remembered per browser.
 
 **Rule:** whenever a new HTML page is created, it must include the navigator and be added as an entry in `_nav/tree.js` in that same step.
+
+Exception: a redirect-only page (such as `flows.html`) has no navigator and no tree.js entry.
 
 ## 13. Names
 
