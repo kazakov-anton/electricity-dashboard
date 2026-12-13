@@ -37,7 +37,7 @@ Apartment and house owners and tenants aged 25–65 who want clarity and peace o
 | [Personas & JTBD (HTML)](https://kazakov-anton.github.io/electricity-dashboard/personas.html) · [`personas.html`](./personas.html) | Personas, jobs and matrix (dark page) |
 | [`sitemap.md`](./sitemap.md) | Screen registry, entities, navigation, tracing matrix |
 | [`flows.md`](./flows.md) | User flows for J0/J2/J3 (markdown) |
-| [User flows (HTML)](https://kazakov-anton.github.io/electricity-dashboard/ia.html#flows) · [`flows.html`](./flows.html) | Interactive user flows (3 diagrams: happy path in green, click a step to focus its connections) |
+| [User flows (HTML)](https://kazakov-anton.github.io/electricity-dashboard/ia.html#flows) · [`flows.md`](./flows.md) | Interactive user flows (3 simplified diagrams: happy path in green, click a step to focus its connections; full branch set in `flows.md`) |
 | [IA preview (HTML)](https://kazakov-anton.github.io/electricity-dashboard/ia.html) · [`ia.html`](./ia.html) | Sitemap/job map + hand-built flow diagrams + tracing matrix (orphans highlighted) |
 | [`research/notes/personas-review.md`](./research/notes/personas-review.md) | Critical review of personas.md and jtbd.md: evidence status, risks, research questions |
 | [`research/screens/`](./research/screens/) | Screen captures of competitors' public pages (`04-*.png`); `own/` is for redacted captures from our own accounts |
