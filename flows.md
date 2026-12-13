@@ -1,6 +1,6 @@
 # User flows
 
-Interactive diagrams: [`ia.html#flows`](ia.html#flows) (covers all three flows; happy path in green, click a step to focus incoming/outgoing connections).
+Interactive diagrams: [`ia.html#flows`](ia.html#flows) (covers all three flows; happy path in green, click a step to focus incoming/outgoing connections). The diagrams in `ia.html` are hand-built SVG; the Mermaid blocks below are the editable source outline, so update both when a flow changes.
 
 **Date:** 11 Dec 2026.
 **Input:** [`jtbd.md`](jtbd.md) (jobs), [`personas.md`](personas.md) (primary persona and context), [`sitemap.md`](sitemap.md) (screen names, files, states, navigation).
