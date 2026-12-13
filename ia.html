@@ -14,6 +14,7 @@
       --q-bg: #2a1d1b; --q-line: #6a3a32; --q-text: #f0b4a6;
       --h-bg: #2a2416; --h-line: #5a4a2a; --h-text: #e8cf98;
       --c-bg: #1a2a1f; --c-line: #36503d; --c-text: #b9dbbf;
+      --happy: #4caf7a;
     }
     * { box-sizing: border-box; }
     body { margin:0; background:var(--bg); color:var(--text); font:15px/1.65 ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif; -webkit-font-smoothing:antialiased; }
@@ -32,7 +33,9 @@
 
     /* Tree */
     .tree-wrap { display:grid; grid-template-columns: minmax(280px, 420px) minmax(0,1fr); gap: 18px; margin: 14px 0; align-items:start; }
+    .tree-wrap > * { min-width: 0; }
     .tree-card, .detail-card { background: var(--bg2); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; }
+    .detail-card { overflow-x: auto; }
     .tree-card h3, .detail-card h3 { margin-top: 0; }
     .tree { list-style: none; margin: 0; padding: 0; font-size: 14px; }
     .tree ul { list-style: none; margin: 4px 0 0 14px; padding: 0 0 0 14px; border-left: 1px solid #3a3f38; }
@@ -73,9 +76,26 @@
     .mermaid svg { max-width: 100%; height: auto; }
     .flow-note { font-size: 13px; color: var(--muted); margin-top: 10px; }
 
+    /* Flows: legend, happy-path hint, click-to-focus */
+    .flow-legend { display:flex; flex-wrap:wrap; align-items:center; gap:8px 18px; margin: 12px 0 2px; font-size: 12px; color: var(--muted); }
+    .flow-legend > span { display:inline-flex; align-items:center; gap:7px; }
+    .flow-legend .sw { width:13px; height:13px; border-radius:3px; border:1px solid; flex:none; }
+    .flow-legend .sw-happy { background: var(--c-bg); border-color: var(--happy); }
+    .flow-legend .sw-alt { background: var(--bg3); border-color: #4a4f48; }
+    .flow-legend .sw-err { background: var(--q-bg); border-color: var(--q-line); }
+    .flow-legend .sw-retry { background:none; border:0; border-top:2px dashed var(--muted); height:0; border-radius:0; }
+    .flow-legend .legend-hint { color: var(--muted); opacity: .75; }
+    .flow-hint { font-size: 13px; line-height: 1.5; color: var(--muted); margin: 10px 0 0; }
+    .flow-hint b { color: var(--c-text); font-weight: 600; }
+    .flow-block svg g.node { cursor: pointer; }
+    .flow-block svg g.node:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+    .flow-block svg .flowchart-link:not(.happy-edge),
+    .flow-block svg .edgeLabel:not(.happy-edge) { opacity: .5; }
+
     footer { margin-top: 40px; padding-top: 16px; border-top: 1px solid var(--line); color: var(--muted); font-size: 13px; }
     @media (max-width: 980px) { .tree-wrap { grid-template-columns: 1fr; } }
     @media (max-width: 700px) { main { padding: 28px 16px 64px; } h1 { font-size: 26px; } }
+    @media (max-width: 700px) { .mermaid svg { min-width: 620px; } }
   </style>
 </head>
 <body data-root="./">
@@ -158,6 +178,14 @@
     <h2 id="flows">User flows (Mermaid)</h2>
     <p class="meta">Flows are ordered by priority. Every screen node uses a screen from sitemap.md. No dead ends; unresolved external cases return to a visible status/screen.</p>
 
+    <div class="flow-legend" role="group" aria-label="Diagram legend">
+      <span><span class="sw sw-happy" aria-hidden="true"></span>Happy path (main scenario)</span>
+      <span><span class="sw sw-alt" aria-hidden="true"></span>Alternative or branch</span>
+      <span><span class="sw sw-err" aria-hidden="true"></span>Needs attention (error)</span>
+      <span><span class="sw sw-retry" aria-hidden="true"></span>Fallback / retry</span>
+      <span class="legend-hint">Click a step to focus its connections · click empty space or press Esc to reset</span>
+    </div>
+
     <div class="flow-block" id="flow-j2">
       <h3>P1 / J2 — Be sure the supplier received and accepted the reading, and be able to prove it</h3>
       <div class="flow-meta">MVP core #1. Screens: <code>home.html</code>, <code>readings.html</code>, <code>reading.html</code>. Also serves E1/E3.</div>
@@ -180,7 +208,7 @@ flowchart TD
     RH --> RH0("Loading readings"):::loading
     RH0 --> RH1{"Readings loaded?"}
     RH1 -->|no| RH2("Error: could not load. Retry"):::error
-    RH2 --> RH0
+    RH2 -.-> RH0
     RH1 -->|yes| RH3{"Any readings for this meter?"}
     RH3 -->|no| RH4(["Empty: no readings yet. Nothing to prove"]):::empty
     RH3 -->|yes| RH5{"Reading for that date found?"}
@@ -209,7 +237,11 @@ flowchart TD
     classDef empty fill:#262a25,stroke:#4a4f48,color:#c9cdc6
     classDef error fill:#2a1d1b,stroke:#6a3a32,color:#f0b4a6
     classDef success fill:#1a2a1f,stroke:#36503d,color:#b9dbbf
+    classDef happy fill:#1a2a1f,stroke:#4caf7a,color:#d6f0de,stroke-width:2px
+    class H,H1,RD,P1,P2,P3,P5,D,OK happy
+    linkStyle 3,4,22,23,24,27,28,29 stroke:#4caf7a,stroke-width:2.5px
       </pre>
+      <p class="flow-hint"><b>Happy path:</b> check the status from Home → last status Accepted → Reading → proof PDF created → job closed (accepted, proof saved).</p>
       <div class="flow-note">No dead end: missing record shows guidance and returns to history; unsent proof stays saved and returns to Reading.</div>
     </div>
 
@@ -222,14 +254,14 @@ flowchart TD
     H --> H0("Loading account data"):::loading
     H0 --> H1{"Data loaded?"}
     H1 -->|no| H2("Error: could not load. Retry"):::error
-    H2 --> H0
+    H2 -.-> H0
     H1 -->|yes| C{"Contract set up?"}
     C -->|no| C1("Empty: no contract yet"):::empty
     C1 --> CT["Contract and meter — contract.html"]
     CT --> CT1("Add supplier, identifiers, meter, tariff")
     CT1 --> CT2{"Contract saved?"}
     CT2 -->|no| CT3("Error: field missing or invalid"):::error
-    CT3 --> CT1
+    CT3 -.-> CT1
     CT2 -->|yes| H
     C -->|yes| W{"Due window open?"}
     W -->|yes| F("Reading field is open on the home card")
@@ -248,8 +280,8 @@ flowchart TD
     K1 --> K2{"Supplier service reachable?"}
     K2 -->|no| K3("Error: not sent. Reading is Saved, retry later"):::error
     K3 --> K4{"Try again now?"}
-    K4 -->|yes| K1
-    K4 -->|no, later| SAVED("Saved on home. Retry when ready")
+    K4 -.->|yes| K1
+    K4 -.->|no, later| SAVED("Saved on home. Retry when ready")
     SAVED --> H
     K2 -->|yes| K5("Status: Sent to supplier")
 
@@ -281,14 +313,18 @@ flowchart TD
     R7 -->|no answer yet| WT("Status stays Sent, with expected time")
     R7 -->|non-connected| OK2(["Job closed: submitted by you, amount known"]):::success
     WT --> WT1{"Answer within expected time?"}
-    WT1 -->|yes| R7
+    WT1 -.->|yes| R7
     WT1 -->|no| J2(["Continue in flow J2"])
 
     classDef loading fill:#1b2233,stroke:#34466a,color:#a9c4f0
     classDef empty fill:#262a25,stroke:#4a4f48,color:#c9cdc6
     classDef error fill:#2a1d1b,stroke:#6a3a32,color:#f0b4a6
     classDef success fill:#1a2a1f,stroke:#36503d,color:#b9dbbf
+    classDef happy fill:#1a2a1f,stroke:#4caf7a,color:#d6f0de,stroke-width:2px
+    class H,H0,H1,C,W,F,T,P,SND,K,K1,K2,K5,R0,R1,R3,R4,R7,OK happy
+    linkStyle 1,2,5,13,14,17,18,23,24,25,26,32,42,44,47,48,54,55 stroke:#4caf7a,stroke-width:2.5px
       </pre>
+      <p class="flow-hint"><b>Happy path:</b> Home → data loaded → contract set up → due window open → type the value → plausible → Send → supplier connected → service reachable → Sent to supplier → forecast calculated → result on home → Abschlag still enough → Accepted → job closed.</p>
       <div class="flow-note">No dead end: send failure keeps reading Saved with retry; non-connected confirmation can remain ready and be completed later.</div>
     </div>
 
@@ -333,7 +369,7 @@ flowchart TD
     SND("Send again") --> L("Loading: sending to supplier"):::loading
     L --> L1{"Supplier service reachable?"}
     L1 -->|no| L2("Error: not sent, saved, retry later"):::error
-    L2 --> SND
+    L2 -.-> SND
     L1 -->|yes| A{"Supplier answer?"}
     A -->|Accepted| OK(["Job closed: Accepted"]):::success
     A -->|Rejected again| A1{"Second refusal?"}
@@ -345,7 +381,11 @@ flowchart TD
     classDef loading fill:#1b2233,stroke:#34466a,color:#a9c4f0
     classDef error fill:#2a1d1b,stroke:#6a3a32,color:#f0b4a6
     classDef success fill:#1a2a1f,stroke:#36503d,color:#b9dbbf
+    classDef happy fill:#1a2a1f,stroke:#4caf7a,color:#d6f0de,stroke-width:2px
+    class S,H,H1,RD,R0,R1,V1,V2,V3,SND,L,L1,A,OK happy
+    linkStyle 0,1,2,3,8,9,10,11,13,29,30,33,34 stroke:#4caf7a,stroke-width:2.5px
       </pre>
+      <p class="flow-hint"><b>Happy path:</b> Rejected → Home → Reading → supplier gave a reason → implausible value → value was wrong → correct the value → send again → service reachable → Accepted → job closed.</p>
       <div class="flow-note">No dead end: no-reason and second-refusal cases keep status/proof visible and route back to Home/Reading.</div>
     </div>
 
@@ -441,12 +481,174 @@ flowchart TD
   <script src="_nav/nav.js"></script>
   <script type="module">
     import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
+
     mermaid.initialize({
-      startOnLoad: true,
+      startOnLoad: false,
       theme: 'dark',
       securityLevel: 'strict',
       flowchart: { curve: 'basis', htmlLabels: true }
     });
+
+    // ---------- Click-to-focus for a rendered Mermaid flowchart ----------
+    // Node groups: g.node with id "<uid>-flowchart-<NODE>-<n>".
+    // Edge paths:  data-id "L_<FROM>_<TO>_<n>" (node ids never contain "_").
+    // Edge labels: g.edgeLabels > g.edgeLabel, emitted in edge order.
+    var DIM = 0.08;
+    var GREEN = '#4caf7a';
+
+    function nodeIdOf(el) {
+      var m = /flowchart-(.+?)-\d+$/.exec(el.id || '');
+      return m ? m[1] : '';
+    }
+
+    function edgeEnds(dataId, ids) {
+      if (!dataId || dataId.indexOf('L_') !== 0) return null;
+      for (var i = 0; i < ids.length; i++) {
+        for (var j = 0; j < ids.length; j++) {
+          if (dataId.indexOf('L_' + ids[i] + '_' + ids[j] + '_') === 0) {
+            return { from: ids[i], to: ids[j] };
+          }
+        }
+      }
+      return null;
+    }
+
+    function isGreen(el) {
+      var raw = (el.style.stroke || getComputedStyle(el).stroke || '').toLowerCase();
+      return raw === GREEN || raw === 'rgb(76, 175, 122)';
+    }
+
+    // Green arrowheads so a highlighted edge is green end to end.
+    function greenMarker(svg, markerUrl, cache) {
+      var id = /url\(#(.+?)\)/.exec(markerUrl || '');
+      if (!id) return null;
+      var source = svg.querySelector('marker[id="' + CSS.escape(id[1]) + '"]');
+      if (!source) return null;
+      if (cache[id[1]]) return cache[id[1]];
+      var clone = source.cloneNode(true);
+      clone.id = id[1] + '-happy';
+      var painted = clone.querySelectorAll('path, polygon, circle, rect, use');
+      for (var i = 0; i < painted.length; i++) painted[i].style.fill = GREEN;
+      source.parentNode.appendChild(clone);
+      var url = 'url(#' + clone.id + ')';
+      cache[id[1]] = url;
+      return url;
+    }
+
+    function setupFlow(container) {
+      var svg = container.querySelector('svg');
+      if (!svg) return;
+
+      var nodeEls = Array.prototype.slice.call(svg.querySelectorAll('g.node'));
+      var ids = [];
+      nodeEls.forEach(function (n) {
+        var id = nodeIdOf(n);
+        if (id) { n.setAttribute('data-node', id); ids.push(id); }
+      });
+      if (!ids.length) return;
+
+      var paths = Array.prototype.slice.call(svg.querySelectorAll('g.edgePaths > path'));
+      var labelGroups = Array.prototype.slice.call(svg.querySelectorAll('g.edgeLabels > g.edgeLabel'));
+      var labelsAligned = labelGroups.length === paths.length;
+      var markers = {};
+
+      var edges = paths.map(function (path, i) {
+        var ends = edgeEnds(path.getAttribute('data-id'), ids) || { from: '', to: '' };
+        var label = labelsAligned ? labelGroups[i] : null;
+        var happy = isGreen(path);
+        if (happy) {
+          path.classList.add('happy-edge');
+          var head = greenMarker(svg, path.getAttribute('marker-end'), markers);
+          if (head) path.setAttribute('marker-end', head);
+          if (label) label.classList.add('happy-edge');
+        }
+        return { el: path, label: label, from: ends.from, to: ends.to };
+      });
+
+      var active = null;
+
+      function reset() {
+        active = null;
+        nodeEls.forEach(function (n) {
+          n.style.opacity = '';
+          n.style.pointerEvents = '';
+        });
+        paths.forEach(function (p) {
+          p.style.opacity = '';
+          p.style.pointerEvents = '';
+        });
+        labelGroups.forEach(function (l) {
+          l.style.opacity = '';
+          l.style.pointerEvents = '';
+        });
+      }
+
+      function focusNode(id) {
+        active = id;
+        var keep = {};
+        keep[id] = true;
+        edges.forEach(function (e) {
+          if (e.from === id || e.to === id) { keep[e.from] = true; keep[e.to] = true; }
+        });
+        nodeEls.forEach(function (n) {
+          var on = !!keep[n.getAttribute('data-node')];
+          n.style.opacity = on ? '' : String(DIM);
+          n.style.pointerEvents = on ? '' : 'none';
+        });
+        edges.forEach(function (e) {
+          var on = e.from === id || e.to === id;
+          e.el.style.opacity = on ? '' : String(DIM);
+          e.el.style.pointerEvents = on ? '' : 'none';
+          if (e.label) e.label.style.opacity = on ? '' : String(DIM);
+        });
+      }
+
+      function toggle(id) {
+        if (!id) return;
+        if (active === id) reset(); else focusNode(id);
+      }
+
+      nodeEls.forEach(function (n) {
+        var id = n.getAttribute('data-node');
+        var labelEl = n.querySelector('.nodeLabel');
+        var text = (labelEl ? labelEl.textContent : n.textContent) || '';
+        text = text.replace(/\s+/g, ' ').trim();
+        n.setAttribute('tabindex', '0');
+        n.setAttribute('role', 'button');
+        if (text) n.setAttribute('aria-label', text);
+        n.addEventListener('click', function (ev) {
+          ev.stopPropagation();
+          toggle(id);
+        });
+        n.addEventListener('keydown', function (ev) {
+          if (ev.key === 'Enter' || ev.key === ' ' || ev.key === 'Spacebar') {
+            ev.preventDefault();
+            ev.stopPropagation();
+            toggle(id);
+          }
+        });
+      });
+
+      // Empty space (or a dimmed node, whose pointer events are off) resets.
+      container.addEventListener('click', function (ev) {
+        if (ev.target.closest && ev.target.closest('g.node')) return;
+        reset();
+      });
+      svg.addEventListener('keydown', function (ev) {
+        if (ev.key === 'Escape') reset();
+      });
+
+      reset();
+    }
+
+    // Render all three flows, then wire each diagram independently.
+    var blocks = Array.prototype.slice.call(document.querySelectorAll('.flow-block .mermaid'));
+    try {
+      await mermaid.run({ nodes: blocks, suppressErrors: true });
+    } catch (err) {
+      console.error('Mermaid render failed', err);
+    }
+    blocks.forEach(setupFlow);
   </script>
 </body>
 </html>
