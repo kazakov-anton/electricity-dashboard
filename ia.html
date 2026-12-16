@@ -67,7 +67,7 @@
 </head>
 <body data-root="./">
   <main class="page-main page-shell">
-    <p class="meta"><span class="pill" data-i18n="ia.kicker">IA preview</span> &nbsp;13 Dec 2026 · assembled from sitemap.md + flows.md</p>
+    <p class="meta"><span class="pill" data-i18n="ia.kicker">IA preview</span> &nbsp;<span data-i18n="ia.metaDate">13 Dec 2026 · assembled from sitemap.md + flows.md</span></p>
     <h1 data-i18n="ia.title">Electro Depo — information architecture</h1>
     <p class="lede" data-i18n-html="ia.lede">A preview of the product structure: which screens exist, which jobs each screen serves, how users move through the key flows, and where the tracing matrix shows gaps. Sources: <a href="https://github.com/kazakov-anton/electricity-dashboard/blob/main/sitemap.md">sitemap.md</a> and <a href="https://github.com/kazakov-anton/electricity-dashboard/blob/main/flows.md">flows.md</a>.</p>
 
@@ -84,46 +84,46 @@
         <ul class="tree">
           <li>
             <div class="node">
-              <span class="tag tag-main">main</span>
-              <span class="screen">Home — what to do now and how much</span>
-              <span class="file">home.html</span>
+              <span class="tag tag-main" data-i18n="ia.tagMain">main</span>
+              <span class="screen" data-i18n="ia.tHome">Home — what to do now and how much</span>
+              <span class="file" data-i18n-skip>home.html</span>
             </div>
-            <div class="jobs">Jobs: J0, J1, J2, J3, J4, J5, E1, E2, E3, E4 (primary routine + status + result)</div>
+            <div class="jobs" data-i18n="ia.tHomeJobs">Jobs: J0, J1, J2, J3, J4, J5, E1, E2, E3, E4 (primary routine + status + result)</div>
             <ul>
               <li>
-                <div class="node"><span class="tag tag-context">contextual</span><span class="screen">Reading (detail, status, proof, fix)</span><span class="file">reading.html</span></div>
-                <div class="jobs">Jobs: J2, J3, E1, E3</div>
+                <div class="node"><span class="tag tag-context" data-i18n="ia.tagContextual">contextual</span><span class="screen" data-i18n="ia.tReading">Reading (detail, status, proof, fix)</span><span class="file" data-i18n-skip>reading.html</span></div>
+                <div class="jobs" data-i18n="ia.tReadingJobs">Jobs: J2, J3, E1, E3</div>
               </li>
               <li>
-                <div class="node"><span class="tag tag-global">global</span><span class="screen">Reading history</span><span class="file">readings.html</span></div>
-                <div class="jobs">Jobs: J2, E1 (proof/history)</div>
+                <div class="node"><span class="tag tag-global" data-i18n="ia.tagGlobal">global</span><span class="screen" data-i18n="ia.tReadings">Reading history</span><span class="file" data-i18n-skip>readings.html</span></div>
+                <div class="jobs" data-i18n="ia.tReadingsJobs">Jobs: J2, E1 (proof/history)</div>
                 <ul>
                   <li>
-                    <div class="node"><span class="tag tag-context">contextual</span><span class="screen">Reading (opened from history)</span><span class="file">reading.html</span></div>
-                    <div class="jobs">Jobs: J2, J3, E1, E3</div>
+                    <div class="node"><span class="tag tag-context" data-i18n="ia.tagContextual">contextual</span><span class="screen" data-i18n="ia.tReadingHist">Reading (opened from history)</span><span class="file" data-i18n-skip>reading.html</span></div>
+                    <div class="jobs" data-i18n="ia.tReadingJobs">Jobs: J2, J3, E1, E3</div>
                   </li>
                 </ul>
               </li>
               <li>
-                <div class="node"><span class="tag tag-global">global*</span><span class="screen">Forecast (Abschlag contract)</span><span class="file">forecast.html</span></div>
-                <div class="jobs">Jobs: J0, J4, E2 (*Money nav target for Abschlag)</div>
+                <div class="node"><span class="tag tag-global" data-i18n="ia.tagGlobalStar">global*</span><span class="screen" data-i18n="ia.tForecast">Forecast (Abschlag contract)</span><span class="file" data-i18n-skip>forecast.html</span></div>
+                <div class="jobs" data-i18n="ia.tForecastJobs">Jobs: J0, J4, E2 (*Money nav target for Abschlag)</div>
               </li>
               <li>
-                <div class="node"><span class="tag tag-global">global/contextual</span><span class="screen">Bill (monthly bill or yearly settlement)</span><span class="file">bill.html</span></div>
-                <div class="jobs">Jobs: J0, J5, E4 (*Money nav target for monthly-bill)</div>
+                <div class="node"><span class="tag tag-global" data-i18n="ia.tagGlobalCtx">global/contextual</span><span class="screen" data-i18n="ia.tBill">Bill (monthly bill or yearly settlement)</span><span class="file" data-i18n-skip>bill.html</span></div>
+                <div class="jobs" data-i18n="ia.tBillJobs">Jobs: J0, J5, E4 (*Money nav target for monthly-bill)</div>
               </li>
               <li>
-                <div class="node"><span class="tag tag-deep">deep</span><span class="screen">Contract and meter</span><span class="file">contract.html</span></div>
-                <div class="jobs">Jobs: J0, J1, J2, J3 (setup, identifiers, meter/tariff)</div>
+                <div class="node"><span class="tag tag-deep" data-i18n="ia.tagDeep">deep</span><span class="screen" data-i18n="ia.tContract">Contract and meter</span><span class="file" data-i18n-skip>contract.html</span></div>
+                <div class="jobs" data-i18n="ia.tContractJobs">Jobs: J0, J1, J2, J3 (setup, identifiers, meter/tariff)</div>
               </li>
             </ul>
           </li>
         </ul>
         <div class="legend">
-          <span><span class="tag tag-main">main</span> <span data-i18n="ia.legendMain">first screen / routine</span></span>
-          <span><span class="tag tag-global">global</span> <span data-i18n="ia.legendGlobal">nav item</span></span>
-          <span><span class="tag tag-context">contextual</span> <span data-i18n="ia.legendContextual">opened from context</span></span>
-          <span><span class="tag tag-deep">deep</span> <span data-i18n="ia.legendDeep">rare/setup</span></span>
+          <span><span class="tag tag-main" data-i18n="ia.tagMain">main</span> <span data-i18n="ia.legendMain">first screen / routine</span></span>
+          <span><span class="tag tag-global" data-i18n="ia.tagGlobal">global</span> <span data-i18n="ia.legendGlobal">nav item</span></span>
+          <span><span class="tag tag-context" data-i18n="ia.tagContextual">contextual</span> <span data-i18n="ia.legendContextual">opened from context</span></span>
+          <span><span class="tag tag-deep" data-i18n="ia.tagDeep">deep</span> <span data-i18n="ia.legendDeep">rare/setup</span></span>
         </div>
       </div>
 
@@ -132,11 +132,11 @@
         <table style="min-width:0;">
           <thead><tr><th data-i18n="ia.tableItem">Item</th><th data-i18n="ia.tableDecision">Decision</th></tr></thead>
           <tbody>
-            <tr><td><strong>Global nav</strong></td><td>Home (<code>home.html</code>), Readings (<code>readings.html</code>), Money (<code>forecast.html</code> or <code>bill.html</code> by billing model). Contract is deep/account area.</td></tr>
-            <tr><td><strong>Main job path</strong></td><td>J0 is 1 click in the usual case (due window open, plausible value, connected supplier): type value → Send → see status + amount/forecast.</td></tr>
-            <tr><td><strong>Not a separate screen</strong></td><td>Reading submission is a panel/state on <code>home.html</code>. Payment is a panel/state on <code>bill.html</code>.</td></tr>
-            <tr><td><strong>Pre-product access</strong></td><td>Sign-in/auth happens before <code>home.html</code>; outside sitemap (orphan removed).</td></tr>
-            <tr><td><strong>Deferred / orphans</strong></td><td><code>bills.html</code> deleted (no job). <code>login.html</code> removed from product sitemap. H1/H2 deferred to backlog.</td></tr>
+            <tr><td><strong data-i18n="ia.n1Item">Global nav</strong></td><td data-i18n-html="ia.n1Dec">Home (<code>home.html</code>), Readings (<code>readings.html</code>), Money (<code>forecast.html</code> or <code>bill.html</code> by billing model). Contract is a deep/account area.</td></tr>
+            <tr><td><strong data-i18n="ia.n2Item">Main job path</strong></td><td data-i18n="ia.n2Dec">J0 takes 1 click in the usual case (due window open, plausible value, connected supplier): type value → Send → see status + amount/forecast.</td></tr>
+            <tr><td><strong data-i18n="ia.n3Item">Not a separate screen</strong></td><td data-i18n-html="ia.n3Dec">Reading submission is a panel/state on <code>home.html</code>. Payment is a panel/state on <code>bill.html</code>.</td></tr>
+            <tr><td><strong data-i18n="ia.n4Item">Pre-product access</strong></td><td data-i18n-html="ia.n4Dec">Sign-in happens before <code>home.html</code>; it is outside the sitemap (orphan removed).</td></tr>
+            <tr><td><strong data-i18n="ia.n5Item">Deferred / orphans</strong></td><td data-i18n-html="ia.n5Dec"><code>bills.html</code> is deleted (no job). <code>login.html</code> is removed from the product sitemap. H1/H2 are deferred to the backlog.</td></tr>
           </tbody>
         </table>
       </div>
@@ -160,8 +160,8 @@
       <div class="flow-meta" data-i18n-html="ia.flowJ2Meta">MVP core #1. Screens: <code>home.html</code>, <code>readings.html</code>, <code>reading.html</code>. Also serves E1/E3.</div>
       <div class="flow-canvas">
         <svg class="flowchart" viewBox="0 0 960 472" role="img" aria-labelledby="flow-j2-t flow-j2-d" xmlns="http://www.w3.org/2000/svg">
-        <title id="flow-j2-t">P1 / J2 — Be sure the supplier received and accepted the reading, and be able to prove it</title>
-        <desc id="flow-j2-d">Simplified flowchart: check the status of the last reading and keep the proof.</desc>
+        <title id="flow-j2-t" data-i18n="ia.flowJ2SvgTitle">P1 / J2 — Be sure the supplier received and accepted the reading, and be able to prove it</title>
+        <desc id="flow-j2-d" data-i18n="ia.flowJ2SvgDesc">Simplified flow: check the last reading status and keep the proof.</desc>
         <defs>
         <marker id="flow-j2-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="var(--text-muted)"/></marker>
         <marker id="flow-j2-arrow-ok" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="var(--accent)"/></marker>
@@ -176,44 +176,44 @@
         <path class="edge error" stroke-dasharray="5 4" data-from="W" data-to="J" d="M 496 288 L 496 376" fill="none" stroke="var(--text-muted)" stroke-width="1.25" stroke-opacity="1" marker-end="url(#flow-j2-arrow-warn)"/>
         </g>
         <g class="edge-labels">
-        <g class="edge-label happy" data-from="ST" data-to="R"><rect x="567.0" y="94.0" width="30" height="14" rx="3" fill="var(--surface)"/><text x="582.0" y="104.2" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5" letter-spacing=".2" fill="var(--accent)" fill-opacity="1">YES</text></g>
-        <g class="edge-label alt" data-from="ST" data-to="W"><rect x="504.0" y="189.0" width="54" height="14" rx="3" fill="var(--surface)"/><text x="531.0" y="199.2" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5" letter-spacing=".2" fill="var(--text-muted)" fill-opacity=".85">NOT YET</text></g>
-        <g class="edge-label error" data-from="W" data-to="J"><rect x="504.0" y="325.0" width="65" height="14" rx="3" fill="var(--surface)"/><text x="536.5" y="335.2" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5" letter-spacing=".2" fill="var(--text-muted)" fill-opacity="1">NO ANSWER</text></g>
+        <g class="edge-label happy" data-from="ST" data-to="R"><rect x="567.0" y="94.0" width="30" height="14" rx="3" fill="var(--surface)"/><text data-i18n="ia.yes" x="582.0" y="104.2" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5" letter-spacing=".2" fill="var(--accent)" fill-opacity="1">YES</text></g>
+        <g class="edge-label alt" data-from="ST" data-to="W"><rect x="504.0" y="189.0" width="54" height="14" rx="3" fill="var(--surface)"/><text data-i18n="ia.notYet" x="531.0" y="199.2" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5" letter-spacing=".2" fill="var(--text-muted)" fill-opacity=".85">NOT YET</text></g>
+        <g class="edge-label error" data-from="W" data-to="J"><rect x="504.0" y="325.0" width="65" height="14" rx="3" fill="var(--surface)"/><text data-i18n="ia.noAnswer" x="536.5" y="335.2" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5" letter-spacing=".2" fill="var(--text-muted)" fill-opacity="1">NO ANSWER</text></g>
         </g>
         <g class="nodes">
-        <g class="node stadium is-happy" data-node="S" tabindex="0" role="button" aria-label="Status or proof — be sure, then prove">
+        <g class="node stadium is-happy" data-node="S" tabindex="0" role="button" aria-label="Status or proof — be sure, then prove" data-i18n-attrs="aria-label:ia.j2n_s_aria">
         <rect x="40" y="88" width="160" height="56" rx="28" fill="var(--surface)"/>
         <rect x="40" y="88" width="160" height="56" rx="28" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.3"/>
-        <text x="120" y="109" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12.5" font-weight="600" fill="var(--accent)">Status or proof</text>
-        <text x="120" y="127" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5" fill="var(--text-muted)">be sure, then prove</text>
+        <text data-i18n="ia.j2.s1" x="120" y="109" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12.5" font-weight="600" fill="var(--accent)">Status or proof</text>
+        <text data-i18n="ia.j2.s2" x="120" y="127" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5" fill="var(--text-muted)">be sure, then prove</text>
         </g>
-        <g class="node rect is-happy" data-node="H" tabindex="0" role="button" aria-label="Home — last reading status">
+        <g class="node rect is-happy" data-node="H" tabindex="0" role="button" aria-label="Home — last reading status" data-i18n-attrs="aria-label:ia.j2n_h_aria">
         <rect x="232" y="88" width="160" height="56" rx="6" fill="var(--surface)"/>
         <rect x="232" y="88" width="160" height="56" rx="6" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.3"/>
-        <text x="312" y="110" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12.5" font-weight="600" fill="var(--accent)">Home</text>
-        <text x="312" y="129" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5" fill="var(--text-muted)">last reading status</text>
+        <text data-i18n="ia.home" x="312" y="110" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12.5" font-weight="600" fill="var(--accent)">Home</text>
+        <text data-i18n="ia.j2.h2" x="312" y="129" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5" fill="var(--text-muted)">last reading status</text>
         </g>
-        <g class="node diamond" data-node="ST" tabindex="0" role="button" aria-label="Accepted?">
+        <g class="node diamond" data-node="ST" tabindex="0" role="button" aria-label="Accepted?" data-i18n-attrs="aria-label:ia.j2n_st_aria">
         <path d="M496 72L548 116L496 160L444 116Z" fill="var(--surface-soft)" stroke="var(--border)" stroke-width="1.3"/>
-        <text x="496" y="120" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" font-weight="600" fill="var(--text)">Accepted?</text>
+        <text data-i18n="ia.j2.st" x="496" y="120" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" font-weight="600" fill="var(--text)">Accepted?</text>
         </g>
-        <g class="node rect is-neutral" data-node="W" tabindex="0" role="button" aria-label="Sent: answer due — check back on 22 Dec">
+        <g class="node rect is-neutral" data-node="W" tabindex="0" role="button" aria-label="Sent: answer due — check back on 22 Dec" data-i18n-attrs="aria-label:ia.j2n_w_aria">
         <rect x="416" y="232" width="160" height="56" rx="6" fill="var(--surface)"/>
         <rect x="416" y="232" width="160" height="56" rx="6" fill="var(--surface-soft)" stroke="var(--border)" stroke-width="1.3"/>
-        <text x="496" y="254" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12.5" font-weight="600" fill="var(--text)">Sent: answer due</text>
-        <text x="496" y="273" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5" fill="var(--text-muted)">check back on 22 Dec</text>
+        <text data-i18n="ia.j2.w1" x="496" y="254" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12.5" font-weight="600" fill="var(--text)">Sent: answer due</text>
+        <text data-i18n="ia.j2.w2" x="496" y="273" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5" fill="var(--text-muted)">check back on 22 Dec</text>
         </g>
-        <g class="node stadium is-happy" data-node="R" tabindex="0" role="button" aria-label="Proof saved — values · dates · status">
+        <g class="node stadium is-happy" data-node="R" tabindex="0" role="button" aria-label="Proof saved — values · dates · status" data-i18n-attrs="aria-label:ia.j2n_r_aria">
         <rect x="616" y="86" width="200" height="60" rx="30" fill="var(--surface)"/>
         <rect x="616" y="86" width="200" height="60" rx="30" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.3"/>
-        <text x="716" y="109" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12.5" font-weight="600" fill="var(--accent)">Proof saved</text>
-        <text x="716" y="127" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5" fill="var(--text-muted)">values · dates · status</text>
+        <text data-i18n="ia.j2.r1" x="716" y="109" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12.5" font-weight="600" fill="var(--accent)">Proof saved</text>
+        <text data-i18n="ia.j2.r2" x="716" y="127" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5" fill="var(--text-muted)">values · dates · status</text>
         </g>
-        <g class="node rect is-error" data-node="J" tabindex="0" role="button" aria-label="Continue in J3 — rejected or no answer">
+        <g class="node rect is-error" data-node="J" tabindex="0" role="button" aria-label="Continue in J3 — rejected or no answer" data-i18n-attrs="aria-label:ia.j2n_j_aria">
         <rect x="416" y="376" width="160" height="56" rx="6" fill="var(--surface)"/>
         <rect x="416" y="376" width="160" height="56" rx="6" fill="var(--surface-soft)" stroke="var(--text-muted)" stroke-width="1.3" stroke-dasharray="5 4"/>
-        <text x="496" y="398" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12.5" font-weight="600" fill="var(--text-muted)">Continue in J3</text>
-        <text x="496" y="417" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5" fill="var(--text-muted)">rejected or no answer</text>
+        <text data-i18n="ia.j2.j1" x="496" y="398" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12.5" font-weight="600" fill="var(--text-muted)">Continue in J3</text>
+        <text data-i18n="ia.j2.j2" x="496" y="417" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5" fill="var(--text-muted)">rejected or no answer</text>
         </g>
         </g>
         </svg>
@@ -228,8 +228,8 @@
       <div class="flow-meta" data-i18n-html="ia.flowJ0Meta">Main job. Screens: <code>home.html</code>, <code>contract.html</code>, <code>forecast.html</code>. Connects to J2/J3 when unresolved.</div>
       <div class="flow-canvas">
         <svg class="flowchart" viewBox="0 0 960 472" role="img" aria-labelledby="flow-j0-t flow-j0-d" xmlns="http://www.w3.org/2000/svg">
-        <title id="flow-j0-t">P2 / J0 — Hand over the reading and know at once what I owe</title>
-        <desc id="flow-j0-d">Simplified flowchart: submit the monthly reading and know what is due.</desc>
+        <title id="flow-j0-t" data-i18n="ia.flowJ0SvgTitle">P2 / J0 — Hand over the reading and know at once what I owe</title>
+        <desc id="flow-j0-d" data-i18n="ia.flowJ0SvgDesc">Simplified flow: submit the monthly reading and know what is due.</desc>
         <defs>
         <marker id="flow-j0-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="var(--text-muted)"/></marker>
         <marker id="flow-j0-arrow-ok" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="var(--accent)"/></marker>
@@ -249,65 +249,65 @@
         <path class="edge alt" data-from="C" data-to="OK" d="M 584 288 L 584.0 336.0 Q 584 344 592.0 344.0 L 744.0 344.0 Q 752 344 752.0 336.0 L 752 288" fill="none" stroke="var(--text-muted)" stroke-width="1.25" stroke-opacity=".85" marker-end="url(#flow-j0-arrow)"/>
         </g>
         <g class="edge-labels">
-        <g class="edge-label happy" data-from="P" data-to="K"><rect x="492.0" y="94.0" width="24" height="14" rx="3" fill="var(--surface)"/><text x="504.0" y="104.2" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5" letter-spacing=".2" fill="var(--accent)" fill-opacity="1">OK</text></g>
-        <g class="edge-label happy" data-from="K" data-to="SENT"><rect x="643.0" y="94.0" width="30" height="14" rx="3" fill="var(--surface)"/><text x="658.0" y="104.2" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5" letter-spacing=".2" fill="var(--accent)" fill-opacity="1">YES</text></g>
-        <g class="edge-label error" data-from="P" data-to="W"><rect x="432.0" y="189.0" width="48" height="14" rx="3" fill="var(--surface)"/><text x="456.0" y="199.2" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5" letter-spacing=".2" fill="var(--text-muted)" fill-opacity="1">NOT OK</text></g>
-        <g class="edge-label retry" data-from="W" data-to="H"><rect x="183.0" y="199.0" width="89" height="14" rx="3" fill="var(--surface)"/><text x="227.5" y="209.2" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5" letter-spacing=".2" fill="var(--text-muted)" fill-opacity=".9">FIX / CONFIRM</text></g>
-        <g class="edge-label alt" data-from="K" data-to="C"><rect x="592.0" y="189.0" width="24" height="14" rx="3" fill="var(--surface)"/><text x="604.0" y="199.2" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5" letter-spacing=".2" fill="var(--text-muted)" fill-opacity=".85">NO</text></g>
-        <g class="edge-label happy" data-from="SENT" data-to="OK"><rect x="760.0" y="179.0" width="59" height="14" rx="3" fill="var(--surface)"/><text x="789.5" y="189.2" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5" letter-spacing=".2" fill="var(--accent)" fill-opacity="1">ACCEPTED</text></g>
-        <g class="edge-label error" data-from="SENT" data-to="J"><rect x="864.0" y="245.0" width="59" height="14" rx="3" fill="var(--surface)"/><text x="893.5" y="255.2" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5" letter-spacing=".2" fill="var(--text-muted)" fill-opacity="1">REJECTED</text></g>
-        <g class="edge-label alt" data-from="C" data-to="OK"><rect x="635.5" y="322.0" width="65" height="14" rx="3" fill="var(--surface)"/><text x="668.0" y="332.2" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5" letter-spacing=".2" fill="var(--text-muted)" fill-opacity=".85">MARK SENT</text></g>
+        <g class="edge-label happy" data-from="P" data-to="K"><rect x="492.0" y="94.0" width="24" height="14" rx="3" fill="var(--surface)"/><text data-i18n="ia.ok" x="504.0" y="104.2" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5" letter-spacing=".2" fill="var(--accent)" fill-opacity="1">OK</text></g>
+        <g class="edge-label happy" data-from="K" data-to="SENT"><rect x="643.0" y="94.0" width="30" height="14" rx="3" fill="var(--surface)"/><text data-i18n="ia.yes" x="658.0" y="104.2" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5" letter-spacing=".2" fill="var(--accent)" fill-opacity="1">YES</text></g>
+        <g class="edge-label error" data-from="P" data-to="W"><rect x="432.0" y="189.0" width="48" height="14" rx="3" fill="var(--surface)"/><text data-i18n="ia.notOk" x="456.0" y="199.2" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5" letter-spacing=".2" fill="var(--text-muted)" fill-opacity="1">NOT OK</text></g>
+        <g class="edge-label retry" data-from="W" data-to="H"><rect x="183.0" y="199.0" width="89" height="14" rx="3" fill="var(--surface)"/><text data-i18n="ia.fixConfirm" x="227.5" y="209.2" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5" letter-spacing=".2" fill="var(--text-muted)" fill-opacity=".9">FIX / CONFIRM</text></g>
+        <g class="edge-label alt" data-from="K" data-to="C"><rect x="592.0" y="189.0" width="24" height="14" rx="3" fill="var(--surface)"/><text data-i18n="ia.no" x="604.0" y="199.2" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5" letter-spacing=".2" fill="var(--text-muted)" fill-opacity=".85">NO</text></g>
+        <g class="edge-label happy" data-from="SENT" data-to="OK"><rect x="760.0" y="179.0" width="59" height="14" rx="3" fill="var(--surface)"/><text data-i18n="ia.accepted" x="789.5" y="189.2" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5" letter-spacing=".2" fill="var(--accent)" fill-opacity="1">ACCEPTED</text></g>
+        <g class="edge-label error" data-from="SENT" data-to="J"><rect x="864.0" y="245.0" width="59" height="14" rx="3" fill="var(--surface)"/><text data-i18n="ia.rejected" x="893.5" y="255.2" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5" letter-spacing=".2" fill="var(--text-muted)" fill-opacity="1">REJECTED</text></g>
+        <g class="edge-label alt" data-from="C" data-to="OK"><rect x="635.5" y="322.0" width="65" height="14" rx="3" fill="var(--surface)"/><text data-i18n="ia.markSent" x="668.0" y="332.2" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5" letter-spacing=".2" fill="var(--text-muted)" fill-opacity=".85">MARK SENT</text></g>
         </g>
         <g class="nodes">
-        <g class="node stadium is-happy" data-node="S" tabindex="0" role="button" aria-label="Reading due — in the due window">
+        <g class="node stadium is-happy" data-node="S" tabindex="0" role="button" aria-label="Reading due — in the due window" data-i18n-attrs="aria-label:ia.j0n_s_aria">
         <rect x="32" y="88" width="144" height="56" rx="28" fill="var(--surface)"/>
         <rect x="32" y="88" width="144" height="56" rx="28" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.3"/>
-        <text x="104" y="109" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12.5" font-weight="600" fill="var(--accent)">Reading due</text>
-        <text x="104" y="127" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5" fill="var(--text-muted)">in the due window</text>
+        <text data-i18n="ia.j0.s1" x="104" y="109" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12.5" font-weight="600" fill="var(--accent)">Reading due</text>
+        <text data-i18n="ia.j0.s2" x="104" y="127" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5" fill="var(--text-muted)">in the due window</text>
         </g>
-        <g class="node rect is-happy" data-node="H" tabindex="0" role="button" aria-label="Home — type the value">
+        <g class="node rect is-happy" data-node="H" tabindex="0" role="button" aria-label="Home — type the value" data-i18n-attrs="aria-label:ia.j0n_h_aria">
         <rect x="208" y="88" width="144" height="56" rx="6" fill="var(--surface)"/>
         <rect x="208" y="88" width="144" height="56" rx="6" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.3"/>
-        <text x="280" y="110" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12.5" font-weight="600" fill="var(--accent)">Home</text>
-        <text x="280" y="129" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5" fill="var(--text-muted)">type the value</text>
+        <text data-i18n="ia.home" x="280" y="110" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12.5" font-weight="600" fill="var(--accent)">Home</text>
+        <text data-i18n="ia.j0.h2" x="280" y="129" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5" fill="var(--text-muted)">type the value</text>
         </g>
-        <g class="node diamond is-happy" data-node="P" tabindex="0" role="button" aria-label="Plausible?">
+        <g class="node diamond is-happy" data-node="P" tabindex="0" role="button" aria-label="Plausible?" data-i18n-attrs="aria-label:ia.j0n_p_aria">
         <path d="M424 72L476 116L424 160L372 116Z" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.3"/>
-        <text x="424" y="120" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" font-weight="600" fill="var(--accent)">Plausible?</text>
+        <text data-i18n="ia.j0.p" x="424" y="120" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" font-weight="600" fill="var(--accent)">Plausible?</text>
         </g>
-        <g class="node rect is-error" data-node="W" tabindex="0" role="button" aria-label="Needs your check — fix or confirm">
+        <g class="node rect is-error" data-node="W" tabindex="0" role="button" aria-label="Needs your check — fix or confirm" data-i18n-attrs="aria-label:ia.j0n_w_aria">
         <rect x="352" y="232" width="144" height="56" rx="6" fill="var(--surface)"/>
         <rect x="352" y="232" width="144" height="56" rx="6" fill="var(--surface-soft)" stroke="var(--text-muted)" stroke-width="1.3" stroke-dasharray="5 4"/>
-        <text x="424" y="254" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12.5" font-weight="600" fill="var(--text-muted)">Needs your check</text>
-        <text x="424" y="273" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5" fill="var(--text-muted)">fix or confirm</text>
+        <text data-i18n="ia.j0.w1" x="424" y="254" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12.5" font-weight="600" fill="var(--text-muted)">Needs your check</text>
+        <text data-i18n="ia.j0.w2" x="424" y="273" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5" fill="var(--text-muted)">fix or confirm</text>
         </g>
-        <g class="node diamond" data-node="K" tabindex="0" role="button" aria-label="Connected?">
+        <g class="node diamond" data-node="K" tabindex="0" role="button" aria-label="Connected?" data-i18n-attrs="aria-label:ia.j0n_k_aria">
         <path d="M584 72L636 116L584 160L532 116Z" fill="var(--surface-soft)" stroke="var(--border)" stroke-width="1.3"/>
-        <text x="584" y="120" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" font-weight="600" fill="var(--text)">Connected?</text>
+        <text data-i18n="ia.j0.k" x="584" y="120" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" font-weight="600" fill="var(--text)">Connected?</text>
         </g>
-        <g class="node rect is-neutral" data-node="C" tabindex="0" role="button" aria-label="Confirmation ready — PDF or email">
+        <g class="node rect is-neutral" data-node="C" tabindex="0" role="button" aria-label="Confirmation ready — PDF or email" data-i18n-attrs="aria-label:ia.j0n_c_aria">
         <rect x="512" y="232" width="144" height="56" rx="6" fill="var(--surface)"/>
         <rect x="512" y="232" width="144" height="56" rx="6" fill="var(--surface-soft)" stroke="var(--border)" stroke-width="1.3"/>
-        <text x="584" y="254" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12.5" font-weight="600" fill="var(--text)">Confirmation ready</text>
-        <text x="584" y="273" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5" fill="var(--text-muted)">PDF or email</text>
+        <text data-i18n="ia.j0.c1" x="584" y="254" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12.5" font-weight="600" fill="var(--text)">Confirmation ready</text>
+        <text data-i18n="ia.j0.c2" x="584" y="273" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5" fill="var(--text-muted)">PDF or email</text>
         </g>
-        <g class="node rect is-happy" data-node="SENT" tabindex="0" role="button" aria-label="Sent to supplier — status: sent">
+        <g class="node rect is-happy" data-node="SENT" tabindex="0" role="button" aria-label="Sent to supplier — status: sent" data-i18n-attrs="aria-label:ia.j0n_sent_aria">
         <rect x="680" y="88" width="144" height="56" rx="6" fill="var(--surface)"/>
         <rect x="680" y="88" width="144" height="56" rx="6" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.3"/>
-        <text x="752" y="110" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12.5" font-weight="600" fill="var(--accent)">Sent to supplier</text>
-        <text x="752" y="129" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5" fill="var(--text-muted)">status: sent</text>
+        <text data-i18n="ia.j0.sent1" x="752" y="110" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12.5" font-weight="600" fill="var(--accent)">Sent to supplier</text>
+        <text data-i18n="ia.j0.sent2" x="752" y="129" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5" fill="var(--text-muted)">status: sent</text>
         </g>
-        <g class="node stadium is-happy" data-node="OK" tabindex="0" role="button" aria-label="Accepted — amount known">
+        <g class="node stadium is-happy" data-node="OK" tabindex="0" role="button" aria-label="Accepted — amount known" data-i18n-attrs="aria-label:ia.j0n_ok_aria">
         <rect x="680" y="228" width="144" height="60" rx="30" fill="var(--surface)"/>
         <rect x="680" y="228" width="144" height="60" rx="30" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.3"/>
-        <text x="752" y="251" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12.5" font-weight="600" fill="var(--accent)">Accepted</text>
-        <text x="752" y="269" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5" fill="var(--text-muted)">amount known</text>
+        <text data-i18n="ia.j0.ok1" x="752" y="251" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12.5" font-weight="600" fill="var(--accent)">Accepted</text>
+        <text data-i18n="ia.j0.ok2" x="752" y="269" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5" fill="var(--text-muted)">amount known</text>
         </g>
-        <g class="node rect is-error" data-node="J" tabindex="0" role="button" aria-label="Rejected or late — continue in J2 or J3">
+        <g class="node rect is-error" data-node="J" tabindex="0" role="button" aria-label="Rejected or late — continue in J2 or J3" data-i18n-attrs="aria-label:ia.j0n_j_aria">
         <rect x="680" y="376" width="144" height="56" rx="6" fill="var(--surface)"/>
         <rect x="680" y="376" width="144" height="56" rx="6" fill="var(--surface-soft)" stroke="var(--text-muted)" stroke-width="1.3" stroke-dasharray="5 4"/>
-        <text x="752" y="398" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12.5" font-weight="600" fill="var(--text-muted)">Rejected or late</text>
-        <text x="752" y="417" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5" fill="var(--text-muted)">continue in J2 or J3</text>
+        <text data-i18n="ia.j0.j1" x="752" y="398" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12.5" font-weight="600" fill="var(--text-muted)">Rejected or late</text>
+        <text data-i18n="ia.j0.j2" x="752" y="417" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5" fill="var(--text-muted)">continue in J2 or J3</text>
         </g>
         </g>
         </svg>
@@ -322,8 +322,8 @@
       <div class="flow-meta" data-i18n-html="ia.flowJ3Meta">MVP core #3. Screens: <code>home.html</code>, <code>reading.html</code>, <code>contract.html</code>. Triggered by a rejected reading.</div>
       <div class="flow-canvas">
         <svg class="flowchart" viewBox="0 0 960 472" role="img" aria-labelledby="flow-j3-t flow-j3-d" xmlns="http://www.w3.org/2000/svg">
-        <title id="flow-j3-t">P3 / J3 — Understand a refusal and what to do next</title>
-        <desc id="flow-j3-d">Simplified flowchart: understand a supplier refusal and what to do next.</desc>
+        <title id="flow-j3-t" data-i18n="ia.flowJ3SvgTitle">P3 / J3 — Understand a refusal and what to do next</title>
+        <desc id="flow-j3-d" data-i18n="ia.flowJ3SvgDesc">Simplified flow: understand a supplier refusal and what to do next.</desc>
         <defs>
         <marker id="flow-j3-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="var(--text-muted)"/></marker>
         <marker id="flow-j3-arrow-ok" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="var(--accent)"/></marker>
@@ -339,50 +339,50 @@
         <path class="edge happy" data-from="F" data-to="OK" d="M 792 144 L 792 228" fill="none" stroke="var(--accent)" stroke-width="1.7" stroke-opacity="1" marker-end="url(#flow-j3-arrow-ok)"/>
         </g>
         <g class="edge-labels">
-        <g class="edge-label happy" data-from="Q" data-to="F"><rect x="679.0" y="94.0" width="30" height="14" rx="3" fill="var(--surface)"/><text x="694.0" y="104.2" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5" letter-spacing=".2" fill="var(--accent)" fill-opacity="1">YES</text></g>
-        <g class="edge-label alt" data-from="Q" data-to="N"><rect x="624.0" y="189.0" width="24" height="14" rx="3" fill="var(--surface)"/><text x="636.0" y="199.2" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5" letter-spacing=".2" fill="var(--text-muted)" fill-opacity=".85">NO</text></g>
-        <g class="edge-label happy" data-from="F" data-to="OK"><rect x="800.0" y="179.0" width="59" height="14" rx="3" fill="var(--surface)"/><text x="829.5" y="189.2" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5" letter-spacing=".2" fill="var(--accent)" fill-opacity="1">ACCEPTED</text></g>
+        <g class="edge-label happy" data-from="Q" data-to="F"><rect x="679.0" y="94.0" width="30" height="14" rx="3" fill="var(--surface)"/><text data-i18n="ia.yes" x="694.0" y="104.2" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5" letter-spacing=".2" fill="var(--accent)" fill-opacity="1">YES</text></g>
+        <g class="edge-label alt" data-from="Q" data-to="N"><rect x="624.0" y="189.0" width="24" height="14" rx="3" fill="var(--surface)"/><text data-i18n="ia.no" x="636.0" y="199.2" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5" letter-spacing=".2" fill="var(--text-muted)" fill-opacity=".85">NO</text></g>
+        <g class="edge-label happy" data-from="F" data-to="OK"><rect x="800.0" y="179.0" width="59" height="14" rx="3" fill="var(--surface)"/><text data-i18n="ia.accepted" x="829.5" y="189.2" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5" letter-spacing=".2" fill="var(--accent)" fill-opacity="1">ACCEPTED</text></g>
         </g>
         <g class="nodes">
-        <g class="node stadium" data-node="S" tabindex="0" role="button" aria-label="Reading rejected — supplier answer">
+        <g class="node stadium" data-node="S" tabindex="0" role="button" aria-label="Reading rejected — supplier answer" data-i18n-attrs="aria-label:ia.j3n_s_aria">
         <rect x="32" y="88" width="144" height="56" rx="28" fill="var(--surface)"/>
         <rect x="32" y="88" width="144" height="56" rx="28" fill="var(--surface-soft)" stroke="var(--border)" stroke-width="1.3"/>
-        <text x="104" y="109" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12.5" font-weight="600" fill="var(--text)">Reading rejected</text>
-        <text x="104" y="127" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5" fill="var(--text-muted)">supplier answer</text>
+        <text data-i18n="ia.j3.s1" x="104" y="109" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12.5" font-weight="600" fill="var(--text)">Reading rejected</text>
+        <text data-i18n="ia.j3.s2" x="104" y="127" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5" fill="var(--text-muted)">supplier answer</text>
         </g>
-        <g class="node rect is-happy" data-node="H" tabindex="0" role="button" aria-label="Home — reason on the card">
+        <g class="node rect is-happy" data-node="H" tabindex="0" role="button" aria-label="Home — reason on the card" data-i18n-attrs="aria-label:ia.j3n_h_aria">
         <rect x="208" y="88" width="144" height="56" rx="6" fill="var(--surface)"/>
         <rect x="208" y="88" width="144" height="56" rx="6" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.3"/>
-        <text x="280" y="110" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12.5" font-weight="600" fill="var(--accent)">Home</text>
-        <text x="280" y="129" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5" fill="var(--text-muted)">reason on the card</text>
+        <text data-i18n="ia.home" x="280" y="110" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12.5" font-weight="600" fill="var(--accent)">Home</text>
+        <text data-i18n="ia.j3.h2" x="280" y="129" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5" fill="var(--text-muted)">reason on the card</text>
         </g>
-        <g class="node rect is-happy" data-node="R" tabindex="0" role="button" aria-label="Reading — the failed check">
+        <g class="node rect is-happy" data-node="R" tabindex="0" role="button" aria-label="Reading — the failed check" data-i18n-attrs="aria-label:ia.j3n_r_aria">
         <rect x="384" y="88" width="144" height="56" rx="6" fill="var(--surface)"/>
         <rect x="384" y="88" width="144" height="56" rx="6" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.3"/>
-        <text x="456" y="110" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12.5" font-weight="600" fill="var(--accent)">Reading</text>
-        <text x="456" y="129" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5" fill="var(--text-muted)">the failed check</text>
+        <text data-i18n="ia.reading" x="456" y="110" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12.5" font-weight="600" fill="var(--accent)">Reading</text>
+        <text data-i18n="ia.j3.r2" x="456" y="129" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5" fill="var(--text-muted)">the failed check</text>
         </g>
-        <g class="node diamond" data-node="Q" tabindex="0" role="button" aria-label="Reason given?">
+        <g class="node diamond" data-node="Q" tabindex="0" role="button" aria-label="Reason given?" data-i18n-attrs="aria-label:ia.j3n_q_aria">
         <path d="M616 72L668 116L616 160L564 116Z" fill="var(--surface-soft)" stroke="var(--border)" stroke-width="1.3"/>
-        <text x="616" y="120" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" font-weight="600" fill="var(--text)">Reason given?</text>
+        <text data-i18n="ia.j3.q" x="616" y="120" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" font-weight="600" fill="var(--text)">Reason given?</text>
         </g>
-        <g class="node rect is-happy" data-node="F" tabindex="0" role="button" aria-label="Fix and send again — value · dates · meter">
+        <g class="node rect is-happy" data-node="F" tabindex="0" role="button" aria-label="Fix and send again — value · dates · meter" data-i18n-attrs="aria-label:ia.j3n_f_aria">
         <rect x="720" y="88" width="144" height="56" rx="6" fill="var(--surface)"/>
         <rect x="720" y="88" width="144" height="56" rx="6" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.3"/>
-        <text x="792" y="110" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12.5" font-weight="600" fill="var(--accent)">Fix and send again</text>
-        <text x="792" y="129" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5" fill="var(--text-muted)">value · dates · meter</text>
+        <text data-i18n="ia.j3.f1" x="792" y="110" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12.5" font-weight="600" fill="var(--accent)">Fix and send again</text>
+        <text data-i18n="ia.j3.f2" x="792" y="129" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5" fill="var(--text-muted)">value · dates · meter</text>
         </g>
-        <g class="node rect is-error" data-node="N" tabindex="0" role="button" aria-label="No reason given — send proof to supplier">
+        <g class="node rect is-error" data-node="N" tabindex="0" role="button" aria-label="No reason given — send proof to supplier" data-i18n-attrs="aria-label:ia.j3n_n_aria">
         <rect x="544" y="232" width="144" height="56" rx="6" fill="var(--surface)"/>
         <rect x="544" y="232" width="144" height="56" rx="6" fill="var(--surface-soft)" stroke="var(--text-muted)" stroke-width="1.3" stroke-dasharray="5 4"/>
-        <text x="616" y="254" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12.5" font-weight="600" fill="var(--text-muted)">No reason given</text>
-        <text x="616" y="273" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5" fill="var(--text-muted)">send proof to supplier</text>
+        <text data-i18n="ia.j3.n1" x="616" y="254" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12.5" font-weight="600" fill="var(--text-muted)">No reason given</text>
+        <text data-i18n="ia.j3.n2" x="616" y="273" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5" fill="var(--text-muted)">send proof to supplier</text>
         </g>
-        <g class="node stadium is-happy" data-node="OK" tabindex="0" role="button" aria-label="Accepted — job closed">
+        <g class="node stadium is-happy" data-node="OK" tabindex="0" role="button" aria-label="Accepted — job closed" data-i18n-attrs="aria-label:ia.j3n_ok_aria">
         <rect x="720" y="228" width="144" height="60" rx="30" fill="var(--surface)"/>
         <rect x="720" y="228" width="144" height="60" rx="30" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.3"/>
-        <text x="792" y="251" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12.5" font-weight="600" fill="var(--accent)">Accepted</text>
-        <text x="792" y="269" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5" fill="var(--text-muted)">job closed</text>
+        <text data-i18n="ia.j3.ok1" x="792" y="251" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12.5" font-weight="600" fill="var(--accent)">Accepted</text>
+        <text data-i18n="ia.j3.ok2" x="792" y="269" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5" fill="var(--text-muted)">job closed</text>
         </g>
         </g>
         </svg>
@@ -400,29 +400,29 @@
           <tr>
             <th data-i18n="ia.tablePriority">Priority</th>
             <th data-i18n="ia.tableJob">Job</th>
-            <th>home.html</th>
-            <th>reading.html</th>
-            <th>readings.html</th>
-            <th>forecast.html</th>
-            <th>bill.html</th>
-            <th class="orphan-head">bills.html (orphan)</th>
-            <th>contract.html</th>
-            <th class="orphan-head">login.html (orphan)</th>
+            <th data-i18n-skip>home.html</th>
+            <th data-i18n-skip>reading.html</th>
+            <th data-i18n-skip>readings.html</th>
+            <th data-i18n-skip>forecast.html</th>
+            <th data-i18n-skip>bill.html</th>
+            <th class="orphan-head" data-i18n-html="ia.orphanBills">bills.html (orphan)</th>
+            <th data-i18n-skip>contract.html</th>
+            <th class="orphan-head" data-i18n-html="ia.orphanLogin">login.html (orphan)</th>
           </tr>
         </thead>
         <tbody>
-          <tr><td>P1</td><td><strong>J2</strong> Accepted/proof</td><td class="ok">x</td><td class="ok">x</td><td class="ok">x</td><td class="dim"></td><td class="dim"></td><td class="orphan-col"></td><td class="ok">x</td><td class="orphan-col"></td></tr>
-          <tr><td>P1</td><td><strong>E1</strong> Feel sure reading is done</td><td class="ok">x</td><td class="ok">x</td><td class="ok">x</td><td class="dim"></td><td class="dim"></td><td class="orphan-col"></td><td class="dim"></td><td class="orphan-col"></td></tr>
-          <tr><td>P1</td><td><strong>E3</strong> Trust service acting for me</td><td class="ok">x</td><td class="ok">x</td><td class="dim"></td><td class="dim"></td><td class="dim"></td><td class="orphan-col"></td><td class="dim"></td><td class="orphan-col"></td></tr>
-          <tr><td>P2</td><td><strong>J0</strong> Hand over reading, know what I owe</td><td class="ok">x</td><td class="dim"></td><td class="dim"></td><td class="ok">x</td><td class="ok">x</td><td class="orphan-col"></td><td class="ok">x</td><td class="orphan-col"></td></tr>
-          <tr><td>P3</td><td><strong>J3</strong> Understand refusal / next step</td><td class="ok">x</td><td class="ok">x</td><td class="dim"></td><td class="dim"></td><td class="dim"></td><td class="orphan-col"></td><td class="ok">x</td><td class="orphan-col"></td></tr>
-          <tr><td>P4</td><td><strong>J1</strong> Record correct value first time</td><td class="ok">x</td><td class="dim"></td><td class="dim"></td><td class="dim"></td><td class="dim"></td><td class="orphan-col"></td><td class="ok">x</td><td class="orphan-col"></td></tr>
-          <tr><td>P5</td><td><strong>J4</strong> Advance covers real use</td><td class="ok">x</td><td class="dim"></td><td class="dim"></td><td class="ok">x</td><td class="dim"></td><td class="orphan-col"></td><td class="dim"></td><td class="orphan-col"></td></tr>
-          <tr><td>P5</td><td><strong>E2</strong> In control before settlement</td><td class="ok">x</td><td class="dim"></td><td class="dim"></td><td class="ok">x</td><td class="dim"></td><td class="orphan-col"></td><td class="dim"></td><td class="orphan-col"></td></tr>
-          <tr><td>P6</td><td><strong>J5</strong> Pay bill at once and on time</td><td class="ok">x</td><td class="dim"></td><td class="dim"></td><td class="dim"></td><td class="ok">x</td><td class="orphan-col"></td><td class="dim"></td><td class="orphan-col"></td></tr>
-          <tr><td>P6</td><td><strong>E4</strong> Believe promised bill date</td><td class="ok">x</td><td class="dim"></td><td class="dim"></td><td class="dim"></td><td class="ok">x</td><td class="orphan-col"></td><td class="dim"></td><td class="orphan-col"></td></tr>
-          <tr class="orphan-row"><td>Backlog</td><td><strong>H1</strong> Manage parent's/second home <span class="tag tag-orphan">orphan job</span></td><td class="dim"></td><td class="dim"></td><td class="dim"></td><td class="dim"></td><td class="dim"></td><td class="orphan-col"></td><td class="dim"></td><td class="orphan-col"></td></tr>
-          <tr class="orphan-row"><td>Backlog</td><td><strong>H2</strong> Show household reading/payment done <span class="tag tag-orphan">orphan job</span></td><td class="dim"></td><td class="dim"></td><td class="dim"></td><td class="dim"></td><td class="dim"></td><td class="orphan-col"></td><td class="dim"></td><td class="orphan-col"></td></tr>
+          <tr><td data-i18n-skip>P1</td><td><strong>J2</strong> <span data-i18n="ia.rowJ2">Accepted/proof</span></td><td class="ok">x</td><td class="ok">x</td><td class="ok">x</td><td class="dim"></td><td class="dim"></td><td class="orphan-col"></td><td class="ok">x</td><td class="orphan-col"></td></tr>
+          <tr><td data-i18n-skip>P1</td><td><strong>E1</strong> <span data-i18n="ia.rowE1">Feel sure reading is done</span></td><td class="ok">x</td><td class="ok">x</td><td class="ok">x</td><td class="dim"></td><td class="dim"></td><td class="orphan-col"></td><td class="dim"></td><td class="orphan-col"></td></tr>
+          <tr><td data-i18n-skip>P1</td><td><strong>E3</strong> <span data-i18n="ia.rowE3">Trust service acting for me</span></td><td class="ok">x</td><td class="ok">x</td><td class="dim"></td><td class="dim"></td><td class="dim"></td><td class="orphan-col"></td><td class="dim"></td><td class="orphan-col"></td></tr>
+          <tr><td data-i18n-skip>P2</td><td><strong>J0</strong> <span data-i18n="ia.rowJ0">Hand over reading, know what I owe</span></td><td class="ok">x</td><td class="dim"></td><td class="dim"></td><td class="ok">x</td><td class="ok">x</td><td class="orphan-col"></td><td class="ok">x</td><td class="orphan-col"></td></tr>
+          <tr><td data-i18n-skip>P3</td><td><strong>J3</strong> <span data-i18n="ia.rowJ3">Understand refusal / next step</span></td><td class="ok">x</td><td class="ok">x</td><td class="dim"></td><td class="dim"></td><td class="dim"></td><td class="orphan-col"></td><td class="ok">x</td><td class="orphan-col"></td></tr>
+          <tr><td data-i18n-skip>P4</td><td><strong>J1</strong> <span data-i18n="ia.rowJ1">Record correct value first time</span></td><td class="ok">x</td><td class="dim"></td><td class="dim"></td><td class="dim"></td><td class="dim"></td><td class="orphan-col"></td><td class="ok">x</td><td class="orphan-col"></td></tr>
+          <tr><td data-i18n-skip>P5</td><td><strong>J4</strong> <span data-i18n="ia.rowJ4">Advance covers real use</span></td><td class="ok">x</td><td class="dim"></td><td class="dim"></td><td class="ok">x</td><td class="dim"></td><td class="orphan-col"></td><td class="dim"></td><td class="orphan-col"></td></tr>
+          <tr><td data-i18n-skip>P5</td><td><strong>E2</strong> <span data-i18n="ia.rowE2">In control before settlement</span></td><td class="ok">x</td><td class="dim"></td><td class="dim"></td><td class="ok">x</td><td class="dim"></td><td class="orphan-col"></td><td class="dim"></td><td class="orphan-col"></td></tr>
+          <tr><td data-i18n-skip>P6</td><td><strong>J5</strong> <span data-i18n="ia.rowJ5">Pay bill at once and on time</span></td><td class="ok">x</td><td class="dim"></td><td class="dim"></td><td class="dim"></td><td class="ok">x</td><td class="orphan-col"></td><td class="dim"></td><td class="orphan-col"></td></tr>
+          <tr><td data-i18n-skip>P6</td><td><strong>E4</strong> <span data-i18n="ia.rowE4">Believe promised bill date</span></td><td class="ok">x</td><td class="dim"></td><td class="dim"></td><td class="dim"></td><td class="ok">x</td><td class="orphan-col"></td><td class="dim"></td><td class="orphan-col"></td></tr>
+          <tr class="orphan-row"><td data-i18n="ia.backlog">Backlog</td><td><strong>H1</strong> <span data-i18n="ia.rowH1">Manage parent's/second home</span> <span class="tag tag-orphan" data-i18n="ia.orphanJob">orphan job</span></td><td class="dim"></td><td class="dim"></td><td class="dim"></td><td class="dim"></td><td class="dim"></td><td class="orphan-col"></td><td class="dim"></td><td class="orphan-col"></td></tr>
+          <tr class="orphan-row"><td data-i18n="ia.backlog">Backlog</td><td><strong>H2</strong> <span data-i18n="ia.rowH2">Show household reading/payment done</span> <span class="tag tag-orphan" data-i18n="ia.orphanJob">orphan job</span></td><td class="dim"></td><td class="dim"></td><td class="dim"></td><td class="dim"></td><td class="dim"></td><td class="orphan-col"></td><td class="dim"></td><td class="orphan-col"></td></tr>
         </tbody>
       </table>
     </div>
@@ -433,8 +433,8 @@
         <table style="min-width:0;">
           <thead><tr><th data-i18n="ia.tableScreen">Screen</th><th data-i18n="ia.tableAction">Action</th><th data-i18n="ia.tableResult">Result</th></tr></thead>
           <tbody>
-            <tr class="orphan-row"><td><code>bills.html</code></td><td>Delete from MVP registry</td><td>Removed. No JTBD asks for bills/payments list; revisit only with evidence.</td></tr>
-            <tr class="orphan-row"><td><code>login.html</code></td><td>Delete from product sitemap</td><td>Removed from sitemap; kept as pre-product access/implementation concern.</td></tr>
+            <tr class="orphan-row"><td><code data-i18n-skip>bills.html</code></td><td data-i18n="ia.orphanBillsAct">Delete from MVP registry</td><td data-i18n="ia.orphanBillsRes">Removed. No JTBD asks for a bills/payments list. Revisit only with evidence.</td></tr>
+            <tr class="orphan-row"><td><code data-i18n-skip>login.html</code></td><td data-i18n="ia.orphanLoginAct">Delete from product sitemap</td><td data-i18n="ia.orphanLoginRes">Removed from the sitemap. Keep it as a pre-product access concern.</td></tr>
           </tbody>
         </table>
       </div>
@@ -443,8 +443,8 @@
         <table style="min-width:0;">
           <thead><tr><th data-i18n="ia.tableJob">Job</th><th data-i18n="ia.tableAction">Action</th><th data-i18n="ia.tableResult">Result</th></tr></thead>
           <tbody>
-            <tr class="orphan-row"><td><strong>H1</strong> Parent/second home</td><td>Defer to backlog</td><td>No MVP screen. Data model keeps multi-contract/home possibility (brief §2/§5.4).</td></tr>
-            <tr class="orphan-row"><td><strong>H2</strong> Show household done</td><td>Defer + link to existing proof</td><td>No new MVP screen. MVP proof via J2 on <code>home.html</code>/<code>reading.html</code>/<code>readings.html</code>; sharing post-MVP.</td></tr>
+            <tr class="orphan-row"><td><strong>H1</strong> <span data-i18n="ia.rowH1Short">Parent/second home</span></td><td data-i18n="ia.deferBacklog">Defer to backlog</td><td data-i18n="ia.h1Res">No MVP screen. The data model keeps multi-contract/home support (brief §2/§5.4).</td></tr>
+            <tr class="orphan-row"><td><strong>H2</strong> <span data-i18n="ia.rowH2Short">Show household done</span></td><td data-i18n="ia.deferProof">Defer + link to existing proof</td><td data-i18n-html="ia.h2Res">No new MVP screen. J2 already gives proof on <code>home.html</code>/<code>reading.html</code>/<code>readings.html</code>. Sharing comes after MVP.</td></tr>
           </tbody>
         </table>
       </div>
@@ -455,20 +455,20 @@
       <table style="min-width:760px;">
         <thead>
           <tr>
-            <th data-i18n="ia.tablePriority">Priority</th><th data-i18n="ia.tableJob">Job</th><th>home</th><th>reading</th><th>readings</th><th>forecast</th><th>bill</th><th>contract</th>
+            <th data-i18n="ia.tablePriority">Priority</th><th data-i18n="ia.tableJob">Job</th><th data-i18n-skip>home</th><th data-i18n-skip>reading</th><th data-i18n-skip>readings</th><th data-i18n-skip>forecast</th><th data-i18n-skip>bill</th><th data-i18n-skip>contract</th>
           </tr>
         </thead>
         <tbody>
-          <tr><td>P1</td><td><strong>J2</strong> Accepted/proof</td><td class="ok">x</td><td class="ok">x</td><td class="ok">x</td><td class="dim"></td><td class="dim"></td><td class="ok">x</td></tr>
-          <tr><td>P1</td><td><strong>E1</strong> Feel sure reading is done</td><td class="ok">x</td><td class="ok">x</td><td class="ok">x</td><td class="dim"></td><td class="dim"></td><td class="dim"></td></tr>
-          <tr><td>P1</td><td><strong>E3</strong> Trust service acting for me</td><td class="ok">x</td><td class="ok">x</td><td class="dim"></td><td class="dim"></td><td class="dim"></td><td class="dim"></td></tr>
-          <tr><td>P2</td><td><strong>J0</strong> Hand over reading, know what I owe</td><td class="ok">x</td><td class="dim"></td><td class="dim"></td><td class="ok">x</td><td class="ok">x</td><td class="ok">x</td></tr>
-          <tr><td>P3</td><td><strong>J3</strong> Understand refusal / next step</td><td class="ok">x</td><td class="ok">x</td><td class="dim"></td><td class="dim"></td><td class="dim"></td><td class="ok">x</td></tr>
-          <tr><td>P4</td><td><strong>J1</strong> Record correct value first time</td><td class="ok">x</td><td class="dim"></td><td class="dim"></td><td class="dim"></td><td class="dim"></td><td class="ok">x</td></tr>
-          <tr><td>P5</td><td><strong>J4</strong> Advance covers real use</td><td class="ok">x</td><td class="dim"></td><td class="dim"></td><td class="ok">x</td><td class="dim"></td><td class="dim"></td></tr>
-          <tr><td>P5</td><td><strong>E2</strong> In control before settlement</td><td class="ok">x</td><td class="dim"></td><td class="dim"></td><td class="ok">x</td><td class="dim"></td><td class="dim"></td></tr>
-          <tr><td>P6</td><td><strong>J5</strong> Pay bill at once and on time</td><td class="ok">x</td><td class="dim"></td><td class="dim"></td><td class="dim"></td><td class="ok">x</td><td class="dim"></td></tr>
-          <tr><td>P6</td><td><strong>E4</strong> Believe promised bill date</td><td class="ok">x</td><td class="dim"></td><td class="dim"></td><td class="dim"></td><td class="ok">x</td><td class="dim"></td></tr>
+          <tr><td data-i18n-skip>P1</td><td><strong>J2</strong> <span data-i18n="ia.rowJ2">Accepted/proof</span></td><td class="ok">x</td><td class="ok">x</td><td class="ok">x</td><td class="dim"></td><td class="dim"></td><td class="ok">x</td></tr>
+          <tr><td data-i18n-skip>P1</td><td><strong>E1</strong> <span data-i18n="ia.rowE1">Feel sure reading is done</span></td><td class="ok">x</td><td class="ok">x</td><td class="ok">x</td><td class="dim"></td><td class="dim"></td><td class="dim"></td></tr>
+          <tr><td data-i18n-skip>P1</td><td><strong>E3</strong> <span data-i18n="ia.rowE3">Trust service acting for me</span></td><td class="ok">x</td><td class="ok">x</td><td class="dim"></td><td class="dim"></td><td class="dim"></td><td class="dim"></td></tr>
+          <tr><td data-i18n-skip>P2</td><td><strong>J0</strong> <span data-i18n="ia.rowJ0">Hand over reading, know what I owe</span></td><td class="ok">x</td><td class="dim"></td><td class="dim"></td><td class="ok">x</td><td class="ok">x</td><td class="ok">x</td></tr>
+          <tr><td data-i18n-skip>P3</td><td><strong>J3</strong> <span data-i18n="ia.rowJ3">Understand refusal / next step</span></td><td class="ok">x</td><td class="ok">x</td><td class="dim"></td><td class="dim"></td><td class="dim"></td><td class="ok">x</td></tr>
+          <tr><td data-i18n-skip>P4</td><td><strong>J1</strong> <span data-i18n="ia.rowJ1">Record correct value first time</span></td><td class="ok">x</td><td class="dim"></td><td class="dim"></td><td class="dim"></td><td class="dim"></td><td class="ok">x</td></tr>
+          <tr><td data-i18n-skip>P5</td><td><strong>J4</strong> <span data-i18n="ia.rowJ4">Advance covers real use</span></td><td class="ok">x</td><td class="dim"></td><td class="dim"></td><td class="ok">x</td><td class="dim"></td><td class="dim"></td></tr>
+          <tr><td data-i18n-skip>P5</td><td><strong>E2</strong> <span data-i18n="ia.rowE2">In control before settlement</span></td><td class="ok">x</td><td class="dim"></td><td class="dim"></td><td class="ok">x</td><td class="dim"></td><td class="dim"></td></tr>
+          <tr><td data-i18n-skip>P6</td><td><strong>J5</strong> <span data-i18n="ia.rowJ5">Pay bill at once and on time</span></td><td class="ok">x</td><td class="dim"></td><td class="dim"></td><td class="dim"></td><td class="ok">x</td><td class="dim"></td></tr>
+          <tr><td data-i18n-skip>P6</td><td><strong>E4</strong> <span data-i18n="ia.rowE4">Believe promised bill date</span></td><td class="ok">x</td><td class="dim"></td><td class="dim"></td><td class="dim"></td><td class="ok">x</td><td class="dim"></td></tr>
         </tbody>
       </table>
     </div>

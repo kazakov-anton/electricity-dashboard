@@ -60,7 +60,7 @@
 </head>
 <body data-root="../">
   <main class="page-main page-shell">
-    <p class="meta"><span class="pill" data-i18n="research.kicker">Research synthesis</span> &nbsp;Steps 03–06 · 5 Dec 2026 · desk research + public-page captures</p>
+    <p class="meta"><span class="pill" data-i18n="research.kicker">Research synthesis</span> &nbsp;<span data-i18n="research.metaDate">Steps 03–06 · 5 Dec 2026 · desk research + public-page captures</span></p>
     <h1 data-i18n="research.title">Electro Depo — research synthesis</h1>
     <p class="lede" data-i18n-html="research.lede">What the market does today, where it fails the people we serve, and which pattern fits the key task: <strong>submit a meter reading → know the amount due</strong>.</p>
 
@@ -83,54 +83,54 @@
       <table>
         <thead>
           <tr>
-            <th class="axis">Axis (for Electro Depo)</th>
-            <th>Yello (H2) <span class="muted">· HARD</span></th>
-            <th>Rabot Energy (H1) <span class="muted">· HARD</span></th>
-            <th>zähler. (H4) <span class="muted">· HARD</span></th>
-            <th>Wechselpilot (S2) <span class="muted">· SOFT</span></th>
-            <th>YASNO (A4) <span class="muted">· ASPIRATIONAL</span></th>
+            <th class="axis" data-i18n="research.axisCol">Axis (for Electro Depo)</th>
+            <th data-i18n-html="research.colYello">Yello (H2) <span class="muted">· HARD</span></th>
+            <th data-i18n-html="research.colRabot">Rabot Energy (H1) <span class="muted">· HARD</span></th>
+            <th data-i18n-html="research.colZaehler">zähler. (H4) <span class="muted">· HARD</span></th>
+            <th data-i18n-html="research.colWechsel">Wechselpilot (S2) <span class="muted">· SOFT</span></th>
+            <th data-i18n-html="research.colYasno">YASNO (A4) <span class="muted">· ASPIRATIONAL</span></th>
           </tr>
         </thead>
         <tbody>
           <tr>
-            <td class="axis">1. First screen<br><span class="muted">§6.1 “One minute, one answer”</span></td>
-            <td><span class="tag-maybe">Access restricted.</span> FAQ: “Zuhause” quick-access “Zählerstand mitteilen”; contract/meter tile. Marketing mock-up (not verified) shows “Gutschrift erwartet!”, usage chart, “Abschlag ändern”. <a href="https://www.yello.de/service/faq/app-und-kundenportal/">src</a></td>
-            <td><span class="tag-maybe">Access restricted.</span> Home has “helpful functions”; “Letzte Rechnung” tile shows exact amount (position undocumented). <a href="https://apps.apple.com/de/app/rabot-energy/id1628796714?l=en-GB">src</a></td>
-            <td><span class="tag-yes">Yes (demo).</span> “Reicht dein Abschlag?” + per-meter verdict (<em>knapp/reicht</em>), expected € back-payment/refund, recommended Abschlag, days left, last reading — on one screen. <a href="https://github.com/gedachtgemacht/zaehler/blob/main/index.html">src</a></td>
-            <td><span class="tag-maybe">Access restricted.</span> Portal shows meters/savings/time saved; homepage leads with savings, not amount due. <a href="https://wechselpilot.com/magazin/wechselpilot-kundenportal">src</a></td>
-            <td><span class="tag-maybe">Access restricted.</span> Account number on home (dev reply); public form shows “add account in app” / login. <a href="https://apps.apple.com/us/app/yasno-mobile/id6446357858">src</a></td>
+            <td class="axis" data-i18n-html="research.a1">1. First screen<br><span class="muted">§6.1 “One minute, one answer”</span></td>
+            <td data-i18n-html="research.a1yello"><span class="tag-maybe">Access restricted.</span> FAQ: <q lang="de">Zuhause</q> quick-access <q lang="de">Zählerstand mitteilen</q>; contract/meter tile. Marketing mock-up (not verified) shows <q lang="de">Gutschrift erwartet!</q>, usage chart, <q lang="de">Abschlag ändern</q>. <a href="https://www.yello.de/service/faq/app-und-kundenportal/">src</a></td>
+            <td data-i18n-html="research.a1rabot"><span class="tag-maybe">Access restricted.</span> Home has “helpful functions”; <q lang="de">Letzte Rechnung</q> tile shows exact amount (position undocumented). <a href="https://apps.apple.com/de/app/rabot-energy/id1628796714?l=en-GB">src</a></td>
+            <td data-i18n-html="research.a1zaehler"><span class="tag-yes">Yes (demo).</span> <q lang="de">Reicht dein Abschlag?</q> + per-meter verdict (<em>knapp/reicht</em>), expected € back-payment/refund, recommended Abschlag, days left, last reading — on one screen. <a href="https://github.com/gedachtgemacht/zaehler/blob/main/index.html">src</a></td>
+            <td data-i18n-html="research.a1wechsel"><span class="tag-maybe">Access restricted.</span> Portal shows meters/savings/time saved; homepage leads with savings, not amount due. <a href="https://wechselpilot.com/magazin/wechselpilot-kundenportal">src</a></td>
+            <td data-i18n-html="research.a1yasno"><span class="tag-maybe">Access restricted.</span> Account number on home (dev reply); public form shows “add account in app” / login. <a href="https://apps.apple.com/us/app/yasno-mobile/id6446357858">src</a></td>
           </tr>
           <tr>
-            <td class="axis">2. Key task<br><span class="muted">“Submit reading → know amount due”</span></td>
-            <td>App: camera OCR + flashlight + manual fallback; “nur die Zahl vor dem Komma”. No-login contact form (contract no., meter type/no., reading). <a href="https://www.yello.de/service/faq/zaehlerstand/">src</a></td>
-            <td>Manual reading once/month under “Auswertungen” (FAQ naming contradicts); “higher than last”, digits before comma; progress bar to next reading; smart meter auto 15-min. <a href="https://www.rabot.energy/fragen-antworten/">src</a></td>
-            <td>“+” → “Zählerstand erfassen” (meter, date, value, optional photo/note). Shows previous reading; lower warns with “Zählerwechsel eintragen”; &gt;3× seasonal norm warns but allows save. No multi-zone. <a href="https://github.com/gedachtgemacht/zaehler/blob/main/index.html">src</a></td>
-            <td>Portal Service → “Zählerstand eintragen” (no leading zeros/decimals; dual-tariff needs both). Implausible may be refused → email photo. <a href="https://www.wechselpilot.com/faq/wie-uebermittle-ich-meine-zaehlerstaende-richtig/">src</a></td>
-            <td>App: enter whole number → save. No-login form: address or account no. → masked account + reading → “Надіслати”. Window: last 2 days + first 3 of next month. <a href="https://yasno.ua/news/yak_peredavaty_pokazannya_za_elektroenerghiyu">src</a></td>
+            <td class="axis" data-i18n-html="research.a2">2. Key task<br><span class="muted">“Submit reading → know amount due”</span></td>
+            <td data-i18n-html="research.a2yello">App: camera OCR + flashlight + manual fallback; <q lang="de">nur die Zahl vor dem Komma</q>. No-login contact form (contract no., meter type/no., reading). <a href="https://www.yello.de/service/faq/zaehlerstand/">src</a></td>
+            <td data-i18n-html="research.a2rabot">Manual reading once/month under <q lang="de">Auswertungen</q> (FAQ naming contradicts); “higher than last”, digits before comma; progress bar to next reading; smart meter auto 15-min. <a href="https://www.rabot.energy/fragen-antworten/">src</a></td>
+            <td data-i18n-html="research.a2zaehler">“+” → <q lang="de">Zählerstand erfassen</q> (meter, date, value, optional photo/note). Shows previous reading; lower warns with <q lang="de">Zählerwechsel eintragen</q>; &gt;3× seasonal norm warns but allows save. No multi-zone. <a href="https://github.com/gedachtgemacht/zaehler/blob/main/index.html">src</a></td>
+            <td data-i18n-html="research.a2wechsel">Portal Service → <q lang="de">Zählerstand eintragen</q> (no leading zeros/decimals; dual-tariff needs both). Implausible may be refused → email photo. <a href="https://www.wechselpilot.com/faq/wie-uebermittle-ich-meine-zaehlerstaende-richtig/">src</a></td>
+            <td data-i18n-html="research.a2yasno">App: enter whole number → save. No-login form: address or account no. → masked account + reading → <q lang="uk">Надіслати</q>. Window: last 2 days + first 3 of next month. <a href="https://yasno.ua/news/yak_peredavaty_pokazannya_za_elektroenerghiyu">src</a></td>
           </tr>
           <tr>
-            <td class="axis">3. “Amount due” visible at once?<br><span class="muted">§1, §5.2: what to pay, by when, status</span></td>
-            <td><span class="tag-maybe">Not confirmed.</span> Promises refund/back-payment forecast + Abschlag recommendation; no “pay X by Y” status on home. <a href="https://apps.apple.com/de/app/yello-app-dein-energie-check/id1019478181">src</a></td>
-            <td><span class="tag-maybe">Not confirmed.</span> “Letzte Rechnung” shows exact amount (position unclear); Abschlag debited 1st week of month. <a href="https://www.rabot.energy/fragen-antworten/">src</a></td>
-            <td><span class="tag-yes">Yes (forecast).</span> Expected back-payment/refund € + traffic-light verdict on main view, no tap. No due date/payment status (no payments). <a href="https://github.com/gedachtgemacht/zaehler/blob/main/index.html">src</a></td>
-            <td><span class="tag-no">No.</span> Only savings shown; no Abschlag/bill/due date/forecast. <a href="https://wechselpilot.com/magazin/wechselpilot-kundenportal">src</a></td>
-            <td><span class="tag-maybe">Not verifiable.</span> Store says “find out amount due”; “Баланс/Сплатити” seen only in unverified snippet. <a href="https://apps.apple.com/ua/app/yasno-mobile/id6446357858">src</a></td>
+            <td class="axis" data-i18n-html="research.a3">3. “Amount due” visible at once?<br><span class="muted">§1, §5.2: what to pay, by when, status</span></td>
+            <td data-i18n-html="research.a3yello"><span class="tag-maybe">Not confirmed.</span> Promises refund/back-payment forecast + Abschlag recommendation; no “pay X by Y” status on home. <a href="https://apps.apple.com/de/app/yello-app-dein-energie-check/id1019478181">src</a></td>
+            <td data-i18n-html="research.a3rabot"><span class="tag-maybe">Not confirmed.</span> <q lang="de">Letzte Rechnung</q> shows exact amount (position unclear); Abschlag debited 1st week of month. <a href="https://www.rabot.energy/fragen-antworten/">src</a></td>
+            <td data-i18n-html="research.a3zaehler"><span class="tag-yes">Yes (forecast).</span> Expected back-payment/refund € + traffic-light verdict on main view, no tap. No due date/payment status (no payments). <a href="https://github.com/gedachtgemacht/zaehler/blob/main/index.html">src</a></td>
+            <td data-i18n-html="research.a3wechsel"><span class="tag-no">No.</span> Only savings shown; no Abschlag/bill/due date/forecast. <a href="https://wechselpilot.com/magazin/wechselpilot-kundenportal">src</a></td>
+            <td data-i18n-html="research.a3yasno"><span class="tag-maybe">Not verifiable.</span> Store says “find out amount due”; <q lang="uk">Баланс/Сплатити</q> seen only in unverified snippet. <a href="https://apps.apple.com/ua/app/yasno-mobile/id6446357858">src</a></td>
           </tr>
           <tr>
-            <td class="axis">4. Completion<br><span class="muted">§6.2 “Always confirm”</span></td>
-            <td><span class="tag-no">Weak.</span> Shows if Abschlag fits + recommendation. No acceptance message; implausible flagged; review: “stundenlang ‘Daten werden verarbeitet’”. <a href="https://justuseapp.com/de/app/1019478181/yello-app-dein-energie-check/reviews">src</a></td>
-            <td><span class="tag-no">Weak.</span> Can “direkt abrechnen” or yearly settlement. 6.76.0 clarifies “reading is saved”; reviews: readings disappeared. <a href="https://apps.apple.com/de/app/rabot-energy/id1628796714?l=en-GB">src</a></td>
-            <td><span class="tag-no">Local only.</span> Toast “Gespeichert…” + updated forecast. <strong>Nothing sent to supplier; no submission status.</strong> <a href="https://github.com/gedachtgemacht/zaehler/blob/main/index.html">src</a></td>
-            <td><span class="tag-no">Unclear.</span> No public confirmation; FAQ contradicts (forwards to supplier vs not needed). Reviews: readings not passed on. <a href="https://www.wechselpilot.com/faq/wie-uebermittle-ich-meine-zaehlerstaende-richtig/">src</a></td>
-            <td><span class="tag-maybe">Mixed.</span> Officially bill created immediately (“one click”). Contradiction: charges arrived after 10th (Oct 2024). Explicit “accepted” confirmed only on phone line. <a href="https://yasno.ua/news/yak_peredavaty_pokazannya_za_elektroenerghiyu">src</a></td>
+            <td class="axis" data-i18n-html="research.a4">4. Completion<br><span class="muted">§6.2 “Always confirm”</span></td>
+            <td data-i18n-html="research.a4yello"><span class="tag-no">Weak.</span> Shows if Abschlag fits + recommendation. No acceptance message; implausible flagged; review: <q lang="de">stundenlang ‘Daten werden verarbeitet’</q>. <a href="https://justuseapp.com/de/app/1019478181/yello-app-dein-energie-check/reviews">src</a></td>
+            <td data-i18n-html="research.a4rabot"><span class="tag-no">Weak.</span> Can <q lang="de">direkt abrechnen</q> or yearly settlement. 6.76.0 clarifies “reading is saved”; reviews: readings disappeared. <a href="https://apps.apple.com/de/app/rabot-energy/id1628796714?l=en-GB">src</a></td>
+            <td data-i18n-html="research.a4zaehler"><span class="tag-no">Local only.</span> Toast <q lang="de">Gespeichert…</q> + updated forecast. <strong>Nothing sent to supplier; no submission status.</strong> <a href="https://github.com/gedachtgemacht/zaehler/blob/main/index.html">src</a></td>
+            <td data-i18n-html="research.a4wechsel"><span class="tag-no">Unclear.</span> No public confirmation; FAQ contradicts (forwards to supplier vs not needed). Reviews: readings not passed on. <a href="https://www.wechselpilot.com/faq/wie-uebermittle-ich-meine-zaehlerstaende-richtig/">src</a></td>
+            <td data-i18n-html="research.a4yasno"><span class="tag-maybe">Mixed.</span> Officially bill created immediately (“one click”). Contradiction: charges arrived after 10th (Oct 2024). Explicit “accepted” confirmed only on phone line. <a href="https://yasno.ua/news/yak_peredavaty_pokazannya_za_elektroenerghiyu">src</a></td>
           </tr>
           <tr>
-            <td class="axis">5. Interface language<br><span class="muted">§8 EN default, DE second</span></td>
-            <td>App DE + EN; web DE only. <a href="https://apps.apple.com/de/app/yello-app-dein-energie-check/id1019478181">src</a></td>
-            <td>Website DE; App Store lists “English” but notes in German (likely wrong). Support DE/EN. <a href="https://apps.apple.com/de/app/rabot-energy/id1628796714?l=en-GB">src</a></td>
-            <td>German only (<code>lang="de"</code>). <a href="https://github.com/gedachtgemacht/zaehler#readme">src</a></td>
-            <td>German only; web portal only. <a href="https://wechselpilot.com/">src</a></td>
-            <td>Ukrainian only. <a href="https://apps.apple.com/ua/app/yasno-mobile/id6446357858">src</a></td>
+            <td class="axis" data-i18n-html="research.a5">5. Interface language<br><span class="muted">§8 EN default, DE second</span></td>
+            <td data-i18n-html="research.a5yello">App DE + EN; web DE only. <a href="https://apps.apple.com/de/app/yello-app-dein-energie-check/id1019478181">src</a></td>
+            <td data-i18n-html="research.a5rabot">Website DE; App Store lists “English” but notes in German (likely wrong). Support DE/EN. <a href="https://apps.apple.com/de/app/rabot-energy/id1628796714?l=en-GB">src</a></td>
+            <td data-i18n-html="research.a5zaehler">German only (<code>lang="de"</code>). <a href="https://github.com/gedachtgemacht/zaehler#readme">src</a></td>
+            <td data-i18n-html="research.a5wechsel">German only; web portal only. <a href="https://wechselpilot.com/">src</a></td>
+            <td data-i18n-html="research.a5yasno">Ukrainian only. <a href="https://apps.apple.com/ua/app/yasno-mobile/id6446357858">src</a></td>
           </tr>
         </tbody>
       </table>
@@ -143,30 +143,30 @@
       <table>
         <thead>
           <tr>
-            <th class="axis">Axis (for Electro Depo)</th>
-            <th>Ostrom (H6) <span class="muted">· HARD · digital supplier, DE, EN/DE app</span></th>
+            <th class="axis" data-i18n="research.axisCol">Axis (for Electro Depo)</th>
+            <th data-i18n-html="research.colOstrom">Ostrom (H6) <span class="muted">· HARD · digital supplier, DE, EN/DE app</span></th>
           </tr>
         </thead>
         <tbody>
           <tr>
-            <td class="axis">1. First screen<br><span class="muted">§6.1 “One minute, one answer”</span></td>
-            <td><span class="tag-maybe">Access restricted (app).</span> Public App Store screenshots show a mobile home/usage view with consumption tracking and a prompt to keep usage updated by adding meter readings; billing/payments and device controls are separate areas. Marketing copy: “track your electricity usage, enter meter readings, manage payments…” <a href="https://www.ostrom.de/en/app">src</a> <a href="https://apps.apple.com/in/app/ostrom-energy-smart-green/id1566216511">src</a></td>
+            <td class="axis" data-i18n-html="research.a1">1. First screen<br><span class="muted">§6.1 “One minute, one answer”</span></td>
+            <td data-i18n-html="research.a1ostrom"><span class="tag-maybe">Access restricted (app).</span> Public App Store screenshots show a mobile home/usage view with consumption tracking and a prompt to keep usage updated by adding meter readings; billing/payments and device controls are separate areas. Marketing copy: “track your electricity usage, enter meter readings, manage payments…” <a href="https://www.ostrom.de/en/app">src</a> <a href="https://apps.apple.com/in/app/ostrom-energy-smart-green/id1566216511">src</a></td>
           </tr>
           <tr>
-            <td class="axis">2. Key task<br><span class="muted">“Submit reading → know amount due”</span></td>
-            <td>App: <strong>Home → Add meter reading</strong> (enter reading + correct date). New-contract readings only from delivery start date. If no app access, a public fallback form can be used and triggers a confirmation email. Smart-meter users usually don’t submit manually (option disappears when live/monthly operator data is received). <a href="https://support.ostrom.de/en/articles/14959199-how-do-i-submit-my-meter-reading">src</a> <a href="https://support.ostrom.de/en/articles/10941174-why-can-t-i-see-the-add-meter-reading-option-in-the-ostrom-app">src</a></td>
+            <td class="axis" data-i18n-html="research.a2">2. Key task<br><span class="muted">“Submit reading → know amount due”</span></td>
+            <td data-i18n-html="research.a2ostrom">App: <strong>Home → Add meter reading</strong> (enter reading + correct date). New-contract readings only from delivery start date. If no app access, a public fallback form can be used and triggers a confirmation email. Smart-meter users usually do not submit manually (option disappears when live/monthly operator data is received). <a href="https://support.ostrom.de/en/articles/14959199-how-do-i-submit-my-meter-reading">src</a> <a href="https://support.ostrom.de/en/articles/10941174-why-can-t-i-see-the-add-meter-reading-option-in-the-ostrom-app">src</a></td>
           </tr>
           <tr>
-            <td class="axis">3. “Amount due” visible at once?<br><span class="muted">§1, §5.2: what to pay, by when, status</span></td>
-            <td><span class="tag-maybe">Partly / not confirmed as “amount due”.</span> The app focuses on consumption vs. monthly payments/deposit and lets users adjust the monthly deposit (“steering clear of any end-of-year additional charges”). Invoices/payments are viewable/downloadable; SimplyDynamic has no deposit and issues a monthly invoice instead. No public evidence of a single home answer “pay X by Y, status Z”. <a href="https://support.ostrom.de/en/articles/15070382-step-by-step-what-can-i-do-in-the-ostrom-app">src</a> <a href="https://www.ostrom.de/en/app">src</a></td>
+            <td class="axis" data-i18n-html="research.a3">3. “Amount due” visible at once?<br><span class="muted">§1, §5.2: what to pay, by when, status</span></td>
+            <td data-i18n-html="research.a3ostrom"><span class="tag-maybe">Partly / not confirmed as “amount due”.</span> The app focuses on consumption vs. monthly payments/deposit and lets users adjust the monthly deposit (“steering clear of any end-of-year additional charges”). Invoices/payments are viewable/downloadable; SimplyDynamic has no deposit and issues a monthly invoice instead. No public evidence of a single home answer “pay X by Y, status Z”. <a href="https://support.ostrom.de/en/articles/15070382-step-by-step-what-can-i-do-in-the-ostrom-app">src</a> <a href="https://www.ostrom.de/en/app">src</a></td>
           </tr>
           <tr>
-            <td class="axis">4. Completion<br><span class="muted">§6.2 “Always confirm”</span></td>
-            <td><span class="tag-maybe">Partial evidence.</span> No-app web form: “You will receive a confirmation email right after.” In-app: submit/view readings is supported, but public sources show no named supplier-acceptance lifecycle (no visible <code>sent → accepted/rejected</code>). Wrong reading is corrected via chat/contact (incorrect/correct reading + date). Unusual readings may go through automatic plausibility check/manual review; users are told “You do not need to do anything.” <a href="https://support.ostrom.de/en/articles/14959199-how-do-i-submit-my-meter-reading">src</a> <a href="https://support.ostrom.de/en/articles/8140458-i-cannot-submit-my-meter-reading-what-should-i-do">src</a></td>
+            <td class="axis" data-i18n-html="research.a4">4. Completion<br><span class="muted">§6.2 “Always confirm”</span></td>
+            <td data-i18n-html="research.a4ostrom"><span class="tag-maybe">Partial evidence.</span> No-app web form: “You will receive a confirmation email right after.” In-app: submit/view readings is supported, but public sources show no named supplier-acceptance lifecycle (no visible <code>sent → accepted/rejected</code>). Wrong reading is corrected via chat/contact (incorrect/correct reading + date). Unusual readings may go through automatic plausibility check/manual review; users are told “You do not need to do anything.” <a href="https://support.ostrom.de/en/articles/14959199-how-do-i-submit-my-meter-reading">src</a> <a href="https://support.ostrom.de/en/articles/8140458-i-cannot-submit-my-meter-reading-what-should-i-do">src</a></td>
           </tr>
           <tr>
-            <td class="axis">5. Interface language<br><span class="muted">§8 EN default, DE second</span></td>
-            <td><span class="tag-yes">Good fit.</span> App/website available in <strong>English and German</strong> (App Store lists EN + DE; site has EN/DE). Strong evidence that EN is viable for the Germany expat/English-speaking segment. <a href="https://apps.apple.com/in/app/ostrom-energy-smart-green/id1566216511">src</a> <a href="https://www.ostrom.de/en">src</a></td>
+            <td class="axis" data-i18n-html="research.a5">5. Interface language<br><span class="muted">§8 EN default, DE second</span></td>
+            <td data-i18n-html="research.a5ostrom"><span class="tag-yes">Good fit.</span> App/website available in <strong>English and German</strong> (App Store lists EN + DE; site has EN/DE). Strong evidence that EN is viable for the Germany expat/English-speaking segment. <a href="https://apps.apple.com/in/app/ostrom-energy-smart-green/id1566216511">src</a> <a href="https://www.ostrom.de/en">src</a></td>
           </tr>
         </tbody>
       </table>
@@ -206,7 +206,7 @@
     <div class="grid">
       <div class="card">
         <h4 data-i18n-html="research.pattern1Title"><span class="n">P1</span>Common pattern: the form is small &amp; the same</h4>
-        <p data-i18n="research.pattern1Body">Meter + date + one whole number, same hints (“digits before the comma”, “higher than last”). Plausibility warns but lets you continue (Yello “unplausibel”, zähler. “einfach speichern”). The form isn’t the differentiator — the result is.</p>
+        <p data-i18n-html="research.pattern1Body">Meter + date + one whole number, same hints (<q lang="de">Ziffern vor dem Komma</q>, “higher than last”). Plausibility warns but lets you continue (Yello <q lang="de">unplausibel</q>, zähler. <q lang="de">einfach speichern</q>). The form is not the differentiator — the result is.</p>
       </div>
       <div class="card">
         <h4 data-i18n-html="research.pattern2Title"><span class="n">P2</span>Common pattern: reading → Abschlag verdict</h4>
@@ -237,23 +237,23 @@
       <table>
         <thead>
           <tr>
-            <th class="axis">Criterion (1–5)</th>
-            <th>Wise transfer tracker</th>
-            <th>DHL Paket tracking</th>
-            <th>IRS “Where’s My Refund?”</th>
-            <th>Domino’s Pizza Tracker</th>
+            <th class="axis" data-i18n="research.benchCrit">Criterion (1–5)</th>
+            <th data-i18n="research.benchWise">Wise transfer tracker</th>
+            <th data-i18n="research.benchDhl">DHL Paket tracking</th>
+            <th data-i18n="research.benchIrs">IRS “Where’s My Refund?”</th>
+            <th data-i18n="research.benchDom">Domino’s Pizza Tracker</th>
           </tr>
         </thead>
         <tbody>
-          <tr><td class="axis">C1. Immediate acknowledgement</td><td><strong>5</strong> — appears in activity at once; “processing” while incoming. <a href="https://wise.com/help/articles/2452305/how-can-i-check-the-status-of-my-transfer">src</a></td><td><strong>4</strong> — shows once sender transmits data; can lag. <a href="https://www.dhl.de/en/privatkunden/hilfe-kundenservice/sendungsverfolgung/was-bedeutet-mein-sendungsstatus.html">src</a></td><td><strong>3</strong> — available after 24h / 3 days / 4 weeks. <a href="https://www.irs.gov/wheres-my-refund">src</a></td><td><strong>5</strong> — confirmation + tracker start right after order. <a href="https://en.wikipedia.org/wiki/Domino%27s_Pizza">src</a></td></tr>
-          <tr><td class="axis">C2. Visible status lifecycle</td><td><strong>5</strong> — processing → money received → transfer sent (complete explained). <a href="https://wise.com/help/articles/2977950/what-do-the-different-transfer-statuses-mean">src</a></td><td><strong>4</strong> — concrete statuses across the journey. <a href="https://www.dhl.de/en/privatkunden/hilfe-kundenservice/sendungsverfolgung/was-bedeutet-mein-sendungsstatus.html">src</a></td><td><strong>4</strong> — simple 3 stages: Received → Approved → Sent. <a href="https://www.irs.gov/wheres-my-refund">src</a></td><td><strong>5</strong> — step-by-step real-time progress. <a href="https://en.wikipedia.org/wiki/Domino%27s_Pizza">src</a></td></tr>
-          <tr><td class="axis">C3. Persistent status &amp; history</td><td><strong>5</strong> — stays in account activity. <a href="https://wise.com/help/articles/2452305/how-can-i-check-the-status-of-my-transfer">src</a></td><td><strong>4</strong> — trackable by number; “My shipments”. <a href="https://www.dhl.de/en/privatkunden/pakete-empfangen/verfolgen.html">src</a></td><td><strong>4</strong> — checkable per return in account/tracker/app. <a href="https://www.irs.gov/wheres-my-refund">src</a></td><td><strong>3</strong> — persistent during active order (long-term secondary). <a href="https://en.wikipedia.org/wiki/Domino%27s_Pizza">src</a></td></tr>
-          <tr><td class="axis">C4. Plain-language meaning</td><td><strong>5</strong> — each stage / “complete” explained plainly. <a href="https://wise.com/help/articles/2977950/what-do-the-different-transfer-statuses-mean">src</a></td><td><strong>5</strong> — dedicated “What does my shipment status mean?” page. <a href="https://www.dhl.de/en/privatkunden/hilfe-kundenservice/sendungsverfolgung/was-bedeutet-mein-sendungsstatus.html">src</a></td><td><strong>5</strong> — plain 3-word stages + plain delay explanations. <a href="https://www.irs.gov/wheres-my-refund">src</a></td><td><strong>4</strong> — easy to grasp; detailed copy not verified. <a href="https://en.wikipedia.org/wiki/Domino%27s_Pizza">src</a></td></tr>
-          <tr><td class="axis">C5. Time expectation</td><td><strong>4</strong> — arrival estimate / per-currency timing; explains delays. <a href="https://wise.com/help/articles/2452305/how-can-i-check-the-status-of-my-transfer">src</a></td><td><strong>4</strong> — concrete windows (1–2 day delay, 7 working days to collect). <a href="https://www.dhl.de/en/privatkunden/hilfe-kundenservice/sendungsverfolgung/was-bedeutet-mein-sendungsstatus.html">src</a></td><td><strong>5</strong> — explicit timing rules (21 days / 6+ weeks, holds). <a href="https://www.irs.gov/wheres-my-refund">src</a></td><td><strong>4</strong> — ETA feel; exact promise not verified. <a href="https://en.wikipedia.org/wiki/Domino%27s_Pizza">src</a></td></tr>
-          <tr><td class="axis">C6. Failure / rejection path</td><td><strong>5</strong> — reasons + concrete next actions (check bank, fix details, receipt). <a href="https://wise.com/help/articles/2452305/how-can-i-check-the-status-of-my-transfer">src</a></td><td><strong>4</strong> — explains problems and what happens next. <a href="https://www.dhl.de/en/privatkunden/hilfe-kundenservice/sendungsverfolgung/was-bedeutet-mein-sendungsstatus.html">src</a></td><td><strong>4</strong> — explains delay/offset/lost check + actions. <a href="https://www.irs.gov/wheres-my-refund">src</a></td><td><strong>2</strong> — no transparent structured rejection/fix path evidenced. <a href="https://en.wikipedia.org/wiki/Domino%27s_Pizza">src</a></td></tr>
-          <tr><td class="axis">C7. Proof / reference</td><td><strong>5</strong> — downloadable transfer receipt / confirmation. <a href="https://wise.com/help/articles/2977950/what-do-the-different-transfer-statuses-mean">src</a></td><td><strong>4</strong> — tracking/shipment number as reference. <a href="https://www.dhl.de/en/privatkunden/pakete-empfangen/verfolgen.html">src</a></td><td><strong>3</strong> — return/notice as reference; no shareable receipt. <a href="https://www.irs.gov/wheres-my-refund">src</a></td><td><strong>3</strong> — order confirmation/number. <a href="https://en.wikipedia.org/wiki/Domino%27s_Pizza">src</a></td></tr>
-          <tr><td class="axis">C8. Proactive updates</td><td><strong>4</strong> — notifications in account flow. <a href="https://wise.com/help/articles/2452305/how-can-i-check-the-status-of-my-transfer">src</a></td><td><strong>5</strong> — parcel/delivery notifications + live tracking. <a href="https://www.dhl.de/en/privatkunden/pakete-empfangen/verfolgen.html">src</a></td><td><strong>3</strong> — email notifications (new) / user checks. <a href="https://www.irs.gov/wheres-my-refund">src</a></td><td><strong>4</strong> — live tracking; push details not verified. <a href="https://en.wikipedia.org/wiki/Domino%27s_Pizza">src</a></td></tr>
-          <tr><td class="axis"><strong>Total (/40)</strong></td><td><strong>38</strong></td><td><strong>34</strong></td><td><strong>31</strong></td><td><strong>30</strong></td></tr>
+          <tr><td class="axis" data-i18n="research.b1">C1. Immediate acknowledgement</td><td data-i18n-html="research.b1w"><strong>5</strong> — appears in activity at once; “processing” while incoming. <a href="https://wise.com/help/articles/2452305/how-can-i-check-the-status-of-my-transfer">src</a></td><td data-i18n-html="research.b1d"><strong>4</strong> — shows once sender transmits data; can lag. <a href="https://www.dhl.de/en/privatkunden/hilfe-kundenservice/sendungsverfolgung/was-bedeutet-mein-sendungsstatus.html">src</a></td><td data-i18n-html="research.b1i"><strong>3</strong> — available after 24h / 3 days / 4 weeks. <a href="https://www.irs.gov/wheres-my-refund">src</a></td><td data-i18n-html="research.b1o"><strong>5</strong> — confirmation + tracker start right after order. <a href="https://en.wikipedia.org/wiki/Domino%27s_Pizza">src</a></td></tr>
+          <tr><td class="axis" data-i18n="research.b2">C2. Visible status lifecycle</td><td data-i18n-html="research.b2w"><strong>5</strong> — processing → money received → transfer sent (complete explained). <a href="https://wise.com/help/articles/2977950/what-do-the-different-transfer-statuses-mean">src</a></td><td data-i18n-html="research.b2d"><strong>4</strong> — concrete statuses across the journey. <a href="https://www.dhl.de/en/privatkunden/hilfe-kundenservice/sendungsverfolgung/was-bedeutet-mein-sendungsstatus.html">src</a></td><td data-i18n-html="research.b2i"><strong>4</strong> — simple 3 stages: Received → Approved → Sent. <a href="https://www.irs.gov/wheres-my-refund">src</a></td><td data-i18n-html="research.b2o"><strong>5</strong> — step-by-step real-time progress. <a href="https://en.wikipedia.org/wiki/Domino%27s_Pizza">src</a></td></tr>
+          <tr><td class="axis" data-i18n="research.b3">C3. Persistent status &amp; history</td><td data-i18n-html="research.b3w"><strong>5</strong> — stays in account activity. <a href="https://wise.com/help/articles/2452305/how-can-i-check-the-status-of-my-transfer">src</a></td><td data-i18n-html="research.b3d"><strong>4</strong> — trackable by number; “My shipments”. <a href="https://www.dhl.de/en/privatkunden/pakete-empfangen/verfolgen.html">src</a></td><td data-i18n-html="research.b3i"><strong>4</strong> — checkable per return in account/tracker/app. <a href="https://www.irs.gov/wheres-my-refund">src</a></td><td data-i18n-html="research.b3o"><strong>3</strong> — persistent during active order (long-term secondary). <a href="https://en.wikipedia.org/wiki/Domino%27s_Pizza">src</a></td></tr>
+          <tr><td class="axis" data-i18n="research.b4">C4. Plain-language meaning</td><td data-i18n-html="research.b4w"><strong>5</strong> — each stage / “complete” explained plainly. <a href="https://wise.com/help/articles/2977950/what-do-the-different-transfer-statuses-mean">src</a></td><td data-i18n-html="research.b4d"><strong>5</strong> — dedicated “What does my shipment status mean?” page. <a href="https://www.dhl.de/en/privatkunden/hilfe-kundenservice/sendungsverfolgung/was-bedeutet-mein-sendungsstatus.html">src</a></td><td data-i18n-html="research.b4i"><strong>5</strong> — plain 3-word stages + plain delay explanations. <a href="https://www.irs.gov/wheres-my-refund">src</a></td><td data-i18n-html="research.b4o"><strong>4</strong> — easy to grasp; detailed copy not verified. <a href="https://en.wikipedia.org/wiki/Domino%27s_Pizza">src</a></td></tr>
+          <tr><td class="axis" data-i18n="research.b5">C5. Time expectation</td><td data-i18n-html="research.b5w"><strong>4</strong> — arrival estimate / per-currency timing; explains delays. <a href="https://wise.com/help/articles/2452305/how-can-i-check-the-status-of-my-transfer">src</a></td><td data-i18n-html="research.b5d"><strong>4</strong> — concrete windows (1–2 day delay, 7 working days to collect). <a href="https://www.dhl.de/en/privatkunden/hilfe-kundenservice/sendungsverfolgung/was-bedeutet-mein-sendungsstatus.html">src</a></td><td data-i18n-html="research.b5i"><strong>5</strong> — explicit timing rules (21 days / 6+ weeks, holds). <a href="https://www.irs.gov/wheres-my-refund">src</a></td><td data-i18n-html="research.b5o"><strong>4</strong> — ETA feel; exact promise not verified. <a href="https://en.wikipedia.org/wiki/Domino%27s_Pizza">src</a></td></tr>
+          <tr><td class="axis" data-i18n="research.b6">C6. Failure / rejection path</td><td data-i18n-html="research.b6w"><strong>5</strong> — reasons + concrete next actions (check bank, fix details, receipt). <a href="https://wise.com/help/articles/2452305/how-can-i-check-the-status-of-my-transfer">src</a></td><td data-i18n-html="research.b6d"><strong>4</strong> — explains problems and what happens next. <a href="https://www.dhl.de/en/privatkunden/hilfe-kundenservice/sendungsverfolgung/was-bedeutet-mein-sendungsstatus.html">src</a></td><td data-i18n-html="research.b6i"><strong>4</strong> — explains delay/offset/lost check + actions. <a href="https://www.irs.gov/wheres-my-refund">src</a></td><td data-i18n-html="research.b6o"><strong>2</strong> — no transparent structured rejection/fix path evidenced. <a href="https://en.wikipedia.org/wiki/Domino%27s_Pizza">src</a></td></tr>
+          <tr><td class="axis" data-i18n="research.b7">C7. Proof / reference</td><td data-i18n-html="research.b7w"><strong>5</strong> — downloadable transfer receipt / confirmation. <a href="https://wise.com/help/articles/2977950/what-do-the-different-transfer-statuses-mean">src</a></td><td data-i18n-html="research.b7d"><strong>4</strong> — tracking/shipment number as reference. <a href="https://www.dhl.de/en/privatkunden/pakete-empfangen/verfolgen.html">src</a></td><td data-i18n-html="research.b7i"><strong>3</strong> — return/notice as reference; no shareable receipt. <a href="https://www.irs.gov/wheres-my-refund">src</a></td><td data-i18n-html="research.b7o"><strong>3</strong> — order confirmation/number. <a href="https://en.wikipedia.org/wiki/Domino%27s_Pizza">src</a></td></tr>
+          <tr><td class="axis" data-i18n="research.b8">C8. Proactive updates</td><td data-i18n-html="research.b8w"><strong>4</strong> — notifications in account flow. <a href="https://wise.com/help/articles/2452305/how-can-i-check-the-status-of-my-transfer">src</a></td><td data-i18n-html="research.b8d"><strong>5</strong> — parcel/delivery notifications + live tracking. <a href="https://www.dhl.de/en/privatkunden/pakete-empfangen/verfolgen.html">src</a></td><td data-i18n-html="research.b8i"><strong>3</strong> — email notifications (new) / user checks. <a href="https://www.irs.gov/wheres-my-refund">src</a></td><td data-i18n-html="research.b8o"><strong>4</strong> — live tracking; push details not verified. <a href="https://en.wikipedia.org/wiki/Domino%27s_Pizza">src</a></td></tr>
+          <tr><td class="axis"><strong data-i18n="research.bTotal">Total (/40)</strong></td><td><strong>38</strong></td><td><strong>34</strong></td><td><strong>31</strong></td><td><strong>30</strong></td></tr>
         </tbody>
       </table>
     </div>
@@ -433,7 +433,7 @@
       </figure>
       <figure class="shot">
         <a class="imglink" href="../research/screens/04-rabot-faq-zaehlerstand.png"><img src="../research/screens/04-rabot-faq-zaehlerstand.png" alt="Rabot FAQ reading" loading="lazy"></a>
-        <figcaption><strong>Rabot — FAQ “Zählerstand mitteilen”</strong>H1. Public help (monthly reading, rules). <a href="https://www.rabot.energy/fragen-antworten/">source</a> <a class="ref" href="#s-r2" aria-label="Source r2 in Resources">r2</a></figcaption>
+        <figcaption><strong>Rabot — FAQ <q lang="de">Zählerstand mitteilen</q></strong>H1. Public help (monthly reading, rules). <a href="https://www.rabot.energy/fragen-antworten/">source</a> <a class="ref" href="#s-r2" aria-label="Source r2 in Resources">r2</a></figcaption>
       </figure>
       <figure class="shot">
         <a class="imglink" href="../research/screens/04-zaehler-first-screen.png"><img src="../research/screens/04-zaehler-first-screen.png" alt="zähler. first screen" loading="lazy"></a>
@@ -450,7 +450,7 @@
       </figure>
       <figure class="shot">
         <a class="imglink" href="../research/screens/04-zaehler-plausibility-warning.png"><img src="../research/screens/04-zaehler-plausibility-warning.png" alt="zähler. plausibility warning" loading="lazy"></a>
-        <figcaption><strong>zähler. — plausibility warning</strong>H4. Lower-than-last warning; allows “Zählerwechsel eintragen”. <a href="https://zaehler.gedachtgemacht.app">source</a> <a class="ref" href="#s-z4" aria-label="Source z4 in Resources">z4</a></figcaption>
+        <figcaption><strong>zähler. — plausibility warning</strong>H4. Lower-than-last warning; allows <q lang="de">Zählerwechsel eintragen</q>. <a href="https://zaehler.gedachtgemacht.app">source</a> <a class="ref" href="#s-z4" aria-label="Source z4 in Resources">z4</a></figcaption>
       </figure>
 
       <figure class="shot">
@@ -550,7 +550,7 @@
         <tr id="s-y2"><td>y2</td><td>Yello — FAQ “Zählerstand”</td><td class="url"><a href="https://www.yello.de/service/faq/zaehlerstand/">yello.de/service/faq/zaehlerstand/</a></td><td><a href="screens/04-yello-faq-zaehlerstand.png">04-yello-faq-zaehlerstand.png</a></td></tr>
         <tr id="s-y3"><td>y3</td><td>Yello — no-login reading form (opened from the FAQ)</td><td class="url"><a href="https://www.yello.de/service/faq/zaehlerstand/">yello.de/service/faq/zaehlerstand/</a></td><td><a href="screens/04-yello-contact-form-reading.png">04-yello-contact-form-reading.png</a></td></tr>
         <tr id="s-r1"><td>r1</td><td>Rabot Energy — app marketing page</td><td class="url"><a href="https://www.rabot.energy/rabot-app/">rabot.energy/rabot-app/</a></td><td><a href="screens/04-rabot-app-page.png">04-rabot-app-page.png</a></td></tr>
-        <tr id="s-r2"><td>r2</td><td>Rabot Energy — FAQ “Zählerstand mitteilen”</td><td class="url"><a href="https://www.rabot.energy/fragen-antworten/">rabot.energy/fragen-antworten/</a></td><td><a href="screens/04-rabot-faq-zaehlerstand.png">04-rabot-faq-zaehlerstand.png</a></td></tr>
+        <tr id="s-r2"><td>r2</td><td>Rabot Energy — FAQ <q lang="de">Zählerstand mitteilen</q></td><td class="url"><a href="https://www.rabot.energy/fragen-antworten/">rabot.energy/fragen-antworten/</a></td><td><a href="screens/04-rabot-faq-zaehlerstand.png">04-rabot-faq-zaehlerstand.png</a></td></tr>
         <tr id="s-r3"><td>r3</td><td>Rabot Energy — web dashboard <span class="pill own">Own account</span></td><td class="url"><span class="muted">Logged in, no public URL</span></td><td><a href="screens/own/Rabot.energy_dashboard.png">own/Rabot.energy_dashboard.png</a></td></tr>
         <tr id="s-z1"><td>z1</td><td>zähler. — first visit (empty)</td><td class="url"><a href="https://zaehler.gedachtgemacht.app">zaehler.gedachtgemacht.app</a></td><td><a href="screens/04-zaehler-first-screen.png">04-zaehler-first-screen.png</a></td></tr>
         <tr id="s-z2"><td>z2</td><td>zähler. — overview with example data</td><td class="url"><a href="https://zaehler.gedachtgemacht.app">zaehler.gedachtgemacht.app</a></td><td><a href="screens/04-zaehler-example-overview.png">04-zaehler-example-overview.png</a></td></tr>
