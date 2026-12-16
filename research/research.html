@@ -4,96 +4,80 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Research synthesis — Electro Depo</title>
+  <script src="../assets/theme-init.js"></script>
   <link rel="stylesheet" href="../_nav/nav.css">
+  <link rel="stylesheet" href="../assets/site.css">
   <style>
-    :root {
-      --bg: #111210; --bg2: #181a17; --bg3: #1f221e;
-      --text: #ececea; --muted: #a3a8a0; --line: #2e332d;
-      --accent: #d7a86e; --accent2: #8fbf9a; --warn: #e3b86f;
-      --link: #9bc2ff; --bad: #e08a7a;
-    }
-    * { box-sizing: border-box; }
-    body { margin:0; background:var(--bg); color:var(--text); font:15px/1.65 ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif; -webkit-font-smoothing:antialiased; }
-    main { max-width: 1180px; padding: 44px 32px 88px; }
-    h1 { font-size: 30px; line-height:1.2; margin:0 0 6px; letter-spacing:-0.01em; }
-    h2 { font-size: 20px; margin: 44px 0 14px; padding-top: 18px; border-top: 1px solid var(--line); letter-spacing:-0.01em; }
-    h3 { font-size: 15px; margin: 22px 0 8px; color: var(--accent); font-weight: 650; }
-    p { margin: 0 0 12px; }
-    .lede { color: var(--muted); max-width: 820px; margin-bottom: 6px; }
-    .meta { color: var(--muted); font-size: 13px; }
-    a { color: var(--link); text-underline-offset: 2px; }
-    code { font-size: 0.92em; background: #252825; padding: 1px 5px; border-radius: 4px; color: #d9ddd7; }
-    .pill { display:inline-block; font-size:11px; font-weight:700; letter-spacing:.04em; text-transform:uppercase; padding:3px 8px; border-radius:999px; background:#2a2d28; color:var(--muted); border:1px solid var(--line); vertical-align:middle; }
-    .pill.pub { color: var(--accent2); border-color:#36503d; background:#1a2a1f; }
-    .pill.own { color: var(--warn); border-color:#5a4a2a; background:#2a2216; }
-    .note { background: var(--bg2); border: 1px solid var(--line); border-left: 3px solid var(--accent); padding: 12px 14px; border-radius: 6px; color: var(--muted); margin: 14px 0 18px; font-size: 14px; }
-    .note strong { color: var(--text); }
-    .grid { display:grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 14px; margin: 14px 0; }
-    .card { background: var(--bg2); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; }
-    .card h4 { margin:0 0 6px; font-size: 14px; color: var(--text); }
-    .card p { margin:0; color: var(--muted); font-size: 14px; }
-    .card .n { color: var(--accent); font-weight: 700; margin-right: 6px; }
-    .table-wrap { overflow-x:auto; margin: 14px 0 10px; border:1px solid var(--line); border-radius: 10px; background: var(--bg2); }
-    table { width:100%; border-collapse: collapse; font-size: 13px; line-height: 1.55; min-width: 920px; }
-    th, td { padding: 10px 12px; vertical-align: top; border-bottom: 1px solid var(--line); border-right: 1px solid #262926; }
-    th:last-child, td:last-child { border-right: 0; }
-    tr:last-child td { border-bottom: 0; }
-    th { text-align:left; font-size: 12px; color: var(--muted); font-weight: 650; background: #1b1e1a; position: sticky; top: 0; }
-    td { color: #d7dad5; }
-    td strong { color: var(--text); }
-    .axis { color: var(--accent); font-weight: 650; min-width: 170px; }
-    .good { color: #b9dbbf; }
-    .bad { color: #e6b3a8; }
-    ul.clean { margin: 8px 0 0; padding-left: 18px; color: #d7dad5; }
-    ul.clean li { margin: 8px 0; }
-    ul.clean li span.muted, .muted { color: var(--muted); }
-    .kpi { display:flex; gap:14px; flex-wrap:wrap; margin: 16px 0 4px; }
-    .kpi .box { background:var(--bg2); border:1px solid var(--line); border-radius:10px; padding:12px 16px; min-width: 220px; flex:1; }
-    .kpi .label { font-size:12px; color:var(--muted); display:block; margin-bottom:4px; }
+    /* Page-specific layout. All colours come from shared semantic tokens. */
+    .meta, .muted, .src { color: var(--text-muted); font-size: 13px; }
+    .note > span { display: block; margin-top: 6px; }
+    .pill { display:inline-block; font-size:11px; font-weight:700; letter-spacing:.04em; text-transform:uppercase; padding:3px 8px; border-radius:999px; background:var(--surface-soft); color:var(--text-muted); border:1px solid var(--border); vertical-align:middle; }
+    .pill.pub { color:var(--accent); border-color:var(--accent); }
+    .pill.own { color:var(--text-muted); border-style:dashed; }
+    .note { padding:12px 14px; border:1px solid var(--border); border-left:3px solid var(--accent); border-radius:var(--radius); color:var(--text-muted); font-size:14px; margin:14px 0 18px; background:var(--surface); }
+    .note strong { color:var(--text); }
+    .note-warn { border-left-color:var(--text-muted); border-left-style:dashed; }
+    .grid { display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:14px; margin:14px 0; }
+    .card { background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); padding:14px 16px; }
+    .card h4 { margin:0 0 6px; font-size:14px; color:var(--text); }
+    .card p { margin:0; color:var(--text-muted); font-size:14px; }
+    .card .n { color:var(--accent); font-weight:700; margin-right:6px; }
+    .table-wrap { overflow-x:auto; margin:14px 0 10px; border:1px solid var(--border); border-radius:var(--radius); background:var(--surface); }
+    table { width:100%; border-collapse:collapse; font-size:13px; line-height:1.55; min-width:920px; }
+    th, td { padding:10px 12px; vertical-align:top; border-bottom:1px solid var(--border); border-right:1px solid var(--border); text-align:left; }
+    th:last-child, td:last-child { border-right:0; }
+    tr:last-child td { border-bottom:0; }
+    th { font-size:12px; color:var(--text-muted); font-weight:650; background:var(--surface-soft); position:sticky; top:0; }
+    td { color:var(--text); }
+    td strong { color:var(--text); }
+    .axis { color:var(--accent); font-weight:650; min-width:170px; }
+    .tag-yes { color:var(--accent); font-weight:600; }
+    .tag-no, .tag-maybe { color:var(--text-muted); font-weight:600; }
+    .tag-maybe { border-bottom:1px dashed var(--text-muted); }
+    ul.clean { margin:8px 0 0; padding-left:18px; color:var(--text); }
+    ul.clean li { margin:8px 0; }
+    .kpi { display:flex; gap:14px; flex-wrap:wrap; margin:16px 0 4px; }
+    .kpi .box { background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); padding:12px 16px; min-width:220px; flex:1; }
+    .kpi .label { font-size:12px; color:var(--text-muted); display:block; margin-bottom:4px; }
     .kpi .val { font-size:15px; color:var(--text); font-weight:600; }
-    .screens { display:grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 14px; margin: 14px 0; }
-    figure.shot { margin:0; background:var(--bg2); border:1px solid var(--line); border-radius:10px; overflow:hidden; }
-    figure.shot a.imglink { display:block; background:#0c0d0c; aspect-ratio: 16/10; overflow:hidden; border-bottom:1px solid var(--line); }
-    figure.shot img { width:100%; height:100%; object-fit: cover; object-position: top left; display:block; filter: saturate(0.72) brightness(0.92); transition: filter .15s ease, transform .15s ease; }
-    figure.shot a.imglink:hover img { filter: saturate(0.95) brightness(1); transform: scale(1.01); }
-    figure.shot figcaption { padding: 10px 12px; font-size: 12px; color: var(--muted); line-height: 1.5; }
-    figure.shot figcaption strong { color: #d7dad5; display:block; font-size: 13px; margin-bottom: 2px; }
-    .src { font-size: 12px; color: var(--muted); margin-top: 10px; }
-    .src a { color: #8aabda; }
-    .tag-no { color: #e6b3a8; font-weight: 600; }
-    .tag-yes { color: #b9dbbf; font-weight: 600; }
-    .tag-maybe { color: #e8d3a0; font-weight: 600; }
-    table.refs { min-width: 760px; }
-    table.refs td:first-child { color: var(--accent); font-weight: 650; white-space: nowrap; font-variant-numeric: tabular-nums; }
-    table.refs td.url { word-break: break-word; }
-    table.refs tr:target td { background: #2a2416; }
-    a.ref { display:inline-block; font-size: 11px; font-weight: 650; padding: 0 6px; margin-left: 4px; border-radius: 999px; border: 1px solid var(--line); color: var(--accent); text-decoration: none; line-height: 18px; }
-    a.ref:hover { border-color: var(--accent); }
-    footer { margin-top: 40px; padding-top: 16px; border-top: 1px solid var(--line); color: var(--muted); font-size: 13px; }
-    @media (max-width: 980px) { .screens { grid-template-columns: repeat(2, minmax(0,1fr)); } .grid { grid-template-columns: 1fr; } }
-    @media (max-width: 700px) { main { padding: 28px 16px 64px; } .screens { grid-template-columns: 1fr; } h1 { font-size: 26px; } }
+    .screens { display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:14px; margin:14px 0; }
+    figure.shot { margin:0; background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); overflow:hidden; }
+    figure.shot a.imglink { display:block; background:var(--surface-soft); aspect-ratio:16/10; overflow:hidden; border-bottom:1px solid var(--border); }
+    figure.shot img { width:100%; height:100%; object-fit:contain; display:block; padding:6px; }
+    figure.shot figcaption { padding:10px 12px; font-size:12px; color:var(--text-muted); line-height:1.5; }
+    figure.shot figcaption strong { color:var(--text); display:block; font-size:13px; margin-bottom:2px; }
+    .src a { color:var(--accent); }
+    table.refs { min-width:760px; }
+    table.refs td:first-child { color:var(--accent); font-weight:650; white-space:nowrap; font-variant-numeric:tabular-nums; }
+    table.refs td.url { word-break:break-word; }
+    table.refs tr:target td { background:var(--accent-soft); }
+    a.ref { display:inline-block; font-size:11px; font-weight:650; padding:0 6px; margin-left:4px; border-radius:999px; border:1px solid var(--border); color:var(--accent); text-decoration:none; line-height:18px; }
+    a.ref:hover { border-color:var(--accent); }
+    footer { margin-top:40px; padding-top:16px; border-top:1px solid var(--border); color:var(--text-muted); font-size:13px; }
+    @media (max-width:980px) { .screens { grid-template-columns:repeat(2, minmax(0,1fr)); } .grid { grid-template-columns:1fr; } }
+    @media (max-width:700px) { .screens { grid-template-columns:1fr; } }
   </style>
 </head>
 <body data-root="../">
-  <main>
-    <p class="meta"><span class="pill">Research synthesis</span> &nbsp;Steps 03–06 · 5 Dec 2026 · desk research + public-page captures</p>
-    <h1>Electro Depo — research synthesis</h1>
-    <p class="lede">What the market does today, where it fails the people we serve, and which pattern fits the key task: <strong>submit a meter reading → know the amount due</strong>.</p>
+  <main class="page-main page-shell">
+    <p class="meta"><span class="pill" data-i18n="research.kicker">Research synthesis</span> &nbsp;Steps 03–06 · 5 Dec 2026 · desk research + public-page captures</p>
+    <h1 data-i18n="research.title">Electro Depo — research synthesis</h1>
+    <p class="lede" data-i18n-html="research.lede">What the market does today, where it fails the people we serve, and which pattern fits the key task: <strong>submit a meter reading → know the amount due</strong>.</p>
 
     <div class="note">
-      <strong>Provenance.</strong> Facts come from <span class="pill pub">public pages</span> (vendor sites, help docs, app stores, reviews), our own desk-research notes and two <span class="pill own">own account</span> captures.
-      Every capture in <code>research/screens/own/</code> was checked for personal data before publishing. Only fully redacted captures are shown (see <a href="#screens">Screens</a>).
-      Logged-in screens are marked <em>“Access restricted”</em>. Unverified items are marked <em>“data unverified”</em>. Sources: <a href="https://github.com/kazakov-anton/electricity-dashboard/blob/main/research/notes/03-competitors.md">03</a>, <a href="https://github.com/kazakov-anton/electricity-dashboard/blob/main/research/notes/04-matrix.md">04</a>, <a href="https://github.com/kazakov-anton/electricity-dashboard/blob/main/research/notes/05-benchmark.md">05</a>, <a href="https://github.com/kazakov-anton/electricity-dashboard/blob/main/research/notes/06-patterns.md">06</a>, <a href="https://github.com/kazakov-anton/electricity-dashboard/blob/main/research/research.md">synthesis (md)</a>.
+      <strong data-i18n="research.provenanceTitle">Provenance.</strong> <span data-i18n-html="research.provenance1">Facts come from <span class="pill pub">public pages</span> (vendor sites, help docs, app stores, reviews), our own desk-research notes and two <span class="pill own">own account</span> captures.</span>
+      <span data-i18n-html="research.provenance2">Every capture in <code>research/screens/own/</code> was checked for personal data before publishing. Only fully redacted captures are shown (see <a href="#screens">Screens</a>).</span>
+      <span data-i18n-html="research.provenance3">Logged-in screens are marked <em>“Access restricted”</em>. Unverified items are marked <em>“data unverified”</em>. Sources: <a href="https://github.com/kazakov-anton/electricity-dashboard/blob/main/research/notes/03-competitors.md">03</a>, <a href="https://github.com/kazakov-anton/electricity-dashboard/blob/main/research/notes/04-matrix.md">04</a>, <a href="https://github.com/kazakov-anton/electricity-dashboard/blob/main/research/notes/05-benchmark.md">05</a>, <a href="https://github.com/kazakov-anton/electricity-dashboard/blob/main/research/notes/06-patterns.md">06</a>, <a href="https://github.com/kazakov-anton/electricity-dashboard/blob/main/research/research.md">synthesis (md)</a>.</span>
     </div>
 
     <div class="kpi">
-      <div class="box"><span class="label">Key task (brief §1)</span><span class="val">Submit a reading → see it accepted → know what to pay.</span></div>
-      <div class="box"><span class="label">Audience priority (brief §2)</span><span class="val">Clarity and peace of mind — “Was my reading accepted?”</span></div>
-      <div class="box"><span class="label">Weakest market dimension</span><span class="val">Submission-to-acceptance status transparency.</span></div>
+      <div class="box"><span class="label" data-i18n="research.kpi1Label">Key task (brief §1)</span><span class="val" data-i18n="research.kpi1Val">Submit a reading → see it accepted → know what to pay.</span></div>
+      <div class="box"><span class="label" data-i18n="research.kpi2Label">Audience priority (brief §2)</span><span class="val" data-i18n="research.kpi2Val">Clarity and peace of mind — “Was my reading accepted?”</span></div>
+      <div class="box"><span class="label" data-i18n="research.kpi3Label">Weakest market dimension</span><span class="val" data-i18n="research.kpi3Val">Submission-to-acceptance status transparency.</span></div>
     </div>
     <!-- COMPETITORS -->
-    <h2 id="competitors">Competitors</h2>
-    <p class="meta">Five competitors from the Step 03 list (all three groups represented). Compared on the axes that matter for Electro Depo. <span class="pill pub">public evidence only</span></p>
+    <h2 id="competitors" data-i18n="research.competitorsTitle">Competitors</h2>
+    <p class="meta" data-i18n-html="research.competitorsMeta">Five competitors from the Step 03 list (all three groups represented). Compared on the axes that matter for Electro Depo. <span class="pill pub">public evidence only</span></p>
 
     <div class="table-wrap">
       <table>
@@ -151,10 +135,10 @@
         </tbody>
       </table>
     </div>
-    <p class="src">Full matrix with per-cell citations: <a href="https://github.com/kazakov-anton/electricity-dashboard/blob/main/research/notes/04-matrix.md">research/notes/04-matrix.md</a>. Caveat: desk research of public pages only; no logged-in screen seen; zähler. shots use its built-in example data and a local test reading.</p>
+    <p class="src" data-i18n-html="research.fullMatrixNote">Full matrix with per-cell citations: <a href="https://github.com/kazakov-anton/electricity-dashboard/blob/main/research/notes/04-matrix.md">research/notes/04-matrix.md</a>. Caveat: desk research of public pages only; no logged-in screen seen; zähler. shots use its built-in example data and a local test reading.</p>
 
-    <h3 id="ostrom">Added competitor: Ostrom (H6, HARD) <span class="pill pub">public</span></h3>
-    <p class="muted">Added 10 Dec 2026. Source: <a href="https://www.ostrom.de/en">ostrom.de/en</a> · <a href="https://www.ostrom.de/en/app">app page</a> · <a href="https://support.ostrom.de/en/articles/15070382-step-by-step-what-can-i-do-in-the-ostrom-app">help center</a> · <a href="https://apps.apple.com/in/app/ostrom-energy-smart-green/id1566216511">App Store</a> (public screenshots). Evidence: public website/help docs + public App Store mobile screenshots. No logged-in account tested.</p>
+    <h3 id="ostrom" data-i18n-html="research.ostromTitle">Added competitor: Ostrom (H6, HARD) <span class="pill pub">public</span></h3>
+    <p class="muted" data-i18n-html="research.ostromMeta">Added 10 Dec 2026. Source: <a href="https://www.ostrom.de/en">ostrom.de/en</a> · <a href="https://www.ostrom.de/en/app">app page</a> · <a href="https://support.ostrom.de/en/articles/15070382-step-by-step-what-can-i-do-in-the-ostrom-app">help center</a> · <a href="https://apps.apple.com/in/app/ostrom-energy-smart-green/id1566216511">App Store</a> (public screenshots). Evidence: public website/help docs + public App Store mobile screenshots. No logged-in account tested.</p>
     <div class="table-wrap">
       <table>
         <thead>
@@ -189,7 +173,7 @@
     </div>
 
     <div class="note">
-      <strong>Ostrom mobile-screen analysis (public App Store screenshots, EN).</strong> The public screenshots (Jul 2025 App Store set) present Ostrom as a mobile self-service energy account: (1) consumption/usage tracking with regular meter-reading updates; (2) billing management (adjust monthly deposit, view invoices/payments, change payment method); (3) smart-meter/dynamic tariff hourly consumption and pricing; (4) EV/solar/heat-pump smart-device controls; (5) CO₂ savings. For our key task, the relevant screens/flows are the <em>usage + “Add meter reading”</em> path and <em>deposit/invoice</em> management. The flow is simple, but the outcome is framed as keeping deposit aligned with usage — not as a supplier-accepted reading status plus a single “amount due by date”. <span class="muted">Sources: App Store listing description/screenshots; Ostrom help center.</span>
+      <strong data-i18n="research.ostromNoteTitle">Ostrom mobile-screen analysis (public App Store screenshots, EN).</strong> <span data-i18n-html="research.ostromNoteBody">The public screenshots (Jul 2025 App Store set) present Ostrom as a mobile self-service energy account: (1) consumption/usage tracking with regular meter-reading updates; (2) billing management (adjust monthly deposit, view invoices/payments, change payment method); (3) smart-meter/dynamic tariff hourly consumption and pricing; (4) EV/solar/heat-pump smart-device controls; (5) CO₂ savings. For our key task, the relevant screens/flows are the <em>usage + “Add meter reading”</em> path and <em>deposit/invoice</em> management. The flow is simple, but the outcome is framed as keeping deposit aligned with usage — not as a supplier-accepted reading status plus a single “amount due by date”. <span class="muted">Sources: App Store listing description/screenshots; Ostrom help center.</span></span>
     </div>
 
     <div class="screens" aria-label="Ostrom public mobile app screenshots">
@@ -221,20 +205,20 @@
 
     <div class="grid">
       <div class="card">
-        <h4><span class="n">P1</span>Common pattern: the form is small &amp; the same</h4>
-        <p>Meter + date + one whole number, same hints (“digits before the comma”, “higher than last”). Plausibility warns but lets you continue (Yello “unplausibel”, zähler. “einfach speichern”). The form isn’t the differentiator — the result is.</p>
+        <h4 data-i18n-html="research.pattern1Title"><span class="n">P1</span>Common pattern: the form is small &amp; the same</h4>
+        <p data-i18n="research.pattern1Body">Meter + date + one whole number, same hints (“digits before the comma”, “higher than last”). Plausibility warns but lets you continue (Yello “unplausibel”, zähler. “einfach speichern”). The form isn’t the differentiator — the result is.</p>
       </div>
       <div class="card">
-        <h4><span class="n">P2</span>Common pattern: reading → Abschlag verdict</h4>
-        <p>“Does your Abschlag still fit?” + a recommended amount to apply (Yello, zähler., Rabot). Forecast-and-adjust is the standard, not a confirmed bill.</p>
+        <h4 data-i18n-html="research.pattern2Title"><span class="n">P2</span>Common pattern: reading → Abschlag verdict</h4>
+        <p data-i18n="research.pattern2Body">“Does your Abschlag still fit?” + a recommended amount to apply (Yello, zähler., Rabot). Forecast-and-adjust is the standard, not a confirmed bill.</p>
       </div>
       <div class="card">
-        <h4><span class="n">P3</span>Common pattern: no clear supplier acceptance</h4>
-        <p>Nobody shows a clear “accepted by supplier” status. “Processing” for hours, “saved” clarified late, forwarding contradictory, or nothing sent. This is the open gap Electro Depo fills.</p>
+        <h4 data-i18n-html="research.pattern3Title"><span class="n">P3</span>Common pattern: no clear supplier acceptance</h4>
+        <p data-i18n="research.pattern3Body">Nobody shows a clear “accepted by supplier” status. “Processing” for hours, “saved” clarified late, forwarding contradictory, or nothing sent. This is the open gap Electro Depo fills.</p>
       </div>
     </div>
 
-    <h3>Points of differentiation (our opportunity)</h3>
+    <h3 data-i18n="research.diffTitle">Points of differentiation (our opportunity)</h3>
     <ul class="clean">
       <li><strong>Where the money sits.</strong> <span class="muted">Only zähler. puts the forecast € on the first screen (but no “by when” / no payment status). Supplier apps hide it behind a reading/tile; Wechselpilot shows only savings. → Electro Depo can answer “how much, by when, what status” on home.</span></li>
       <li><strong>Ostrom (added): EN/DE self-service, but deposit-centric.</strong> <span class="muted">Ostrom’s public mobile app (EN/DE) makes reading submission and deposit adjustment easy (<code>Home → Add meter reading</code>; adjust deposit; invoices). But the outcome is framed as “consumption vs. monthly deposit”, not an explicit supplier-accepted reading status or a single “amount due by date” answer. The no-app fallback form gives an email confirmation — useful, but still not an in-app acceptance lifecycle.</span></li>
@@ -242,11 +226,11 @@
       <li><strong>Who carries the reading to the supplier.</strong> <span class="muted">Suppliers own the channel; independents don’t deliver (zähler.) or are unclear (Wechselpilot). → Electro Depo combines “independent” with “delivered, with status” (direct for connected; ready-to-send confirmation for others).</span></li>
     </ul>
     <!-- BENCHMARK -->
-    <h2 id="benchmark">Benchmark</h2>
-    <p class="meta">Dimension: the market’s weakest point against what matters most (clarity and peace of mind). Cross-niche exemplars, scored on public evidence. <a href="https://github.com/kazakov-anton/electricity-dashboard/blob/main/research/notes/05-benchmark.md">Full benchmark (05)</a>.</p>
+    <h2 id="benchmark" data-i18n="research.benchmarkTitle">Benchmark</h2>
+    <p class="meta" data-i18n-html="research.benchmarkMeta">Dimension: the market’s weakest point against what matters most (clarity and peace of mind). Cross-niche exemplars, scored on public evidence. <a href="https://github.com/kazakov-anton/electricity-dashboard/blob/main/research/notes/05-benchmark.md">Full benchmark (05)</a>.</p>
 
     <div class="note">
-      <strong>Dimension: submission-to-acceptance status transparency.</strong> What the user is missing: after submitting a meter reading, there is no clear, persistent confirmation that the supplier received and accepted it, no honest timeline for what happens next, and no concrete fix when a reading is rejected. <span class="muted">(04 axis 4 + pattern #3.)</span>
+      <strong data-i18n="research.benchmarkNoteTitle">Dimension: submission-to-acceptance status transparency.</strong> <span data-i18n-html="research.benchmarkNoteBody">What the user is missing: after submitting a meter reading, there is no clear, persistent confirmation that the supplier received and accepted it, no honest timeline for what happens next, and no concrete fix when a reading is rejected. <span class="muted">(04 axis 4 + pattern #3.)</span></span>
     </div>
 
     <div class="table-wrap">
@@ -273,34 +257,34 @@
         </tbody>
       </table>
     </div>
-    <p class="src">Scores reflect cited public evidence (5 Dec 2026). Domino’s official tracker page is gated by locale/order flow, so its row uses Wikipedia’s documented feature summary and is scored conservatively (<em>data unverified</em> for live UI details).</p>
+    <p class="src" data-i18n-html="research.scoresNote">Scores reflect cited public evidence (5 Dec 2026). Domino’s official tracker page is gated by locale/order flow, so its row uses Wikipedia’s documented feature summary and is scored conservatively (<em>data unverified</em> for live UI details).</p>
 
-    <h3>Top 3 mechanisms for our MVP (and why)</h3>
+    <h3 data-i18n="research.top3Title">Top 3 mechanisms for our MVP (and why)</h3>
     <div class="grid">
       <div class="card">
-        <h4><span class="n">1</span>Named, persistent status lifecycle</h4>
-        <p>Show explicit stages per reading — e.g. <code>Saved → Sent to supplier → Accepted / Rejected — fix it</code> (connected) and <code>Saved → Confirmation ready → Marked as submitted by you</code> (non-connected) — on the result, in history, and on home. <br><span class="muted">Why: closes the #1 gap (no one shows supplier acceptance) and satisfies “Always confirm” (§5.1, §6.2). Modeled on Wise/DHL named stages.</span></p>
+        <h4 data-i18n-html="research.mech1Title"><span class="n">1</span>Named, persistent status lifecycle</h4>
+        <p data-i18n-html="research.mech1Body">Show explicit stages per reading — e.g. <code>Saved → Sent to supplier → Accepted / Rejected — fix it</code> (connected) and <code>Saved → Confirmation ready → Marked as submitted by you</code> (non-connected) — on the result, in history, and on home. <br><span class="muted">Why: closes the #1 gap (no one shows supplier acceptance) and satisfies “Always confirm” (§5.1, §6.2). Modeled on Wise/DHL named stages.</span></p>
       </div>
       <div class="card">
-        <h4><span class="n">2</span>Plain meaning + honest time expectation</h4>
-        <p>For every state: one calm line — what it means, what happens next, and when (e.g. “Sent to your supplier. Most suppliers confirm within 2 business days.”). <br><span class="muted">Why: removes the “processing for hours / when?” anxiety (Yello/YASNO). Borrows IRS plain 3-stage model + explicit timing; supports clarity and peace of mind (§2, §6.3–4).</span></p>
+        <h4 data-i18n-html="research.mech2Title"><span class="n">2</span>Plain meaning + honest time expectation</h4>
+        <p data-i18n-html="research.mech2Body">For every state: one calm line — what it means, what happens next, and when (e.g. “Sent to your supplier. Most suppliers confirm within 2 business days.”). <br><span class="muted">Why: removes the “processing for hours / when?” anxiety (Yello/YASNO). Borrows IRS plain 3-stage model + explicit timing; supports clarity and peace of mind (§2, §6.3–4).</span></p>
       </div>
       <div class="card">
-        <h4><span class="n">3</span>Rejection/fix path + proof artifact</h4>
-        <p>On rejection/flag show the specific reason and one concrete action (“Correct the reading” / “Send the confirmation”), no dead end. Keep a reference/confirmation (PDF/email for non-connected) as proof. <br><span class="muted">Why: makes the flow forgiving (§6.6) and completes the hybrid model (§5.1). Mirrors Wise recovery + receipt and DHL actionable meanings.</span></p>
+        <h4 data-i18n-html="research.mech3Title"><span class="n">3</span>Rejection/fix path + proof artifact</h4>
+        <p data-i18n-html="research.mech3Body">On rejection/flag show the specific reason and one concrete action (“Correct the reading” / “Send the confirmation”), no dead end. Keep a reference/confirmation (PDF/email for non-connected) as proof. <br><span class="muted">Why: makes the flow forgiving (§6.6) and completes the hybrid model (§5.1). Mirrors Wise recovery + receipt and DHL actionable meanings.</span></p>
       </div>
     </div>
 
-    <div class="note" style="border-left-color:#e08a7a;">
-      <strong>Would NOT work: a real-time, minute-by-minute progress tracker (fake live movement).</strong>
-      A meter reading isn’t fulfilled in minutes: connected suppliers may take hours/days to confirm, and non-connected suppliers may never confirm. Granular live steps we cannot observe would create false precision and anxiety — breaking “calm and trustworthy” (§7), honest “Always confirm” (§6.2), and no-dead-ends. <span class="muted">Honest named states with a time window beat animated progress.</span>
+    <div class="note note-warn">
+      <strong data-i18n="research.notWorkTitle">Would NOT work: a real-time, minute-by-minute progress tracker (fake live movement).</strong>
+      <span data-i18n-html="research.notWorkBody">A meter reading isn’t fulfilled in minutes: connected suppliers may take hours/days to confirm, and non-connected suppliers may never confirm. Granular live steps we cannot observe would create false precision and anxiety — breaking “calm and trustworthy” (§7), honest “Always confirm” (§6.2), and no-dead-ends. <span class="muted">Honest named states with a time window beat animated progress.</span></span>
     </div>
     <!-- PATTERNS -->
-    <h2 id="patterns">Patterns</h2>
-    <p class="meta">Five fundamentally different interaction models for the key task (not variations of one). <a href="https://github.com/kazakov-anton/electricity-dashboard/blob/main/research/notes/06-patterns.md">Full note (06)</a>.</p>
+    <h2 id="patterns" data-i18n="research.patternsTitle">Patterns</h2>
+    <p class="meta" data-i18n-html="research.patternsMeta">Five fundamentally different interaction models for the key task (not variations of one). <a href="https://github.com/kazakov-anton/electricity-dashboard/blob/main/research/notes/06-patterns.md">Full note (06)</a>.</p>
 
     <div class="note">
-      <strong>Key task:</strong> A returning residential customer submits a meter reading and immediately sees that it was accepted and how much they owe (or are forecast to owe). <span class="muted">(brief §1)</span>
+      <strong data-i18n="research.keyTaskTitle">Key task:</strong> <span data-i18n-html="research.keyTaskBody">A returning residential customer submits a meter reading and immediately sees that it was accepted and how much they owe (or are forecast to owe). <span class="muted">(brief §1)</span></span>
     </div>
 
     <div class="table-wrap">
@@ -356,22 +340,22 @@
 
     <div class="grid">
       <div class="card">
-        <h4><span class="n">✓</span>Best fit: A — inline home-card action</h4>
-        <p><strong>Why (3 reasons):</strong> (1) Delivers “one minute, one answer” on home — action, status and amount in one place (§6.1, §1/§9). (2) Makes “Always confirm” + “Explain every number” immediate and persistent (§6.2, §5.1, §6.3). (3) Fits real usage: 1–3 values, monthly, desktop-first, clarity-seeking audience (§2, §4, §8) — no wizard overhead.</p>
+        <h4 data-i18n-html="research.bestFitTitle"><span class="n">✓</span>Best fit: A — inline home-card action</h4>
+        <p data-i18n-html="research.bestFitBody"><strong>Why (3 reasons):</strong> (1) Delivers “one minute, one answer” on home — action, status and amount in one place (§6.1, §1/§9). (2) Makes “Always confirm” + “Explain every number” immediate and persistent (§6.2, §5.1, §6.3). (3) Fits real usage: 1–3 values, monthly, desktop-first, clarity-seeking audience (§2, §4, §8) — no wizard overhead.</p>
       </div>
       <div class="card">
-        <h4><span class="n">~</span>Secondary: C as an optional mode inside A</h4>
-        <p>Scan/OCR only as an input accelerator (mobile, at the meter, legible), with the recognized value always explicitly confirmed/corrected before submit. Manual entry remains primary on desktop MVP. <span class="muted">(§4, §5.4, §6.6, §8)</span></p>
+        <h4 data-i18n-html="research.secondaryTitle"><span class="n">~</span>Secondary: C as an optional mode inside A</h4>
+        <p data-i18n-html="research.secondaryBody">Scan/OCR only as an input accelerator (mobile, at the meter, legible), with the recognized value always explicitly confirmed/corrected before submit. Manual entry remains primary on desktop MVP. <span class="muted">(§4, §5.4, §6.6, §8)</span></p>
       </div>
       <div class="card">
-        <h4><span class="n">✕</span>Unsuitable as primary: D — conversational</h4>
-        <p>Hides the one answer off home, buries persistent status and explainable amount breakdown, slows a precise numeric routine below 60 s, and makes corrections/confirmations ambiguous. <span class="muted">At most a help layer — not the task surface.</span></p>
+        <h4 data-i18n-html="research.unsuitableTitle"><span class="n">✕</span>Unsuitable as primary: D — conversational</h4>
+        <p data-i18n-html="research.unsuitableBody">Hides the one answer off home, buries persistent status and explainable amount breakdown, slows a precise numeric routine below 60 s, and makes corrections/confirmations ambiguous. <span class="muted">At most a help layer — not the task surface.</span></p>
       </div>
     </div>
-    <p class="src">Note: Pattern E is not optional — it is the mandated non-connected completion branch of A (brief §5.1) and must use honest wording “submitted by you, not confirmed by the supplier” (05).</p>
+    <p class="src" data-i18n="research.patternENote">Note: Pattern E is not optional — it is the mandated non-connected completion branch of A (brief §5.1) and must use honest wording “submitted by you, not confirmed by the supplier” (05).</p>
     <!-- CONCLUSIONS -->
-    <h2 id="conclusions">Conclusions</h2>
-    <p class="meta">Each gap becomes a hypothesis to test, traced back to the sections above. <span class="muted">Unverified items are labeled.</span></p>
+    <h2 id="conclusions" data-i18n="research.conclusionsTitle">Conclusions</h2>
+    <p class="meta" data-i18n-html="research.conclusionsMeta">Each gap becomes a hypothesis to test, traced back to the sections above. <span class="muted">Unverified items are labeled.</span></p>
 
     <div class="table-wrap">
       <table>
@@ -417,7 +401,7 @@
       </table>
     </div>
 
-    <h3>Open / unverified (carried forward)</h3>
+    <h3 data-i18n="research.openTitle">Open / unverified (carried forward)</h3>
     <ul class="clean">
       <li><span class="muted">YASNO: “consumption shown before saving” and “reading source shown in history” — <strong>data unverified</strong> (source page HTTP 503 on re-check; 04 caveat).</span></li>
       <li><span class="muted">Domino’s Tracker live UI details — <strong>data unverified</strong> (locale/order-flow gated; secondary summary only).</span></li>
@@ -425,9 +409,9 @@
       <li><span class="muted">Only redacted own-account screenshots are shown (E.ON, Rabot dashboard). The Rabot meter-reading capture is not shown: it is not redacted.</span></li>
     </ul>
     <!-- SCREENS -->
-    <h2 id="screens">Screens</h2>
-    <h3>Public pages</h3>
-    <p class="meta"><span class="pill pub">Public</span> Captured with Playwright (1280 px desktop + 390 px mobile viewport) on 5–10 Dec 2026. Click a thumbnail to open the full capture. These are competitors’ public/marketing/help/demo pages — not logged-in personal accounts. Ostrom mobile app screens below are public Apple App Store screenshots (real app UI).</p>
+    <h2 id="screens" data-i18n="research.screensTitle">Screens</h2>
+    <h3 data-i18n="research.publicTitle">Public pages</h3>
+    <p class="meta" data-i18n-html="research.publicMeta"><span class="pill pub">Public</span> Captured with Playwright (1280 px desktop + 390 px mobile viewport) on 5–10 Dec 2026. Click a thumbnail to open the full capture. These are competitors’ public/marketing/help/demo pages — not logged-in personal accounts. Ostrom mobile app screens below are public Apple App Store screenshots (real app UI).</p>
 
     <div class="screens">
       <figure class="shot">
@@ -505,8 +489,8 @@
       </figure>
     </div>
 
-    <h3>Ostrom mobile app (public App Store screenshots)</h3>
-    <p class="meta"><span class="pill pub">Public</span> Real Ostrom iOS app screens from the public Apple App Store listing (EN). Downloaded from Apple CDN; see App Store source. These show the actual mobile app UI (not a marketing mock-up).</p>
+    <h3 data-i18n="research.ostromAppTitle">Ostrom mobile app (public App Store screenshots)</h3>
+    <p class="meta" data-i18n-html="research.ostromAppMeta"><span class="pill pub">Public</span> Real Ostrom iOS app screens from the public Apple App Store listing (EN). Downloaded from Apple CDN; see App Store source. These show the actual mobile app UI (not a marketing mock-up).</p>
 
     <div class="screens">
       <figure class="shot">
@@ -539,8 +523,8 @@
       </figure>
     </div>
 
-    <h3>Own-account captures</h3>
-    <p class="meta"><span class="pill own">Own account</span> Logged-in screens from our own supplier accounts, 5 Dec 2026. Name, address and all account identifiers are redacted (red boxes). Click a thumbnail to open the full capture.</p>
+    <h3 data-i18n="research.ownTitle">Own-account captures</h3>
+    <p class="meta" data-i18n-html="research.ownMeta"><span class="pill own">Own account</span> Logged-in screens from our own supplier accounts, 5 Dec 2026. Name, address and all account identifiers are redacted (red boxes). Click a thumbnail to open the full capture.</p>
 
     <div class="screens">
       <figure class="shot">
@@ -554,11 +538,11 @@
     </div>
 
     <!-- RESOURCES -->
-    <h2 id="resources">Resources</h2>
-    <p class="meta">Every source behind the research, with a code. A screen caption links to its code; the code row links to the page and to the capture. Sources come from notes <a href="https://github.com/kazakov-anton/electricity-dashboard/blob/main/research/notes/03-competitors.md">03</a>, <a href="https://github.com/kazakov-anton/electricity-dashboard/blob/main/research/notes/04-matrix.md">04</a> and <a href="https://github.com/kazakov-anton/electricity-dashboard/blob/main/research/notes/05-benchmark.md">05</a>.</p>
+    <h2 id="resources" data-i18n="research.resourcesTitle">Resources</h2>
+    <p class="meta" data-i18n-html="research.resourcesMeta">Every source behind the research, with a code. A screen caption links to its code; the code row links to the page and to the capture. Sources come from notes <a href="https://github.com/kazakov-anton/electricity-dashboard/blob/main/research/notes/03-competitors.md">03</a>, <a href="https://github.com/kazakov-anton/electricity-dashboard/blob/main/research/notes/04-matrix.md">04</a> and <a href="https://github.com/kazakov-anton/electricity-dashboard/blob/main/research/notes/05-benchmark.md">05</a>.</p>
 
-    <h3>Captured screens</h3>
-    <p class="meta">One row per screenshot shown in <a href="#screens">Screens</a>.</p>
+    <h3 data-i18n="research.capturedTitle">Captured screens</h3>
+    <p class="meta" data-i18n-html="research.capturedMeta">One row per screenshot shown in <a href="#screens">Screens</a>.</p>
     <div class="table-wrap"><table class="refs">
       <thead><tr><th>Code</th><th>What</th><th>Link</th><th>Screen</th></tr></thead>
       <tbody>
@@ -584,8 +568,8 @@
       </tbody>
     </table></div>
 
-    <h3>Supporting sources</h3>
-    <p class="meta">Pages we read but did not capture. “Page text” means the facts come from the text only.</p>
+    <h3 data-i18n="research.supportingTitle">Supporting sources</h3>
+    <p class="meta" data-i18n="research.supportingMeta">Pages we read but did not capture. “Page text” means the facts come from the text only.</p>
     <div class="table-wrap"><table class="refs">
       <thead><tr><th>Code</th><th>What</th><th>Link</th><th>Screen</th></tr></thead>
       <tbody>
@@ -644,10 +628,12 @@
     </table></div>
 
     <footer>
-      <p>Electro Depo · research synthesis (03–06). Full narrative: <a href="https://github.com/kazakov-anton/electricity-dashboard/blob/main/research/research.md">research.md</a>. Brief: <a href="https://github.com/kazakov-anton/electricity-dashboard/blob/main/CLAUDE.md">CLAUDE.md</a>.</p>
+      <p data-i18n-html="research.footer">Electro Depo · research synthesis (03–06). Full narrative: <a href="https://github.com/kazakov-anton/electricity-dashboard/blob/main/research/research.md">research.md</a>. Brief: <a href="https://github.com/kazakov-anton/electricity-dashboard/blob/main/CLAUDE.md">CLAUDE.md</a>.</p>
     </footer>
   </main>
 
+  <script src="../assets/i18n-data.js"></script>
+  <script src="../assets/i18n.js"></script>
   <script src="../_nav/tree.js"></script>
   <script src="../_nav/nav.js"></script>
 </body>
