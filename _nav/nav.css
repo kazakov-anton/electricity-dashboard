@@ -1,12 +1,12 @@
 /*
  * Repository navigator — neutral tooling styles, not part of the product UI.
  *
- * One fixed dark palette everywhere: the sidebar does not follow the page
- * theme or the OS color scheme, so every page gets the same navigator.
- * Page links, nested links and section links share one row geometry, and the
- * current page (.is-current) and active section (.is-active) share one
- * highlight. Nodes with children get a disclosure button with a rotating
- * chevron; collapsed child lists are hidden.
+ * The sidebar follows the site light/dark theme. Theme is set by
+ * document.documentElement[data-theme] and mirrored to the host as
+ * #ednav-host[data-theme]. Page links, nested links and section links share
+ * one row geometry, and the current page (.is-current) and active section
+ * (.is-active) share one highlight. Nodes with children get a disclosure
+ * button with a rotating chevron; collapsed child lists are hidden.
  *
  * This file is loaded twice:
  *   1. by the page (only the "Page level" block below): it reserves the
@@ -51,13 +51,38 @@ html.has-ednav [id] {
 
   --ednav-width: 232px;
   --ednav-mobile-height: 46px;
+  --ednav-bg: #f6f8f5;
+  --ednav-border: #d7ddd4;
+  --ednav-text: #2a3029;
+  --ednav-muted: #5d665c;
+  --ednav-hover: #ecefed;
+  --ednav-current-bg: #e7f1ec;
+  --ednav-current-text: #1f4f3a;
+  --ednav-accent: #2a6f50;
+}
+
+:host([data-theme="dark"]) {
   --ednav-bg: #151714;
   --ednav-border: #2e332d;
   --ednav-text: #c9cdc6;
-  --ednav-muted: #8b9088;
+  --ednav-muted: #9aa19a;
   --ednav-hover: #1f221e;
-  --ednav-current-bg: #262a25;
-  --ednav-current-text: #f1f2ee;
+  --ednav-current-bg: #1f2d26;
+  --ednav-current-text: #dff0e7;
+  --ednav-accent: #7dc89f;
+}
+
+@media (prefers-color-scheme: dark) {
+  :host(:not([data-theme="light"])) {
+    --ednav-bg: #151714;
+    --ednav-border: #2e332d;
+    --ednav-text: #c9cdc6;
+    --ednav-muted: #9aa19a;
+    --ednav-hover: #1f221e;
+    --ednav-current-bg: #1f2d26;
+    --ednav-current-text: #dff0e7;
+    --ednav-accent: #7dc89f;
+  }
 }
 
 .ednav {
@@ -76,7 +101,7 @@ html.has-ednav [id] {
   letter-spacing: normal;
   text-align: left;
   color: var(--ednav-text);
-  color-scheme: dark;
+  color-scheme: light dark;
   z-index: 1000;
 }
 .ednav,
@@ -86,16 +111,57 @@ html.has-ednav [id] {
 
 .ednav__head {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   justify-content: space-between;
+  gap: 10px;
   padding: 0 8px 10px;
 }
+.ednav__head-main {
+  min-width: 0;
+}
 .ednav__label {
+  display: block;
   font-size: 11px;
   font-weight: 600;
   letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--ednav-muted);
+}
+.ednav__utilities {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 8px;
+  flex-wrap: wrap;
+}
+.ednav__util-btn {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: var(--ednav-muted);
+  font: inherit;
+  font-size: 12px;
+  line-height: 1.2;
+  padding: 2px 0;
+  margin: 0;
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.ednav__util-btn:hover {
+  color: var(--ednav-accent);
+}
+.ednav__util-btn:focus-visible,
+.ednav__toggle:focus-visible,
+.ednav__link:focus-visible,
+.ednav__disclosure:focus-visible {
+  outline: 2px solid var(--ednav-accent);
+  outline-offset: 1px;
+}
+.ednav__util-sep {
+  color: var(--ednav-muted);
+  font-size: 12px;
+  line-height: 1;
 }
 .ednav__toggle { display: none; }
 
@@ -132,10 +198,6 @@ html.has-ednav [id] {
   overflow-wrap: anywhere;
 }
 .ednav__link:hover { background: var(--ednav-hover); }
-.ednav__link:focus-visible {
-  outline: 2px solid var(--ednav-muted);
-  outline-offset: 1px;
-}
 
 /* Current page and active section share one highlight. */
 .ednav__link.is-current,
@@ -169,10 +231,6 @@ html.has-ednav [id] {
   background: var(--ednav-hover);
   color: var(--ednav-text);
 }
-.ednav__disclosure:focus-visible {
-  outline: 2px solid var(--ednav-muted);
-  outline-offset: 1px;
-}
 .ednav__chevron { display: block; }
 .ednav__disclosure[aria-expanded="true"] .ednav__chevron {
   transform: rotate(90deg);
@@ -204,7 +262,9 @@ html.has-ednav [id] {
   .ednav__head {
     height: 100%;
     padding: 0 6px;
+    align-items: center;
   }
+  .ednav__utilities { display: none; }
   .ednav__toggle {
     display: inline-block;
     font: inherit;
@@ -215,9 +275,8 @@ html.has-ednav [id] {
     padding: 4px 10px;
     cursor: pointer;
   }
-  .ednav__toggle:focus-visible {
-    outline: 2px solid var(--ednav-muted);
-    outline-offset: 1px;
+  .ednav__toggle:hover {
+    background: var(--ednav-hover);
   }
   .ednav > .ednav__list { display: none; padding: 8px 0 10px; }
   .ednav.is-open {
@@ -227,7 +286,13 @@ html.has-ednav [id] {
   }
   .ednav.is-open > .ednav__list { display: block; }
   .ednav.is-open .ednav__head {
-    height: calc(var(--ednav-mobile-height) - 1px);
+    height: auto;
+    min-height: calc(var(--ednav-mobile-height) - 1px);
+    padding: 8px 6px;
+    align-items: flex-start;
+  }
+  .ednav.is-open .ednav__utilities {
+    display: flex;
   }
 
   html.has-ednav [id] {
