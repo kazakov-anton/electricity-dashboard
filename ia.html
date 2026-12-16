@@ -33,8 +33,8 @@
     .flow-legend > span { display:inline-flex; align-items:center; gap:7px; }
     .flow-legend .sw { width:13px; height:13px; border-radius:3px; border:1px solid var(--border); flex:none; background:var(--surface-soft); }
     .flow-legend .sw-happy { background:var(--accent-soft); border-color:var(--accent); border-style:solid; }
-    .flow-legend .sw-err { border-style:dashed; }
-    .flow-legend .sw-retry { background:none; border:0; border-top:2px dashed var(--text-muted); height:0; border-radius:0; }
+    .flow-legend .sw-err { }
+    .flow-legend .sw-retry { background:none; border:0; border-top:2px solid var(--text-muted); height:0; border-radius:0; }
     .legend-hint { opacity:.8; }
     .table-wrap { overflow-x:auto; margin:14px 0 10px; border:1px solid var(--border); border-radius:var(--radius); }
     table { width:100%; border-collapse:collapse; font-size:13px; line-height:1.55; min-width:860px; }
@@ -173,7 +173,7 @@
         <path class="edge happy" data-from="H" data-to="ST" d="M 392 116 L 444 116" fill="none" stroke="var(--accent)" stroke-width="1.7" stroke-opacity="1" marker-end="url(#flow-j2-arrow-ok)"/>
         <path class="edge happy" data-from="ST" data-to="R" d="M 548 116 L 616 116" fill="none" stroke="var(--accent)" stroke-width="1.7" stroke-opacity="1" marker-end="url(#flow-j2-arrow-ok)"/>
         <path class="edge alt" data-from="ST" data-to="W" d="M 496 160 L 496 232" fill="none" stroke="var(--text-muted)" stroke-width="1.25" stroke-opacity=".85" marker-end="url(#flow-j2-arrow)"/>
-        <path class="edge error" stroke-dasharray="5 4" data-from="W" data-to="J" d="M 496 288 L 496 376" fill="none" stroke="var(--text-muted)" stroke-width="1.25" stroke-opacity="1" marker-end="url(#flow-j2-arrow-warn)"/>
+        <path class="edge error" data-from="W" data-to="J" d="M 496 288 L 496 376" fill="none" stroke="var(--text-muted)" stroke-width="1.25" stroke-opacity="1" marker-end="url(#flow-j2-arrow-warn)"/>
         </g>
         <g class="edge-labels">
         <g class="edge-label happy" data-from="ST" data-to="R"><rect x="567.0" y="94.0" width="30" height="14" rx="3" fill="var(--surface)"/><text data-i18n="ia.yes" x="582.0" y="104.2" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5" letter-spacing=".2" fill="var(--accent)" fill-opacity="1">YES</text></g>
@@ -211,7 +211,7 @@
         </g>
         <g class="node rect is-error" data-node="J" tabindex="0" role="button" aria-label="Continue in J3 — rejected or no answer" data-i18n-attrs="aria-label:ia.j2n_j_aria">
         <rect x="416" y="376" width="160" height="56" rx="6" fill="var(--surface)"/>
-        <rect x="416" y="376" width="160" height="56" rx="6" fill="var(--surface-soft)" stroke="var(--text-muted)" stroke-width="1.3" stroke-dasharray="5 4"/>
+        <rect x="416" y="376" width="160" height="56" rx="6" fill="var(--surface-soft)" stroke="var(--text-muted)" stroke-width="1.3"/>
         <text data-i18n="ia.j2.j1" x="496" y="398" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12.5" font-weight="600" fill="var(--text-muted)">Continue in J3</text>
         <text data-i18n="ia.j2.j2" x="496" y="417" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5" fill="var(--text-muted)">rejected or no answer</text>
         </g>
@@ -241,11 +241,11 @@
         <path class="edge happy" data-from="H" data-to="P" d="M 352 116 L 372 116" fill="none" stroke="var(--accent)" stroke-width="1.7" stroke-opacity="1" marker-end="url(#flow-j0-arrow-ok)"/>
         <path class="edge happy" data-from="P" data-to="K" d="M 476 116 L 532 116" fill="none" stroke="var(--accent)" stroke-width="1.7" stroke-opacity="1" marker-end="url(#flow-j0-arrow-ok)"/>
         <path class="edge happy" data-from="K" data-to="SENT" d="M 636 116 L 680 116" fill="none" stroke="var(--accent)" stroke-width="1.7" stroke-opacity="1" marker-end="url(#flow-j0-arrow-ok)"/>
-        <path class="edge error" stroke-dasharray="5 4" data-from="P" data-to="W" d="M 424 160 L 424 232" fill="none" stroke="var(--text-muted)" stroke-width="1.25" stroke-opacity="1" marker-end="url(#flow-j0-arrow-warn)"/>
-        <path class="edge retry" data-from="W" data-to="H" d="M 352 260 L 288.0 260.0 Q 280 260 280.0 252.0 L 280 144" fill="none" stroke="var(--text-muted)" stroke-width="1.25" stroke-opacity=".9" stroke-dasharray="5 4" marker-end="url(#flow-j0-arrow)"/>
+        <path class="edge error" data-from="P" data-to="W" d="M 424 160 L 424 232" fill="none" stroke="var(--text-muted)" stroke-width="1.25" stroke-opacity="1" marker-end="url(#flow-j0-arrow-warn)"/>
+        <path class="edge retry" data-from="W" data-to="H" d="M 352 260 L 288.0 260.0 Q 280 260 280.0 252.0 L 280 144" fill="none" stroke="var(--text-muted)" stroke-width="1.25" stroke-opacity=".9" marker-end="url(#flow-j0-arrow)"/>
         <path class="edge alt" data-from="K" data-to="C" d="M 584 160 L 584 232" fill="none" stroke="var(--text-muted)" stroke-width="1.25" stroke-opacity=".85" marker-end="url(#flow-j0-arrow)"/>
         <path class="edge happy" data-from="SENT" data-to="OK" d="M 752 144 L 752 228" fill="none" stroke="var(--accent)" stroke-width="1.7" stroke-opacity="1" marker-end="url(#flow-j0-arrow-ok)"/>
-        <path class="edge error" stroke-dasharray="5 4" data-from="SENT" data-to="J" d="M 824 116 L 848.0 116.0 Q 856 116 856.0 124.0 L 856.0 396.0 Q 856 404 848.0 404.0 L 824 404" fill="none" stroke="var(--text-muted)" stroke-width="1.25" stroke-opacity="1" marker-end="url(#flow-j0-arrow-warn)"/>
+        <path class="edge error" data-from="SENT" data-to="J" d="M 824 116 L 848.0 116.0 Q 856 116 856.0 124.0 L 856.0 396.0 Q 856 404 848.0 404.0 L 824 404" fill="none" stroke="var(--text-muted)" stroke-width="1.25" stroke-opacity="1" marker-end="url(#flow-j0-arrow-warn)"/>
         <path class="edge alt" data-from="C" data-to="OK" d="M 584 288 L 584.0 336.0 Q 584 344 592.0 344.0 L 744.0 344.0 Q 752 344 752.0 336.0 L 752 288" fill="none" stroke="var(--text-muted)" stroke-width="1.25" stroke-opacity=".85" marker-end="url(#flow-j0-arrow)"/>
         </g>
         <g class="edge-labels">
@@ -277,7 +277,7 @@
         </g>
         <g class="node rect is-error" data-node="W" tabindex="0" role="button" aria-label="Needs your check — fix or confirm" data-i18n-attrs="aria-label:ia.j0n_w_aria">
         <rect x="352" y="232" width="144" height="56" rx="6" fill="var(--surface)"/>
-        <rect x="352" y="232" width="144" height="56" rx="6" fill="var(--surface-soft)" stroke="var(--text-muted)" stroke-width="1.3" stroke-dasharray="5 4"/>
+        <rect x="352" y="232" width="144" height="56" rx="6" fill="var(--surface-soft)" stroke="var(--text-muted)" stroke-width="1.3"/>
         <text data-i18n="ia.j0.w1" x="424" y="254" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12.5" font-weight="600" fill="var(--text-muted)">Needs your check</text>
         <text data-i18n="ia.j0.w2" x="424" y="273" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5" fill="var(--text-muted)">fix or confirm</text>
         </g>
@@ -305,7 +305,7 @@
         </g>
         <g class="node rect is-error" data-node="J" tabindex="0" role="button" aria-label="Rejected or late — continue in J2 or J3" data-i18n-attrs="aria-label:ia.j0n_j_aria">
         <rect x="680" y="376" width="144" height="56" rx="6" fill="var(--surface)"/>
-        <rect x="680" y="376" width="144" height="56" rx="6" fill="var(--surface-soft)" stroke="var(--text-muted)" stroke-width="1.3" stroke-dasharray="5 4"/>
+        <rect x="680" y="376" width="144" height="56" rx="6" fill="var(--surface-soft)" stroke="var(--text-muted)" stroke-width="1.3"/>
         <text data-i18n="ia.j0.j1" x="752" y="398" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12.5" font-weight="600" fill="var(--text-muted)">Rejected or late</text>
         <text data-i18n="ia.j0.j2" x="752" y="417" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5" fill="var(--text-muted)">continue in J2 or J3</text>
         </g>
@@ -374,7 +374,7 @@
         </g>
         <g class="node rect is-error" data-node="N" tabindex="0" role="button" aria-label="No reason given — send proof to supplier" data-i18n-attrs="aria-label:ia.j3n_n_aria">
         <rect x="544" y="232" width="144" height="56" rx="6" fill="var(--surface)"/>
-        <rect x="544" y="232" width="144" height="56" rx="6" fill="var(--surface-soft)" stroke="var(--text-muted)" stroke-width="1.3" stroke-dasharray="5 4"/>
+        <rect x="544" y="232" width="144" height="56" rx="6" fill="var(--surface-soft)" stroke="var(--text-muted)" stroke-width="1.3"/>
         <text data-i18n="ia.j3.n1" x="616" y="254" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12.5" font-weight="600" fill="var(--text-muted)">No reason given</text>
         <text data-i18n="ia.j3.n2" x="616" y="273" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5" fill="var(--text-muted)">send proof to supplier</text>
         </g>
