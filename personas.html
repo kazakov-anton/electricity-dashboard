@@ -42,18 +42,26 @@
     .tree { border-left: 1px solid var(--border); margin: 6px 0 0 18px; padding-left: 18px; }
     .job { margin: 10px 0; }
     .job.hyp { border-top-style: solid; border-top-color: var(--text-muted); }
-    .table-wrap { overflow-x: auto; margin: 14px 0 10px; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
-    table { width: 100%; border-collapse: collapse; font-size: 13px; line-height: 1.55; min-width: 1000px; }
-    th, td { padding: 10px 12px 10px 0; vertical-align: top; border-bottom: 1px solid var(--border); text-align: left; }
-    thead th { font-size: 12px; color: var(--text-muted); font-weight: 600; text-transform: uppercase; }
-    tbody tr:last-child td { border-bottom: 0; }
-    .job-cell { min-width: 190px; }
-    .score { display: inline-block; min-width: 24px; text-align: center; font-weight: 700;
-      font-variant-numeric: tabular-nums; padding: 0 6px; }
-    .s2, .s1 { color: var(--text-muted); }
+    .table-wrap { overflow-x: auto; margin: 14px 0 10px; border: 1px solid var(--border); border-radius: 4px; background: var(--surface); }
+    table.matrix { width: 100%; border-collapse: collapse; font-size: 13px; line-height: 1.55; min-width: 980px; table-layout: fixed; }
+    .matrix th, .matrix td { padding: 10px 12px; vertical-align: top; border-bottom: 1px solid var(--border); border-right: 1px solid var(--border); text-align: left; }
+    .matrix th:last-child, .matrix td:last-child { border-right: 0; }
+    .matrix thead th { font-size: 11px; color: var(--text-muted); font-weight: 700; text-transform: uppercase; letter-spacing: .04em; background: var(--surface-soft); border-bottom: 1px solid var(--border); position: sticky; top: 0; }
+    .matrix thead th.primary { color: var(--accent); }
+    .matrix tbody tr:last-child td { border-bottom: 0; }
+    .matrix tbody tr:hover td { background: rgba(125, 200, 159, 0.04); }
+    .matrix .col-job { width: 18%; }
+    .matrix .col-persona { width: 14%; }
+    .matrix .col-function { width: 22%; }
+    .matrix .col-competitors { width: 18%; }
+    .job-cell strong { color: var(--accent); }
+    .score { display: inline-block; min-width: 22px; text-align: center; font-weight: 700;
+      font-variant-numeric: tabular-nums; padding: 1px 6px; margin-right: 6px; border: 1px solid var(--border); color: var(--text); background: var(--surface-soft); }
+    .score.s3 { border-color: var(--accent); color: var(--accent); }
+    .score.s2, .score.s1 { color: var(--text-muted); }
     .yes { color: var(--text); font-weight: 600; }
     .partly, .no { color: var(--text-muted); }
-    .hyp-row td { color: var(--text-muted); }
+    .hyp-row td { color: var(--text-muted); background: rgba(255,255,255,0.015); }
     .core .card .n { margin-right: 6px; }
     ul.clean { margin: 8px 0 0; padding-left: 18px; }
     footer { margin-top: 28px; padding-top: 16px; border-top: 1px solid var(--border); font-size: 13px; color: var(--text-muted); }
@@ -257,7 +265,15 @@
     <h2 id="matrix" data-i18n="personas.sectionMatrixTitle">JTBD matrix</h2>
     <p class="lede" data-i18n-html="personas.matrixLegend">Importance per persona: <span class="score s3">3</span> reviews show harm when the job fails · <span class="score s2">2</span> company view only · <span class="score s1">1</span> a small part of the routine · <span class="m m-q">[?]</span> no source. No averages.</p>
     <div class="table-wrap">
-      <table>
+      <table class="matrix">
+        <colgroup>
+          <col class="col-job">
+          <col class="col-persona">
+          <col class="col-persona">
+          <col class="col-persona">
+          <col class="col-function">
+          <col class="col-competitors">
+        </colgroup>
         <thead>
           <tr>
             <th data-i18n="personas.tableJob">Job</th>
