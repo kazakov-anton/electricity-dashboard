@@ -9,7 +9,7 @@
  * (body margin / top padding, scrollbar gutter) before this script runs.
  *
  * Behaviour:
- * - Follows the site light/dark theme (data-theme on <html> + host).
+ * - Dark theme only (site tokens are dark; nav follows them).
  * - Any node with children is a collapsible branch: the row is the link
  *   (it navigates to node.path) plus a separate disclosure button that only
  *   expands/collapses. Works at any depth.
@@ -19,7 +19,7 @@
  * - The current page and the section in view (scroll spy) share one highlight.
  * - The sidebar's own scroll position survives page navigation
  *   (sessionStorage, saved on pagehide/click, restored right after mounting).
- * - EN/UA and theme toggles live in the nav head and are available on mobile.
+ * - EN/UA toggle lives in the nav head and is available on mobile.
  *
  * Usage on every page (adjust data-root to the page's depth):
  *   <head> … <link rel="stylesheet" href="./_nav/nav.css"> </head>
@@ -75,25 +75,7 @@
     } catch (e) {}
   }
 
-  var THEME_KEY = "ednav:theme";
   var LANG_KEY = "ednav:lang";
-
-  function readTheme() {
-    try {
-      var t = localStorage.getItem(THEME_KEY);
-      if (t === "dark" || t === "light") return t;
-    } catch (e) {}
-    try {
-      if (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) {
-        return "dark";
-      }
-    } catch (e2) {}
-    return "light";
-  }
-
-  function saveTheme(theme) {
-    try { localStorage.setItem(THEME_KEY, theme); } catch (e) {}
-  }
 
   function readLang() {
     try {
@@ -115,10 +97,6 @@
       closeMenu: "Close menu",
       collapse: "Collapse",
       expand: "Expand",
-      themeToLight: "Switch to light theme",
-      themeToDark: "Switch to dark theme",
-      themeLight: "Light",
-      themeDark: "Dark",
       langToUk: "Switch to Ukrainian",
       langToEn: "Switch to English",
       langLabel: "Language"
@@ -130,10 +108,6 @@
       closeMenu: "Закрити меню",
       collapse: "Згорнути",
       expand: "Розгорнути",
-      themeToLight: "Увімкнути світлу тему",
-      themeToDark: "Увімкнути темну тему",
-      themeLight: "Світла",
-      themeDark: "Темна",
       langToUk: "Перемкнути на українську",
       langToEn: "Перемкнути на англійську",
       langLabel: "Мова"
@@ -171,14 +145,6 @@
     return null;
   }
 
-  function applyTheme(theme, host) {
-    var t = theme === "dark" ? "dark" : "light";
-    document.documentElement.setAttribute("data-theme", t);
-    document.documentElement.style.colorScheme = t;
-    if (host) host.setAttribute("data-theme", t);
-    return t;
-  }
-
   function mount() {
     if (mounted || document.getElementById("ednav-host")) return;
     mounted = true;
@@ -190,7 +156,6 @@
     var here = normalize(location.href);
     var sectionLinks = [];
     var lang = readLang();
-    var theme = readTheme();
 
     function pointsHere(node) {
       if (normalize(root + node.path) === here) return true;
@@ -303,18 +268,7 @@
     langBtn.type = "button";
     langBtn.className = "ednav__util-btn";
 
-    var sep = document.createElement("span");
-    sep.className = "ednav__util-sep";
-    sep.setAttribute("aria-hidden", "true");
-    sep.textContent = "/";
-
-    var themeBtn = document.createElement("button");
-    themeBtn.type = "button";
-    themeBtn.className = "ednav__util-btn";
-
     utilities.appendChild(langBtn);
-    utilities.appendChild(sep);
-    utilities.appendChild(themeBtn);
     headMain.appendChild(utilities);
 
     var toggle = document.createElement("button");
@@ -340,11 +294,6 @@
       langBtn.textContent = lang === "en" ? "UA" : "EN";
       langBtn.setAttribute("aria-label", lang === "en" ? ui.langToUk : ui.langToEn);
       langBtn.title = lang === "en" ? ui.langToUk : ui.langToEn;
-
-      var nextTheme = theme === "dark" ? "light" : "dark";
-      themeBtn.textContent = nextTheme === "dark" ? ui.themeDark : ui.themeLight;
-      themeBtn.setAttribute("aria-label", nextTheme === "dark" ? ui.themeToDark : ui.themeToLight);
-      themeBtn.title = nextTheme === "dark" ? ui.themeToDark : ui.themeToLight;
 
       for (var i = 0; i < linkNodes.length; i++) {
         var item = linkNodes[i];
@@ -372,13 +321,6 @@
       } else {
         document.documentElement.setAttribute("lang", lang === "uk" ? "uk" : "en");
       }
-      refreshTexts();
-    });
-
-    themeBtn.addEventListener("click", function () {
-      theme = theme === "dark" ? "light" : "dark";
-      saveTheme(theme);
-      applyTheme(theme, host);
       refreshTexts();
     });
 
@@ -446,7 +388,6 @@
     document.body.insertBefore(host, document.body.firstChild);
     document.documentElement.classList.add("has-ednav");
 
-    applyTheme(theme, host);
     refreshTexts();
 
     if (window.__edI18n && typeof window.__edI18n.apply === "function") {
