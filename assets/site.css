@@ -1,25 +1,9 @@
 /*
  * Shared site styles for Electro Depo research pages.
- * Semantic tokens only (light default, dark override).
- * Accent is one green used for links, focus, active controls, and happy paths.
+ * Dark theme only. Accent is one green used for links, focus, active
+ * controls, and happy paths.
  */
 :root {
-  --bg: #f7f8f6;
-  --surface: #ffffff;
-  --surface-soft: #f1f4f0;
-  --border: #d6dcd4;
-  --text: #1d221c;
-  --text-muted: #596258;
-  --accent: #2a6f50;
-  --accent-soft: #e7f1ec;
-  --accent-contrast: #ffffff;
-  --radius: 6px;
-  --content-width: 1180px;
-  --reading-width: 72ch;
-  --shadow: none;
-}
-
-:root[data-theme="dark"] {
   --bg: #141714;
   --surface: #1b1f1b;
   --surface-soft: #202521;
@@ -29,23 +13,15 @@
   --accent: #7dc89f;
   --accent-soft: #1f2d26;
   --accent-contrast: #102018;
+  --radius: 6px;
+  --content-width: 1180px;
+  --reading-width: 72ch;
+  --shadow: none;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --bg: #141714;
-    --surface: #1b1f1b;
-    --surface-soft: #202521;
-    --border: #343b34;
-    --text: #e7e9e5;
-    --text-muted: #a8afa6;
-    --accent: #7dc89f;
-    --accent-soft: #1f2d26;
-    --accent-contrast: #102018;
-  }
-}
-
+/* Dark theme only */
 html {
+  color-scheme: dark;
   background: var(--bg);
   color: var(--text);
 }
@@ -541,10 +517,10 @@ figure {
 .legend-swatch.is-happy {
   background: var(--accent-soft);
   border-color: var(--accent);
-}
+ }
 .legend-swatch.is-error {
   background: transparent;
-  border: 1px dashed var(--text-muted);
+  border: 1px solid var(--text-muted);
 }
 .legend-swatch.is-end {
   background: var(--surface-soft);
@@ -628,8 +604,8 @@ figure {
 .flowchart .lane-line {
   stroke: var(--border);
   stroke-width: 1;
-  stroke-dasharray: 5 5;
-}
+ }
+
 .flowchart .lane-label {
   font-size: 10px;
   fill: var(--text-muted);
@@ -648,7 +624,6 @@ figure {
 .flowchart .node.is-error .node-shape {
   fill: var(--surface);
   stroke: var(--text-muted);
-  stroke-dasharray: 5 4;
   stroke-width: 1.4;
 }
 .flowchart .node.is-end .node-shape {

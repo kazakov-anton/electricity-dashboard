@@ -1,12 +1,10 @@
 /*
  * Repository navigator — neutral tooling styles, not part of the product UI.
  *
- * The sidebar follows the site light/dark theme. Theme is set by
- * document.documentElement[data-theme] and mirrored to the host as
- * #ednav-host[data-theme]. Page links, nested links and section links share
- * one row geometry, and the current page (.is-current) and active section
- * (.is-active) share one highlight. Nodes with children get a disclosure
- * button with a rotating chevron; collapsed child lists are hidden.
+ * Dark theme only. Page links, nested links and section links share one row
+ * geometry, and the current page (.is-current) and active section (.is-active)
+ * share one highlight. Nodes with children get a disclosure button with a
+ * rotating chevron; collapsed child lists are hidden.
  *
  * This file is loaded twice:
  *   1. by the page (only the "Page level" block below): it reserves the
@@ -51,17 +49,6 @@ html.has-ednav [id] {
 
   --ednav-width: 232px;
   --ednav-mobile-height: 46px;
-  --ednav-bg: #f6f8f5;
-  --ednav-border: #d7ddd4;
-  --ednav-text: #2a3029;
-  --ednav-muted: #5d665c;
-  --ednav-hover: #ecefed;
-  --ednav-current-bg: #e7f1ec;
-  --ednav-current-text: #1f4f3a;
-  --ednav-accent: #2a6f50;
-}
-
-:host([data-theme="dark"]) {
   --ednav-bg: #151714;
   --ednav-border: #2e332d;
   --ednav-text: #c9cdc6;
@@ -70,19 +57,6 @@ html.has-ednav [id] {
   --ednav-current-bg: #1f2d26;
   --ednav-current-text: #dff0e7;
   --ednav-accent: #7dc89f;
-}
-
-@media (prefers-color-scheme: dark) {
-  :host(:not([data-theme="light"])) {
-    --ednav-bg: #151714;
-    --ednav-border: #2e332d;
-    --ednav-text: #c9cdc6;
-    --ednav-muted: #9aa19a;
-    --ednav-hover: #1f221e;
-    --ednav-current-bg: #1f2d26;
-    --ednav-current-text: #dff0e7;
-    --ednav-accent: #7dc89f;
-  }
 }
 
 .ednav {
