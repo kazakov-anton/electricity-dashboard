@@ -1,0 +1,82 @@
+<!--
+  Screen: Reading history (wireframes/readings-empty.html)
+  State: Empty (no readings). From flows.md J2: "Empty: no readings yet. Nothing to prove".
+  Exit actions: Submit first reading / Check contract and meter.
+-->
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Reading history (empty) — Electro Depo (wireframe)</title>
+  <link rel="stylesheet" href="../_nav/nav.css">
+  <link rel="stylesheet" href="_frame.css">
+</head>
+<body data-root="../" class="wireframe-page">
+  <div class="wf-page">
+  <div class="device">
+    <div class="app">
+      <!-- Global navigation (identical across product screens): sidebar, desktop. -->
+      <aside class="sidebar" aria-label="Product navigation">
+        <div class="brand">
+          <p class="brand-name">Electro Depo</p>
+          <p class="brand-tag">Independent electricity account</p>
+        </div>
+
+        <nav class="global-nav" aria-label="Primary">
+          <p class="nav-label">Navigation</p>
+          <ul>
+            <li><a href="home.html">Home</a></li>
+            <li><a href="readings.html" aria-current="page">Readings</a></li>
+            <li><a href="forecast.html">Money</a></li>
+          </ul>
+        </nav>
+
+        <div class="nav-meta">
+          <p class="nav-label">Account</p>
+          <p>Lena Fischer<br><span class="status">Signed in</span></p>
+          <p><a href="contract.html">Contract and meter</a></p>
+          <p>English / Deutsch</p>
+        </div>
+      </aside>
+
+      <div class="main-column">
+        <header class="page-header">
+          <div>
+            <p class="eyebrow">Readings</p>
+            <h1>Reading history</h1>
+            <p>All readings for this meter, with status and proof.</p>
+          </div>
+          <div class="header-meta">
+            <p><strong>Contract:</strong> Stadtwerke Berlin · Single-rate apartment</p>
+            <p><strong>Customer no.:</strong> 104-889-210</p>
+            <p><strong>Meter no. (Zählernummer):</strong> 1EMH00 734 821</p>
+          </div>
+        </header>
+
+        <main class="content" id="main-content">
+
+          <section class="zone" aria-labelledby="zone-list-heading">
+            <div class="zone-header">
+              <p class="eyebrow">Zone: Reading history</p>
+              <h2 id="zone-list-heading">No readings yet</h2>
+              <p>You have not submitted any readings for this meter yet.</p>
+            </div>
+            <p class="message"><strong>No readings yet.</strong> When you submit a reading, it will appear here with its status and proof. If you need to prove a reading you sent outside Electro Depo, check the supplier channel you used.</p>
+            <div class="form-actions">
+              <a class="button button-primary" href="home.html">Submit your first reading</a>
+              <a class="button button-secondary" href="contract.html">Check contract and meter</a>
+            </div>
+            <p class="page-note">Primary action for this zone: submit your first reading from Home.</p>
+          </section>
+
+        </main>
+      </div>
+    </div>
+  </div>
+  </div>
+
+  <script src="../_nav/tree.js"></script>
+  <script src="../_nav/nav.js"></script>
+</body>
+</html>

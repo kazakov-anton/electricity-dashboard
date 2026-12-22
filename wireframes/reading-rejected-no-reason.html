@@ -1,0 +1,105 @@
+<!--
+  Screen: Reading (wireframes/reading-rejected-no-reason.html)
+  State: Rejected — no reason from supplier. From flows.md J3: "supplier gave no reason" -> honest notice -> send proof / contact supplier -> keep status visible.
+  Exit actions: send proof/contact supplier, back to home (not a dead end).
+-->
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Reading (rejected, no reason) — Electro Depo (wireframe)</title>
+  <link rel="stylesheet" href="../_nav/nav.css">
+  <link rel="stylesheet" href="_frame.css">
+</head>
+<body data-root="../" class="wireframe-page">
+  <div class="wf-page">
+  <div class="device">
+    <div class="app">
+      <!-- Global navigation (identical across product screens): sidebar, desktop. -->
+      <aside class="sidebar" aria-label="Product navigation">
+        <div class="brand">
+          <p class="brand-name">Electro Depo</p>
+          <p class="brand-tag">Independent electricity account</p>
+        </div>
+
+        <nav class="global-nav" aria-label="Primary">
+          <p class="nav-label">Navigation</p>
+          <ul>
+            <li><a href="home.html">Home</a></li>
+            <li><a href="readings.html" aria-current="page">Readings</a></li>
+            <li><a href="forecast.html">Money</a></li>
+          </ul>
+        </nav>
+
+        <div class="nav-meta">
+          <p class="nav-label">Account</p>
+          <p>Lena Fischer<br><span class="status">Signed in</span></p>
+          <p><a href="contract.html">Contract and meter</a></p>
+          <p>English / Deutsch</p>
+        </div>
+      </aside>
+
+      <div class="main-column">
+        <header class="page-header">
+          <div>
+            <p class="eyebrow">Reading</p>
+            <h1>Meter reading</h1>
+            <p>One reading: status, details, and proof.</p>
+          </div>
+          <div class="header-meta">
+            <p><strong>Contract:</strong> Stadtwerke Berlin · Single-rate apartment</p>
+            <p><strong>Customer no.:</strong> 104-889-210</p>
+            <p><strong>Meter no. (Zählernummer):</strong> 1EMH00 734 821</p>
+          </div>
+        </header>
+
+        <main class="content" id="main-content">
+
+          <div class="grid-2">
+            <section class="zone" aria-labelledby="zone-status-heading">
+              <div class="zone-header"><p class="eyebrow">Zone: Reading status</p><h2 id="zone-status-heading">Status: Rejected</h2><p>The supplier rejected this reading but did not give a reason.</p></div>
+              <p><span class="status">Rejected — no reason from supplier</span></p>
+              <p class="message" style="margin-top:12px;"><strong>No reason provided.</strong> Stadtwerke Berlin rejected this reading but did not send a reason. We cannot guess the reason.</p>
+              <dl class="key-value" style="margin-top:12px;">
+                <dt>Reading value</dt><dd><strong class="value-strong">12,987 kWh</strong></dd>
+                <dt>Reading date</dt><dd>22 Dec 2026</dd>
+                <dt>Rejected</dt><dd>22 Dec 2026, 09:16 (Stadtwerke Berlin)</dd>
+              </dl>
+              <div class="message" style="margin-top:16px;">
+                <p><strong>What you can do:</strong></p>
+                <ul class="plain-list">
+                  <li>Send the proof of this reading to the supplier and ask for the reason.</li>
+                  <li>Keep this status visible in Electro Depo until the supplier responds.</li>
+                </ul>
+              </div>
+              <div class="form-actions">
+                <a class="button button-primary" href="reading-proof.html">View proof / send to supplier</a>
+                <a class="button button-secondary" href="mailto:service@stadtwerke-berlin.example?subject=Question%20about%20rejected%20meter%20reading%201EMH00%20734%20821&body=Hello%2C%0A%0AMy%20meter%20reading%20was%20rejected%20without%20a%20reason.%0AReading%3A%2012%2C987%20kWh%0AReading%20date%3A%2022%20Dec%202026%0AMeter%20number%20(Z%C3%A4hlernummer)%3A%201EMH00%20734%20821%0ACustomer%20number%20(Kundennummer)%3A%20104-889-210%0AContract%20account%20(Vertragskonto)%3A%20VK-889210-001%0A%0APlease%20tell%20me%20why%20it%20was%20rejected%20and%20what%20to%20do%20next.%0A">Contact supplier by email</a>
+                <a class="button button-secondary" href="reading.html">Keep status and return later</a>
+                <a class="button button-secondary" href="readings.html">Back to reading history</a>
+                <a class="button button-secondary" href="home.html">Back to home</a>
+              </div>
+              <p class="page-note">No reason was provided. The status stays visible here and on Home until the supplier responds.</p>
+            </section>
+            <section class="zone" aria-labelledby="zone-details-heading">
+              <div class="zone-header"><p class="eyebrow">Zone: Reading details</p><h2 id="zone-details-heading">Details</h2></div>
+              <dl class="key-value">
+                <dt>Meter number (Zählernummer)</dt><dd>1EMH00 734 821</dd>
+                <dt>Customer number (Kundennummer)</dt><dd>104-889-210</dd>
+                <dt>Contract account (Vertragskonto)</dt><dd>VK-889210-001</dd>
+                <dt>Supplier</dt><dd>Stadtwerke Berlin (connected)</dd>
+              </dl>
+            </section>
+          </div>
+
+        </main>
+      </div>
+    </div>
+  </div>
+  </div>
+
+  <script src="../_nav/tree.js"></script>
+  <script src="../_nav/nav.js"></script>
+</body>
+</html>

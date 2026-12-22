@@ -1,0 +1,139 @@
+<!--
+  Screen: Home — main (wireframes/home-plausibility-warning.html)
+  State: Plausibility warning "Needs your check". From flows.md J0: implausible value -> warning -> correct or confirm "Yes, this is correct".
+  Exit actions: confirm and send, or change the value (not a dead end).
+-->
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Home (plausibility warning) — Electro Depo (wireframe)</title>
+  <link rel="stylesheet" href="../_nav/nav.css">
+  <link rel="stylesheet" href="_frame.css">
+</head>
+<body data-root="../" class="wireframe-page">
+  <div class="wf-page">
+  <div class="device">
+    <div class="app">
+      <!-- Global navigation (identical across product screens): sidebar, desktop. -->
+      <aside class="sidebar" aria-label="Product navigation">
+        <div class="brand">
+          <p class="brand-name">Electro Depo</p>
+          <p class="brand-tag">Independent electricity account</p>
+        </div>
+
+        <nav class="global-nav" aria-label="Primary">
+          <p class="nav-label">Navigation</p>
+          <ul>
+            <li><a href="home.html" aria-current="page">Home</a></li>
+            <li><a href="readings.html">Readings</a></li>
+            <li><a href="forecast.html">Money</a></li>
+          </ul>
+        </nav>
+
+        <div class="nav-meta">
+          <p class="nav-label">Account</p>
+          <p>Lena Fischer<br><span class="status">Signed in</span></p>
+          <p><a href="contract.html">Contract and meter</a></p>
+          <p>English / Deutsch</p>
+        </div>
+      </aside>
+
+      <div class="main-column">
+        <header class="page-header">
+          <div>
+            <p class="eyebrow">Home — main</p>
+            <h1>What to do now</h1>
+            <p>Submit your meter reading and see what you owe, in one place.</p>
+          </div>
+          <div class="header-meta">
+            <p><strong>Contract:</strong> Stadtwerke Berlin · Single-rate apartment</p>
+            <p><strong>Customer no.:</strong> 104-889-210</p>
+            <p><strong>Meter no. (Zählernummer):</strong> 1EMH00 734 821</p>
+          </div>
+        </header>
+
+        <main class="content" id="main-content">
+
+          <div class="grid-2">
+            <section class="zone" aria-labelledby="zone-action-heading">
+              <div class="zone-header">
+                <p class="eyebrow">Zone: What to do now (main job)</p>
+                <h2 id="zone-action-heading">Check your meter reading</h2>
+                <p>Due window: <strong>20–25 Dec 2026</strong>. We found something unusual. Please confirm the value before sending.</p>
+              </div>
+
+              <article class="stack" aria-labelledby="reading-panel-heading">
+                <h3 id="reading-panel-heading">Reading panel (needs your check)</h3>
+                <p class="message"><strong>Needs your check:</strong> The value you entered (13,987 kWh) is much higher than usual. Your last reading was 12,634 kWh (20 Nov 2026), so this means about 1,353 kWh in 32 days. That is higher than your normal use.</p>
+
+                <form action="#" method="post">
+                  <div class="field field-error">
+                    <label for="reading-value">Current meter reading (kWh)</label>
+                    <p class="hint" id="reading-hint">Single-rate meter. Last reading: 12,634 kWh (20 Nov 2026). Check the digits before the comma.</p>
+                    <input id="reading-value" name="reading-value" type="text" inputmode="numeric" value="13,987" aria-describedby="reading-hint reading-error reading-date-hint">
+                    <p class="error-text" id="reading-error">This looks unusually high. Please check the number. If it is correct, you can confirm and send it.</p>
+                  </div>
+                  <div class="field" style="margin-top:12px;">
+                    <label for="reading-date">Reading date</label>
+                    <p class="hint" id="reading-date-hint">The day you read the meter.</p>
+                    <input id="reading-date" name="reading-date" type="text" value="22 Dec 2026">
+                  </div>
+
+                  <div class="form-actions">
+                    <a class="button button-primary" href="home-sending.html">Yes, this is correct — send reading</a>
+                    <a class="button button-secondary" href="home.html">Change the value</a>
+                  </div>
+                  <p class="page-note">Primary action for this zone: confirm the value is correct, or go back and fix it. You are not blocked.</p>
+                </form>
+              </article>
+            </section>
+
+            <div class="stack">
+              <section class="zone" aria-labelledby="zone-status-heading">
+                <div class="zone-header">
+                  <p class="eyebrow">Zone: Last reading and its status (trust trigger)</p>
+                  <h2 id="zone-status-heading">Last reading</h2>
+                  <p>Named status and saved proof, so you know it is done.</p>
+                </div>
+                <p><span class="status">Accepted</span> by Stadtwerke Berlin</p>
+                <dl class="key-value" style="margin-top:12px;">
+                  <dt>Reading</dt><dd><strong class="value-strong">12,634 kWh</strong></dd>
+                  <dt>Reading date</dt><dd>20 Nov 2026</dd>
+                  <dt>Sent / accepted</dt><dd>20 Nov 2026, 18:42 / 18:43</dd>
+                  <dt>Consumption</dt><dd>318 kWh (20 Oct – 20 Nov 2026)</dd>
+                  <dt>Proof</dt><dd>Saved (values, dates, meter and contract numbers)</dd>
+                </dl>
+                <div class="form-actions">
+                  <a class="button button-secondary" href="reading.html">View reading and proof</a>
+                </div>
+              </section>
+
+              <section class="zone" aria-labelledby="zone-money-heading">
+                <div class="zone-header">
+                  <p class="eyebrow">Zone: What to pay, by when, and status</p>
+                  <h2 id="zone-money-heading">Your amount</h2>
+                  <p>One clear answer for this contract.</p>
+                </div>
+                <dl class="key-value">
+                  <dt>Next monthly advance (Abschlag)</dt><dd><span class="value-strong">€91.00</span></dd>
+                  <dt>Due date</dt><dd>1 Jan 2027</dd>
+                  <dt>Status</dt><dd><span class="status">Covered by direct debit</span> (debit 2 Jan 2027)</dd>
+                  <dt>Year-end forecast</dt><dd><strong>€74.00 refund expected</strong> (Guthaben)</dd>
+                </dl>
+                <div class="form-actions"><a class="button button-secondary" href="forecast.html">See forecast details</a></div>
+              </section>
+            </div>
+          </div>
+
+        </main>
+      </div>
+    </div>
+  </div>
+  </div>
+
+  <script src="../_nav/tree.js"></script>
+  <script src="../_nav/nav.js"></script>
+</body>
+</html>

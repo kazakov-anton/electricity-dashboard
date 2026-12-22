@@ -1,0 +1,80 @@
+<!--
+  Screen: Bill (wireframes/bill-error.html)
+  State: Error. Could not load bill.
+  Exit actions: Try again, back to home, support.
+-->
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bill (error) — Electro Depo (wireframe)</title>
+  <link rel="stylesheet" href="../_nav/nav.css">
+  <link rel="stylesheet" href="_frame.css">
+</head>
+<body data-root="../" class="wireframe-page">
+  <div class="wf-page">
+  <div class="device">
+    <div class="app">
+      <!-- Global navigation (identical across product screens): sidebar, desktop. -->
+      <aside class="sidebar" aria-label="Product navigation">
+        <div class="brand">
+          <p class="brand-name">Electro Depo</p>
+          <p class="brand-tag">Independent electricity account</p>
+        </div>
+
+        <nav class="global-nav" aria-label="Primary">
+          <p class="nav-label">Navigation</p>
+          <ul>
+            <li><a href="home.html">Home</a></li>
+            <li><a href="readings.html">Readings</a></li>
+            <li><a href="bill.html" aria-current="page">Money</a></li>
+          </ul>
+        </nav>
+
+        <div class="nav-meta">
+          <p class="nav-label">Account</p>
+          <p>Markus Weber<br><span class="status">Signed in</span></p>
+          <p><a href="contract.html">Contract and meter</a></p>
+          <p>English / Deutsch</p>
+        </div>
+      </aside>
+
+      <div class="main-column">
+        <header class="page-header">
+          <div>
+            <p class="eyebrow">Bill</p>
+            <h1>Your bill</h1>
+            <p>See what you owe for this period and pay it.</p>
+          </div>
+          <div class="header-meta">
+            <p><strong>Contract:</strong> GrünStrom AG · 2-zone house (monthly bill)</p>
+            <p><strong>Customer no.:</strong> 208-551-773</p>
+            <p><strong>Meter no. (Zählernummer):</strong> 2ZHT00 445 190</p>
+          </div>
+        </header>
+
+        <main class="content" id="main-content">
+
+          <div class="grid-2">
+            <section class="zone" aria-labelledby="zone-bill-heading">
+              <div class="zone-header"><p class="eyebrow">Zone: Bill details</p><h2 id="zone-bill-heading">Could not load bill</h2></div>
+              <p class="message"><strong>Could not load bill.</strong> Check your connection and try again. If the problem continues, contact support at <strong>support@electrodepo.example</strong>.</p>
+              <div class="form-actions">
+                <a class="button button-primary" href="bill-loading.html">Try again</a>
+                <a class="button button-secondary" href="home.html">Back to home</a>
+              </div>
+            </section>
+            <section class="zone"><div class="zone-header"><p class="eyebrow">Zone: Pay this bill</p><h2>Payment</h2></div><p class="message">Payment options are unavailable until the bill loads.</p></section>
+          </div>
+
+        </main>
+      </div>
+    </div>
+  </div>
+  </div>
+
+  <script src="../_nav/tree.js"></script>
+  <script src="../_nav/nav.js"></script>
+</body>
+</html>

@@ -35,9 +35,11 @@ Apartment and house owners and tenants aged 25–65 who want clarity and peace o
 | [`jtbd.md`](./jtbd.md) | Jobs to be done + JTBD matrix |
 | [Personas & JTBD (HTML)](https://kazakov-anton.github.io/electricity-dashboard/personas.html) · [`personas.html`](./personas.html) | Personas, jobs and matrix (dark page) |
 | [`sitemap.md`](./sitemap.md) | Screen registry, entities, navigation, tracing matrix |
-| [`flows.md`](./flows.md) | User flows for J0/J2/J3 (markdown) |
+| [`flows.md`](./flows.md) | User flows for J0/J2/J3/J4/J5 (markdown) |
 | [User flows (HTML)](https://kazakov-anton.github.io/electricity-dashboard/flows.html) · [`flows.html`](./flows.html) | Interactive flow diagram (happy path in green; click a step to focus connections) |
 | [IA preview (HTML)](https://kazakov-anton.github.io/electricity-dashboard/ia.html) · [`ia.html`](./ia.html) | Sitemap/job map + Mermaid flows + tracing matrix (orphans highlighted) |
+| [Wireframes (HTML)](https://kazakov-anton.github.io/electricity-dashboard/wireframes/home.html) · [`wireframes/`](./wireframes/) | 53 grayscale wireframe pages covering all MVP screens and their named states (desktop 1280 px) |
+| [`wireframes/_conventions.md`](./wireframes/_conventions.md) · [`wireframes/_frame.css`](./wireframes/_frame.css) | Wireframe rules (naming, states, grayscale skeleton) and shared frame styles |
 | [`research/screens/`](./research/screens/) | Screen captures of competitors' public pages (`04-*.png`); `own/` is for redacted captures from our own accounts |
 
 ## Status

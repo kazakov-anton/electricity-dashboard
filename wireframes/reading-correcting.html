@@ -1,0 +1,106 @@
+<!--
+  Screen: Reading (wireframes/reading-correcting.html)
+  State: Correcting (before acceptance). From sitemap/flows J3: correct the value and send again.
+  Exit actions: Send corrected reading or Cancel.
+-->
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Reading (correcting) — Electro Depo (wireframe)</title>
+  <link rel="stylesheet" href="../_nav/nav.css">
+  <link rel="stylesheet" href="_frame.css">
+</head>
+<body data-root="../" class="wireframe-page">
+  <div class="wf-page">
+  <div class="device">
+    <div class="app">
+      <!-- Global navigation (identical across product screens): sidebar, desktop. -->
+      <aside class="sidebar" aria-label="Product navigation">
+        <div class="brand">
+          <p class="brand-name">Electro Depo</p>
+          <p class="brand-tag">Independent electricity account</p>
+        </div>
+
+        <nav class="global-nav" aria-label="Primary">
+          <p class="nav-label">Navigation</p>
+          <ul>
+            <li><a href="home.html">Home</a></li>
+            <li><a href="readings.html" aria-current="page">Readings</a></li>
+            <li><a href="forecast.html">Money</a></li>
+          </ul>
+        </nav>
+
+        <div class="nav-meta">
+          <p class="nav-label">Account</p>
+          <p>Lena Fischer<br><span class="status">Signed in</span></p>
+          <p><a href="contract.html">Contract and meter</a></p>
+          <p>English / Deutsch</p>
+        </div>
+      </aside>
+
+      <div class="main-column">
+        <header class="page-header">
+          <div>
+            <p class="eyebrow">Reading</p>
+            <h1>Meter reading</h1>
+            <p>One reading: status, details, and proof.</p>
+          </div>
+          <div class="header-meta">
+            <p><strong>Contract:</strong> Stadtwerke Berlin · Single-rate apartment</p>
+            <p><strong>Customer no.:</strong> 104-889-210</p>
+            <p><strong>Meter no. (Zählernummer):</strong> 1EMH00 734 821</p>
+          </div>
+        </header>
+
+        <main class="content" id="main-content">
+
+          <div class="grid-2">
+            <section class="zone" aria-labelledby="zone-status-heading">
+              <div class="zone-header"><p class="eyebrow">Zone: Reading status</p><h2 id="zone-status-heading">Correct this reading</h2><p>You can correct the value before it is accepted. The previous value is shown for comparison.</p></div>
+              <p><span class="status">Saved — correcting before acceptance</span></p>
+              <form action="#" method="post" style="margin-top:16px;">
+                <dl class="key-value" style="margin-bottom:16px;">
+                  <dt>Last accepted reading (to compare)</dt><dd>12,634 kWh (20 Nov 2026)</dd>
+                  <dt>Value you entered before</dt><dd>13,987 kWh (rejected as implausible)</dd>
+                </dl>
+                <div class="field">
+                  <label for="corrected-reading">Corrected reading (kWh)</label>
+                  <p class="hint" id="corrected-reading-hint">Enter the digits shown on your meter. It should be higher than 12,634 kWh.</p>
+                  <input id="corrected-reading" name="corrected-reading" type="text" inputmode="numeric" value="12,987" aria-describedby="corrected-reading-hint">
+                </div>
+                <div class="field" style="margin-top:12px;">
+                  <label for="reading-date">Reading date</label>
+                  <input id="reading-date" name="reading-date" type="text" value="22 Dec 2026">
+                </div>
+                <div class="form-actions">
+                  <a class="button button-primary" href="home-sending.html">Send corrected reading</a>
+                  <a class="button button-secondary" href="contract-edit.html">Check contract dates</a>
+                  <a class="button button-secondary" href="contract-meter-change.html">Record meter change</a>
+                  <a class="button button-secondary" href="reading-rejected.html">Cancel</a>
+                </div>
+                <p class="page-note">Primary action for this zone: send the corrected reading.</p>
+              </form>
+            </section>
+            <section class="zone" aria-labelledby="zone-details-heading">
+              <div class="zone-header"><p class="eyebrow">Zone: Reading details</p><h2 id="zone-details-heading">Details</h2></div>
+              <dl class="key-value">
+                <dt>Meter number (Zählernummer)</dt><dd>1EMH00 734 821</dd>
+                <dt>Meter type</dt><dd>Single-rate (1 value)</dd>
+                <dt>Customer number (Kundennummer)</dt><dd>104-889-210</dd>
+                <dt>Contract account (Vertragskonto)</dt><dd>VK-889210-001</dd>
+              </dl>
+            </section>
+          </div>
+
+        </main>
+      </div>
+    </div>
+  </div>
+  </div>
+
+  <script src="../_nav/tree.js"></script>
+  <script src="../_nav/nav.js"></script>
+</body>
+</html>

@@ -1,0 +1,102 @@
+<!--
+  Screen: Bill (wireframes/bill-pay-panel.html)
+  State: Pay panel open (method choice). From sitemap: bank transfer with IBAN, Verwendungszweck, GiroCode.
+  Exit actions: confirm payment, cancel/back.
+-->
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bill (pay panel) — Electro Depo (wireframe)</title>
+  <link rel="stylesheet" href="../_nav/nav.css">
+  <link rel="stylesheet" href="_frame.css">
+</head>
+<body data-root="../" class="wireframe-page">
+  <div class="wf-page">
+  <div class="device">
+    <div class="app">
+      <!-- Global navigation (identical across product screens): sidebar, desktop. -->
+      <aside class="sidebar" aria-label="Product navigation">
+        <div class="brand">
+          <p class="brand-name">Electro Depo</p>
+          <p class="brand-tag">Independent electricity account</p>
+        </div>
+
+        <nav class="global-nav" aria-label="Primary">
+          <p class="nav-label">Navigation</p>
+          <ul>
+            <li><a href="home.html">Home</a></li>
+            <li><a href="readings.html">Readings</a></li>
+            <li><a href="bill.html" aria-current="page">Money</a></li>
+          </ul>
+        </nav>
+
+        <div class="nav-meta">
+          <p class="nav-label">Account</p>
+          <p>Markus Weber<br><span class="status">Signed in</span></p>
+          <p><a href="contract.html">Contract and meter</a></p>
+          <p>English / Deutsch</p>
+        </div>
+      </aside>
+
+      <div class="main-column">
+        <header class="page-header">
+          <div>
+            <p class="eyebrow">Bill</p>
+            <h1>Your bill</h1>
+            <p>See what you owe for this period and pay it.</p>
+          </div>
+          <div class="header-meta">
+            <p><strong>Contract:</strong> GrünStrom AG · 2-zone house (monthly bill)</p>
+            <p><strong>Customer no.:</strong> 208-551-773</p>
+            <p><strong>Meter no. (Zählernummer):</strong> 2ZHT00 445 190</p>
+          </div>
+        </header>
+
+        <main class="content" id="main-content">
+
+          <div class="grid-2">
+            <section class="zone" aria-labelledby="zone-bill-heading">
+              <div class="zone-header"><p class="eyebrow">Zone: Bill details</p><h2 id="zone-bill-heading">Monthly bill</h2></div>
+              <p><span class="status">Due</span></p>
+              <dl class="key-value" style="margin-top:12px;">
+                <dt>Total amount</dt><dd><span class="value-strong">€128.40</span></dd>
+                <dt>Due date</dt><dd>5 Jan 2027</dd>
+                <dt>Billing period</dt><dd>20 Nov – 22 Dec 2026</dd>
+              </dl>
+            </section>
+            <section class="zone" aria-labelledby="zone-pay-heading">
+              <div class="zone-header"><p class="eyebrow">Zone: Pay this bill</p><h2 id="zone-pay-heading">Choose payment method</h2></div>
+              <form action="#" method="post">
+                <fieldset>
+                  <legend>Payment method</legend>
+                  <p><label><input type="radio" name="method" checked> Bank transfer (IBAN + reference)</label></p>
+                  <p><label><input type="radio" name="method"> SEPA direct debit</label></p>
+                  <p><label><input type="radio" name="method"> Card / PayPal / Apple Pay / Google Pay</label></p>
+                </fieldset>
+                <dl class="key-value" style="margin-top:16px;">
+                  <dt>IBAN</dt><dd>DE89 3704 0044 0532 0130 00</dd>
+                  <dt>Reference (Verwendungszweck)</dt><dd>ED-208551773-2026-12</dd>
+                  <dt>GiroCode (EPC QR)</dt><dd>Scan to pay €128.40 to GrünStrom AG · IBAN DE89 3704 0044 0532 0130 00 · Reference ED-208551773-2026-12</dd>
+                </dl>
+                <div class="form-actions">
+                  <a class="button button-primary" href="bill-success.html">Confirm payment</a>
+                  <a class="button button-secondary" href="bill-payment-failed.html">Payment failed</a>
+                  <a class="button button-secondary" href="bill.html">Cancel</a>
+                </div>
+                <p class="page-note">Primary action for this zone: confirm payment for this bill.</p>
+              </form>
+            </section>
+          </div>
+
+        </main>
+      </div>
+    </div>
+  </div>
+  </div>
+
+  <script src="../_nav/tree.js"></script>
+  <script src="../_nav/nav.js"></script>
+</body>
+</html>

@@ -94,14 +94,16 @@ home.html                 MAIN — reading panel lives here
 
 These are states of the screens above. Wireframes draw them inside the screen file; they do not get their own files.
 
+Rule: "Success" applies only to action screens. `—` means a state category is not applicable (with reason).
+
 | File | States |
 |---|---|
-| `home.html` | No contract yet (empty → leads to `contract.html`) · Reading due · Reading panel open · Plausibility warning `Needs your check` · Sending · Send failed / `Saved` not sent (retry now or later) · Result after sending (status, consumption, effect on the amount due or forecast) · `Sent to supplier` (expected answer time / no answer yet) · `Confirmation ready` (not marked submitted) · Nothing due (all done) · Loading · Error |
-| `reading.html` | One state per Meter reading status (see Entities): `Saved`, `Sent to supplier`, `Accepted`, `Rejected — reason and fix`, `Rejected — no reason from supplier` (show honest notice + proof/contact action), `Confirmation ready`, `Marked as submitted by you`; `Under check by supplier` `[?]`; Correcting (before acceptance) · Proof/confirmation view (PDF/email) · Proof creation loading · Proof/PDF error (show details to copy) · Loading · Error |
-| `readings.html` | Empty (no readings) · List · Loading · Error |
-| `forecast.html` | `Refund expected` · `Back-payment expected` · `Not updated: reading under check` · Abschlag change sent (success) · Loading · Error |
-| `bill.html` | `Due` · `Covered by direct debit` · `Paid` · `Overdue` · Pay panel open (method choice; bank transfer with IBAN, Verwendungszweck, GiroCode) · Payment done (success) · Payment failed `[?]` · `Expected (not issued yet)` `[?]` · Loading · Error |
-| `contract.html` | Empty (add the first contract) · View · Edit · Record a meter change · Contract `Not started yet` / `Active` / `Ended` · Saved (success) · Field/validation error · Error |
+| `home.html` | **Action screen (submit reading).** No contract yet (`empty`, leads to `contract.html`) · Reading due / panel open (base) · Plausibility warning `Needs your check` · Sending (`loading` action state) · Send failed / `Saved` not sent (`error`/retry) · Result after sending / accepted (`success`) · `Sent to supplier` (no answer yet) · `Confirmation ready` (not marked submitted) · Nothing due (all done) · Loading · Error. Success: yes (`home-success.html`, result after accepted/send action). |
+| `reading.html` | **Detail/action screen (correct, resend, proof actions).** One state per Meter reading status (see Entities): `Saved`, `Sent to supplier`, `Accepted` (base), `Rejected — reason and fix`, `Rejected — no reason from supplier` (honest notice + proof/contact action), `Confirmation ready`, `Marked as submitted by you`; `Under check by supplier` `[?]`. Correcting (before acceptance). Proof/confirmation view (PDF/email). Proof/PDF error (show details to copy). Loading · Error. Success: — (no separate post-action confirmation page; corrected resend goes to Home sending/result, and resulting status is shown on this screen). |
+| `readings.html` | **List screen (no submit/pay/save action).** List (base) · Empty (no readings) · Loading · Error. Success: — (not an action screen). |
+| `forecast.html` | **Action screen (request Abschlag change).** `Refund expected` (base) · `Back-payment expected` · `Not updated: reading under check` · Abschlag change sent (`success`) · Loading · Error. Empty: — (forecast belongs to an existing Abschlag contract; no-contract case is handled on `home.html`/`contract.html`). |
+| `bill.html` | **Action screen (pay bill).** `Due` (base) · `Covered by direct debit` · `Paid` · `Overdue` · Pay panel open (method choice; bank transfer with IBAN, Verwendungszweck, GiroCode) · Payment done (`success`) · Payment failed (`error` state) `[?]` · `Expected (not issued yet)` `[?]` · Loading · Error. Empty: — (bill belongs to an existing contract; no-contract case is handled on `home.html`/`contract.html`). |
+| `contract.html` | **Action screen (add/edit/save contract, record meter change).** View (base) · Empty / add first contract (`empty`) · Edit · Record a meter change · Contract `Not started yet` / `Active` / `Ended` · Saved (`success`) · Field/validation error · Error. |
 
 **Pre-product access (outside registry):** sign-in/authentication happens before `home.html`; it is not a product screen in this sitemap.
 

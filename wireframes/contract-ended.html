@@ -1,0 +1,110 @@
+<!--
+  Screen: Contract and meter (wireframes/contract-ended.html)
+  State: Contract Ended. From sitemap entity status.
+  Exit actions: Back to home / view history (not a dead end).
+-->
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contract and meter (ended) — Electro Depo (wireframe)</title>
+  <link rel="stylesheet" href="../_nav/nav.css">
+  <link rel="stylesheet" href="_frame.css">
+</head>
+<body data-root="../" class="wireframe-page">
+  <div class="wf-page">
+  <div class="device">
+    <div class="app">
+      <!-- Global navigation (identical across product screens): sidebar, desktop. -->
+      <aside class="sidebar" aria-label="Product navigation">
+        <div class="brand">
+          <p class="brand-name">Electro Depo</p>
+          <p class="brand-tag">Independent electricity account</p>
+        </div>
+
+        <nav class="global-nav" aria-label="Primary">
+          <p class="nav-label">Navigation</p>
+          <ul>
+            <li><a href="home.html">Home</a></li>
+            <li><a href="readings.html">Readings</a></li>
+            <li><a href="forecast.html">Money</a></li>
+          </ul>
+        </nav>
+
+        <div class="nav-meta">
+          <p class="nav-label">Account</p>
+          <p>Lena Fischer<br><span class="status">Signed in</span></p>
+          <p><a href="contract.html">Contract and meter</a></p>
+          <p>English / Deutsch</p>
+        </div>
+      </aside>
+
+      <div class="main-column">
+        <header class="page-header">
+          <div>
+            <p class="eyebrow">Contract and meter</p>
+            <h1>Contract and meter</h1>
+            <p>Your supplier, contract, and meter details used for readings, amounts, and confirmations.</p>
+          </div>
+          <div class="header-meta">
+            <p><strong>Contract:</strong> Stadtwerke Berlin · Single-rate apartment</p>
+            <p><strong>Customer no.:</strong> 104-889-210</p>
+            <p><strong>Meter no. (Zählernummer):</strong> 1EMH00 734 821</p>
+          </div>
+        </header>
+
+        <main class="content" id="main-content">
+
+          <div class="grid-2">
+            <section class="zone" aria-labelledby="zone-contract-heading">
+              <div class="zone-header">
+                <p class="eyebrow">Zone: Contract details</p>
+                <h2 id="zone-contract-heading">Contract</h2>
+                <p>This contract has ended. You can still view past readings and confirmations.</p>
+              </div>
+              <p><span class="status">Ended</span></p>
+              <dl class="key-value" style="margin-top:12px;">
+                <dt>Supplier</dt><dd>Stadtwerke Berlin (connected)</dd>
+                <dt>Customer number (Kundennummer)</dt><dd>104-889-210</dd>
+                <dt>Contract account (Vertragskonto)</dt><dd>VK-889210-001</dd>
+                <dt>Billing model</dt><dd>Monthly advance (Abschlag) + yearly settlement</dd>
+                <dt>Monthly advance (Abschlag)</dt><dd>€91.00 / month</dd>
+                <dt>Tariff (Arbeitspreis / Grundpreis)</dt><dd>34.20 ct/kWh + €12.90 / month</dd>
+                <dt>Delivery start</dt><dd>1 Mar 2023</dd>
+                <dt>Delivery end</dt><dd>31 Dec 2026</dd>
+                <dt>Reading due window</dt><dd>20–25 each month</dd>
+              </dl>
+              <p class="message" style="margin-top:12px;"><strong>Contract ended.</strong> This contract ended on 31 Dec 2026. Your readings and proof remain available in Reading history.</p><div class="form-actions"><a class="button button-secondary" href="readings.html">View reading history</a></div>
+              <div class="form-actions">
+                <a class="button button-secondary" href="contract-edit.html">Edit contract</a>
+                <a class="button button-secondary" href="home.html">Back to home</a>
+              </div>
+              <p class="page-note">Primary action for this zone: review contract details or go back home.</p>
+            </section>
+            <section class="zone" aria-labelledby="zone-meter-heading">
+              <div class="zone-header">
+                <p class="eyebrow">Zone: Meter details</p>
+                <h2 id="zone-meter-heading">Meter</h2>
+                <p>Meter details for this contract.</p>
+              </div>
+              <p><span class="status">Inactive</span></p>
+              <dl class="key-value" style="margin-top:12px;">
+                <dt>Meter number (Zählernummer)</dt><dd>1EMH00 734 821</dd>
+                <dt>Meter type</dt><dd>Single-rate (1 value)</dd>
+                <dt>Zones</dt><dd>1 (total consumption)</dd>
+                <dt>Last reading</dt><dd>12,987 kWh (22 Dec 2026)</dd>
+              </dl>
+            </section>
+          </div>
+
+        </main>
+      </div>
+    </div>
+  </div>
+  </div>
+
+  <script src="../_nav/tree.js"></script>
+  <script src="../_nav/nav.js"></script>
+</body>
+</html>

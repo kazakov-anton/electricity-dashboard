@@ -1,0 +1,133 @@
+<!--
+  Screen: Forecast (wireframes/forecast-not-updated.html)
+  State: Not updated: reading under check. From flows.md J0: "Forecast not updated: reading under check".
+  Exit actions: View reading status, Back to home.
+-->
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Forecast (not updated) — Electro Depo (wireframe)</title>
+  <link rel="stylesheet" href="../_nav/nav.css">
+  <link rel="stylesheet" href="_frame.css">
+</head>
+<body data-root="../" class="wireframe-page">
+  <div class="wf-page">
+  <div class="device">
+    <div class="app">
+      <!-- Global navigation (identical across product screens): sidebar, desktop. -->
+      <aside class="sidebar" aria-label="Product navigation">
+        <div class="brand">
+          <p class="brand-name">Electro Depo</p>
+          <p class="brand-tag">Independent electricity account</p>
+        </div>
+
+        <nav class="global-nav" aria-label="Primary">
+          <p class="nav-label">Navigation</p>
+          <ul>
+            <li><a href="home.html">Home</a></li>
+            <li><a href="readings.html">Readings</a></li>
+            <li><a href="forecast.html" aria-current="page">Money</a></li>
+          </ul>
+        </nav>
+
+        <div class="nav-meta">
+          <p class="nav-label">Account</p>
+          <p>Lena Fischer<br><span class="status">Signed in</span></p>
+          <p><a href="contract.html">Contract and meter</a></p>
+          <p>English / Deutsch</p>
+        </div>
+      </aside>
+
+      <div class="main-column">
+        <header class="page-header">
+          <div>
+            <p class="eyebrow">Forecast</p>
+            <h1>Year-end forecast</h1>
+            <p>The forecast will update after your latest reading is accepted.</p>
+          </div>
+          <div class="header-meta">
+            <p><strong>Contract:</strong> Stadtwerke Berlin · Single-rate apartment</p>
+            <p><strong>Customer no.:</strong> 104-889-210</p>
+            <p><strong>Meter no. (Zählernummer):</strong> 1EMH00 734 821</p>
+          </div>
+        </header>
+
+        <main class="content" id="main-content">
+
+          <section class="zone" aria-labelledby="zone-summary-heading">
+            <div class="zone-header">
+              <p class="eyebrow">Zone: Forecast summary</p>
+              <h2 id="zone-summary-heading">Year-end forecast</h2>
+              <p>Your latest reading is still being checked, so the forecast has not been updated yet.</p>
+            </div>
+            <div class="grid-2">
+              <div class="stack">
+                <p><span class="status">Not updated: reading under check</span></p>
+                <p class="value-xl">€74.00</p>
+                <p class="message"><strong>Last confirmed forecast.</strong> This is based on your last accepted reading (20 Nov 2026). Your new reading (22 Dec 2026) is under check, so the forecast will update after it is accepted.</p>
+                <dl class="key-value">
+                  <dt>Last accepted reading</dt><dd>12,634 kWh (20 Nov 2026)</dd>
+                  <dt>Reading under check</dt><dd>12,987 kWh (22 Dec 2026)</dd>
+                  <dt>Expected update</dt><dd>After supplier confirms the reading</dd>
+                </dl>
+              </div>
+              <div class="stack">
+                <h3>What to do (primary action)</h3>
+                <p class="page-note">No action needed now. Check the reading status, or come back later.</p>
+                <div class="form-actions">
+                  <a class="button button-primary" href="reading.html">View reading status</a>
+                  <a class="button button-secondary" href="reading-under-check.html">Under-check status details</a>
+                  <a class="button button-secondary" href="forecast-loading.html">Refresh forecast</a>
+                  <a class="button button-secondary" href="home.html">Back to home</a>
+                </div>
+              </div>
+            </div>
+          </section>
+          <div class="grid-2">
+            <section class="zone" aria-labelledby="zone-breakdown-heading">
+              <div class="zone-header">
+                <p class="eyebrow">Zone: Calculation breakdown</p>
+                <h2 id="zone-breakdown-heading">How this was calculated</h2>
+                <p>Based on the last accepted reading.</p>
+              </div>
+              <table>
+                <caption>Last confirmed forecast</caption>
+                <tbody>
+                  <tr><th scope="row">Last accepted reading</th><td>12,634 kWh (20 Nov 2026)</td></tr>
+                  <tr><th scope="row">Expected yearly cost</th><td>€1,221.84</td></tr>
+                  <tr><th scope="row">Expected Abschlag by year end</th><td>€1,092.00 (12 × €91.00)</td></tr>
+                  <tr><th scope="row">Last confirmed result</th><td><strong>€74.00 refund (Guthaben)</strong></td></tr>
+                </tbody>
+              </table>
+              <p class="page-note" style="margin-top:12px;">This will update when the reading under check is accepted.</p>
+            </section>
+            <section class="zone" aria-labelledby="zone-adjust-heading">
+              <div class="zone-header">
+                <p class="eyebrow">Zone: Adjust monthly advance</p>
+                <h2 id="zone-adjust-heading">Monthly advance (Abschlag)</h2>
+                <p>Adjustment is available after the forecast is updated.</p>
+              </div>
+              <dl class="key-value">
+                <dt>Current Abschlag</dt><dd><strong class="value-strong">€91.00</strong> / month</dd>
+                <dt>Recommended Abschlag</dt><dd>€85.00 / month (last confirmed)</dd>
+              </dl>
+              <p class="message" style="margin-top:12px;">You can still request a change, but the recommendation may update after the reading is accepted.</p>
+              <div class="form-actions">
+                <a class="button button-primary" href="forecast-loading.html">Refresh forecast</a>
+                <a class="button button-secondary" href="forecast.html">View updated forecast page</a>
+              </div>
+            </section>
+          </div>
+
+        </main>
+      </div>
+    </div>
+  </div>
+  </div>
+
+  <script src="../_nav/tree.js"></script>
+  <script src="../_nav/nav.js"></script>
+</body>
+</html>

@@ -1,0 +1,516 @@
+/*
+ * Electro Depo wireframe skeleton styles (Lesson 8).
+ * Grayscale only. Structure/hierarchy/zones — no brand, color, icons, shadows, or final UI.
+ * Every wireframe screen links this file.
+ */
+
+:root {
+  --wf-bg: #f3f3f3;
+  --wf-surface: #ffffff;
+  --wf-surface-alt: #ebebeb;
+  --wf-border: #8a8a8a;
+  --wf-border-light: #b5b5b5;
+  --wf-text: #1a1a1a;
+  --wf-muted: #555555;
+  --wf-placeholder: #d9d9d9;
+  --wf-focus: #333333;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
+}
+
+body {
+  margin: 0;
+  background: var(--wf-bg);
+  color: var(--wf-text);
+  font-family: Arial, Helvetica, sans-serif;
+  line-height: 1.4;
+}
+
+/* Wireframe page layout: repo navigator (left, outside) + device frame (right).
+ * nav.js inserts .ednav as first child of body; .wf-page wraps the .device.
+ * So the layout is: body.wireframe-page > .ednav + .wf-page > .device */
+body.wireframe-page {
+  display: flex;
+  align-items: flex-start;
+  gap: 24px;
+  padding: 24px;
+}
+
+html.has-ednav body.wireframe-page {
+  margin-left: 0;
+}
+
+body.wireframe-page > .ednav {
+  position: sticky;
+  top: 24px;
+  inset: auto;
+  flex: 0 0 var(--ednav-width);
+  width: var(--ednav-width);
+  max-height: calc(100vh - 48px);
+  overflow-y: auto;
+  align-self: flex-start;
+  z-index: 1;
+}
+
+body.wireframe-page > .wf-page {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+/* Device frame: desktop-first main product width (brief §8: from 1280px). */
+.device {
+  max-width: 1280px;
+  width: 100%;
+  margin: 0 auto;
+  background: var(--wf-surface);
+  border: 2px solid var(--wf-border);
+  min-height: 800px;
+}
+
+@media (max-width: 1312px) {
+  body.wireframe-page {
+    padding: 0;
+    gap: 0;
+  }
+  .device {
+    margin: 0;
+    border-left: 0;
+    border-right: 0;
+  }
+}
+
+@media (max-width: 760px) {
+  body.wireframe-page {
+    display: block;
+    padding: 0;
+  }
+  body.wireframe-page > .ednav {
+    position: static;
+    width: auto;
+    max-height: none;
+  }
+}
+
+/* App shell: sidebar + main column (desktop). */
+.app {
+  display: grid;
+  grid-template-columns: 240px 1fr;
+  min-height: 800px;
+}
+
+/* Global sidebar (product nav, not repo _nav). Markup identical across screens. */
+.sidebar {
+  border-right: 2px solid var(--wf-border);
+  padding: 24px 16px;
+  background: var(--wf-surface-alt);
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.brand {
+  padding: 8px 0 16px;
+  border-bottom: 1px solid var(--wf-border-light);
+}
+
+.brand-name {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.brand-tag {
+  margin: 4px 0 0;
+  font-size: 13px;
+  color: var(--wf-muted);
+}
+
+.nav-block {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.nav-label {
+  margin: 0 0 4px;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--wf-muted);
+}
+
+.global-nav ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.global-nav a {
+  display: block;
+  padding: 10px 12px;
+  border: 1px solid transparent;
+  color: var(--wf-text);
+  text-decoration: none;
+  font-size: 15px;
+}
+
+.global-nav a:hover {
+  background: #e0e0e0;
+}
+
+.global-nav a[aria-current="page"] {
+  background: var(--wf-surface);
+  border-color: var(--wf-border);
+  font-weight: 700;
+}
+
+.nav-meta {
+  margin-top: auto;
+  padding-top: 16px;
+  border-top: 1px solid var(--wf-border-light);
+  font-size: 13px;
+  color: var(--wf-muted);
+}
+
+.nav-meta a {
+  color: var(--wf-text);
+}
+
+/* Main column */
+.main-column {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 24px;
+  padding: 20px 32px;
+  border-bottom: 2px solid var(--wf-border);
+  background: var(--wf-surface);
+}
+
+.page-header h1 {
+  margin: 4px 0 0;
+  font-size: 28px;
+  line-height: 1.2;
+}
+
+.eyebrow {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--wf-muted);
+}
+
+.header-meta {
+  text-align: right;
+  font-size: 14px;
+  color: var(--wf-muted);
+}
+
+.header-meta p {
+  margin: 0 0 4px;
+}
+
+.content {
+  padding: 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  flex: 1;
+}
+
+/* Zones / sections */
+.zone {
+  border: 1px solid var(--wf-border);
+  padding: 20px;
+  background: var(--wf-surface);
+}
+
+.zone-alt {
+  background: var(--wf-surface-alt);
+}
+
+.zone-header {
+  margin-bottom: 16px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--wf-border-light);
+}
+
+.zone-header h2 {
+  margin: 0;
+  font-size: 20px;
+}
+
+.zone-header p {
+  margin: 6px 0 0;
+  color: var(--wf-muted);
+  font-size: 14px;
+}
+
+.zone h3 {
+  margin: 0 0 8px;
+  font-size: 16px;
+}
+
+/* Layout helpers */
+.grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+
+.grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* Data display */
+.key-value {
+  margin: 0;
+  display: grid;
+  grid-template-columns: minmax(160px, 220px) 1fr;
+  gap: 8px 16px;
+}
+
+.key-value dt {
+  color: var(--wf-muted);
+  font-size: 14px;
+}
+
+.key-value dd {
+  margin: 0;
+  font-size: 14px;
+}
+
+.value-strong {
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--wf-text);
+}
+
+.value-xl {
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+/* Status / message placeholders (grayscale, no semantic color) */
+.status {
+  display: inline-block;
+  padding: 4px 8px;
+  border: 1px solid var(--wf-border);
+  background: var(--wf-surface-alt);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.message {
+  padding: 12px 14px;
+  border: 1px solid var(--wf-border);
+  background: var(--wf-surface-alt);
+  font-size: 14px;
+}
+
+.message p {
+  margin: 0;
+}
+
+.message p + p {
+  margin-top: 6px;
+}
+
+/* Forms */
+fieldset {
+  border: 1px solid var(--wf-border-light);
+  padding: 12px;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.field label {
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.field .hint {
+  font-size: 13px;
+  color: var(--wf-muted);
+  font-weight: 400;
+}
+
+.field input,
+.field select,
+.field textarea {
+  padding: 10px 12px;
+  border: 1px solid var(--wf-border);
+  background: var(--wf-surface);
+  color: var(--wf-text);
+  font: inherit;
+  font-size: 15px;
+  min-height: 44px;
+}
+
+.field textarea {
+  min-height: 96px;
+  resize: vertical;
+}
+
+.field input:focus,
+.field select:focus,
+.field textarea:focus,
+.button:focus,
+.global-nav a:focus {
+  outline: 2px solid var(--wf-focus);
+  outline-offset: 2px;
+}
+
+.field-error input {
+  border-width: 2px;
+}
+
+.error-text {
+  font-size: 13px;
+  color: var(--wf-text);
+  font-weight: 700;
+}
+
+.form-actions {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  margin-top: 8px;
+  flex-wrap: wrap;
+}
+
+/* Buttons */
+.button {
+  display: inline-block;
+  padding: 10px 18px;
+  border: 2px solid var(--wf-border);
+  background: var(--wf-surface);
+  color: var(--wf-text);
+  font: inherit;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  text-decoration: none;
+  text-align: center;
+}
+
+.button-primary {
+  background: #d0d0d0;
+}
+
+.button-secondary {
+  background: var(--wf-surface);
+}
+
+/* Tables */
+.table-wrap {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+th,
+td {
+  padding: 10px 12px;
+  border: 1px solid var(--wf-border-light);
+  text-align: left;
+  vertical-align: top;
+}
+
+th {
+  background: var(--wf-surface-alt);
+  font-weight: 700;
+}
+
+caption {
+  text-align: left;
+  font-weight: 700;
+  padding: 0 0 8px;
+}
+
+/* Placeholder blocks (chart/image area) */
+.placeholder {
+  border: 1px dashed var(--wf-border);
+  background: var(--wf-placeholder);
+  padding: 24px;
+  min-height: 160px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--wf-muted);
+  font-size: 14px;
+  text-align: center;
+}
+
+/* Lists */
+.plain-list {
+  margin: 0;
+  padding-left: 20px;
+}
+
+.plain-list li + li {
+  margin-top: 6px;
+}
+
+/* Footer note inside content */
+.page-note {
+  font-size: 13px;
+  color: var(--wf-muted);
+  margin: 0;
+}
+
+/* Utility */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(1px, 1px, 1px, 1px);
+  white-space: nowrap;
+  border: 0;
+}

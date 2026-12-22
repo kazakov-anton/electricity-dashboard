@@ -1,0 +1,108 @@
+<!--
+  Screen: Home — main (wireframes/home-loading.html)
+  State: Loading. From flows.md J0: "Loading account data" before home content is ready.
+  Gray placeholders show where main sections will appear.
+-->
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Home (loading) — Electro Depo (wireframe)</title>
+  <link rel="stylesheet" href="../_nav/nav.css">
+  <link rel="stylesheet" href="_frame.css">
+</head>
+<body data-root="../" class="wireframe-page">
+  <div class="wf-page">
+  <div class="device">
+    <div class="app">
+      <!-- Global navigation (identical across product screens): sidebar, desktop. -->
+      <aside class="sidebar" aria-label="Product navigation">
+        <div class="brand">
+          <p class="brand-name">Electro Depo</p>
+          <p class="brand-tag">Independent electricity account</p>
+        </div>
+
+        <nav class="global-nav" aria-label="Primary">
+          <p class="nav-label">Navigation</p>
+          <ul>
+            <li><a href="home.html" aria-current="page">Home</a></li>
+            <li><a href="readings.html">Readings</a></li>
+            <li><a href="forecast.html">Money</a></li>
+          </ul>
+        </nav>
+
+        <div class="nav-meta">
+          <p class="nav-label">Account</p>
+          <p>Lena Fischer<br><span class="status">Signed in</span></p>
+          <p><a href="contract.html">Contract and meter</a></p>
+          <p>English / Deutsch</p>
+        </div>
+      </aside>
+
+      <div class="main-column">
+        <header class="page-header">
+          <div>
+            <p class="eyebrow">Home — main</p>
+            <h1>What to do now</h1>
+            <p>Submit your meter reading and see what you owe, in one place.</p>
+          </div>
+          <div class="header-meta">
+            <p><strong>Contract:</strong> Stadtwerke Berlin · Single-rate apartment</p>
+            <p><strong>Customer no.:</strong> 104-889-210</p>
+            <p><strong>Meter no. (Zählernummer):</strong> 1EMH00 734 821</p>
+          </div>
+        </header>
+
+        <main class="content" id="main-content">
+
+          <div class="grid-2">
+            <section class="zone" aria-labelledby="zone-action-heading">
+              <div class="zone-header">
+                <p class="eyebrow">Zone: What to do now (main job)</p>
+                <h2 id="zone-action-heading">Loading your account</h2>
+                <p>We are loading your contract, reading status, and amount.</p>
+              </div>
+
+              <article class="stack" aria-labelledby="loading-action-heading">
+                <h3 id="loading-action-heading">Reading panel</h3>
+                <p class="status">Loading</p>
+                <div class="placeholder" aria-hidden="true">Loading reading panel (due window, meter reading field, send action)</div>
+                <div class="form-actions"><a class="button button-primary" href="home.html">Continue to home</a></div>
+                <div class="placeholder" style="min-height:80px;" aria-hidden="true">Loading meter and supplier details</div>
+              </article>
+            </section>
+
+            <div class="stack">
+              <section class="zone" aria-labelledby="zone-status-heading">
+                <div class="zone-header">
+                  <p class="eyebrow">Zone: Last reading and its status (trust trigger)</p>
+                  <h2 id="zone-status-heading">Last reading</h2>
+                  <p>Loading your last reading status and proof.</p>
+                </div>
+                <p class="status">Loading</p>
+                <div class="placeholder" aria-hidden="true">Loading last reading status, value, dates, and proof</div>
+              </section>
+
+              <section class="zone" aria-labelledby="zone-money-heading">
+                <div class="zone-header">
+                  <p class="eyebrow">Zone: What to pay, by when, and status</p>
+                  <h2 id="zone-money-heading">Your amount</h2>
+                  <p>Loading what to pay, by when, and the status.</p>
+                </div>
+                <p class="status">Loading</p>
+                <div class="placeholder" aria-hidden="true">Loading next amount, due date, status, and forecast</div>
+              </section>
+            </div>
+          </div>
+
+        </main>
+      </div>
+    </div>
+  </div>
+  </div>
+
+  <script src="../_nav/tree.js"></script>
+  <script src="../_nav/nav.js"></script>
+</body>
+</html>

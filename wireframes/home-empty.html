@@ -1,0 +1,121 @@
+<!--
+  Screen: Home — main (wireframes/home-empty.html)
+  State: No contract yet (empty). From flows.md J0: "Empty: no contract yet" -> Contract and meter (contract.html).
+  Exit action: Add contract and meter (not a dead end).
+-->
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Home (empty) — Electro Depo (wireframe)</title>
+  <link rel="stylesheet" href="../_nav/nav.css">
+  <link rel="stylesheet" href="_frame.css">
+</head>
+<body data-root="../" class="wireframe-page">
+  <div class="wf-page">
+  <div class="device">
+    <div class="app">
+      <!-- Global navigation (identical across product screens): sidebar, desktop. -->
+      <aside class="sidebar" aria-label="Product navigation">
+        <div class="brand">
+          <p class="brand-name">Electro Depo</p>
+          <p class="brand-tag">Independent electricity account</p>
+        </div>
+
+        <nav class="global-nav" aria-label="Primary">
+          <p class="nav-label">Navigation</p>
+          <ul>
+            <li><a href="home.html" aria-current="page">Home</a></li>
+            <li><a href="readings.html">Readings</a></li>
+            <li><a href="forecast.html">Money</a></li>
+          </ul>
+        </nav>
+
+        <div class="nav-meta">
+          <p class="nav-label">Account</p>
+          <p>Lena Fischer<br><span class="status">Signed in</span></p>
+          <p><a href="contract.html">Contract and meter</a></p>
+          <p>English / Deutsch</p>
+        </div>
+      </aside>
+
+      <div class="main-column">
+        <header class="page-header">
+          <div>
+            <p class="eyebrow">Home — main</p>
+            <h1>What to do now</h1>
+            <p>Submit your meter reading and see what you owe, in one place.</p>
+          </div>
+          <div class="header-meta">
+            <p><strong>Contract:</strong> Stadtwerke Berlin · Single-rate apartment</p>
+            <p><strong>Customer no.:</strong> 104-889-210</p>
+            <p><strong>Meter no. (Zählernummer):</strong> 1EMH00 734 821</p>
+          </div>
+        </header>
+
+        <main class="content" id="main-content">
+
+          <div class="grid-2">
+            <section class="zone" aria-labelledby="zone-action-heading">
+              <div class="zone-header">
+                <p class="eyebrow">Zone: What to do now (main job)</p>
+                <h2 id="zone-action-heading">Set up your contract first</h2>
+                <p>No contract yet. Add your contract and meter so you can submit readings and see what you owe.</p>
+              </div>
+
+              <article class="stack" aria-labelledby="empty-action-heading">
+                <h3 id="empty-action-heading">Get started</h3>
+                <p class="message"><strong>No contract on this account yet.</strong> To use Electro Depo, add your supplier, contract details, and meter.</p>
+                <ul class="plain-list">
+                  <li>Supplier and connection type (connected or not connected)</li>
+                  <li>Customer number (Kundennummer) and contract account (Vertragskonto)</li>
+                  <li>Meter number (Zählernummer), meter type, and zones</li>
+                  <li>Tariff and billing model (monthly advance / Abschlag, or monthly bill)</li>
+                </ul>
+                <div class="form-actions">
+                  <a class="button button-primary" href="contract-empty.html">Add contract and meter</a>
+                </div>
+                <p class="page-note">Primary action for this zone: add your first contract and meter.</p>
+              </article>
+            </section>
+
+            <div class="stack">
+              <section class="zone" aria-labelledby="zone-status-heading">
+                <div class="zone-header">
+                  <p class="eyebrow">Zone: Last reading and its status (trust trigger)</p>
+                  <h2 id="zone-status-heading">Last reading</h2>
+                  <p>Your reading status and proof will appear here after you add a contract.</p>
+                </div>
+                <p class="message">No readings yet. Once you submit a reading, you will see its named status and saved proof here.</p>
+                <div class="form-actions">
+                  <a class="button button-secondary" href="contract-empty.html">Add contract to start</a>
+                </div>
+                <p class="page-note">Primary action for this zone: set up a contract so readings can be tracked.</p>
+              </section>
+
+              <section class="zone" aria-labelledby="zone-money-heading">
+                <div class="zone-header">
+                  <p class="eyebrow">Zone: What to pay, by when, and status</p>
+                  <h2 id="zone-money-heading">Your amount</h2>
+                  <p>Your amount due and forecast will appear here after setup.</p>
+                </div>
+                <p class="message">No amount to show yet. Add your contract to see what to pay, by when, and the status.</p>
+                <div class="form-actions">
+                  <a class="button button-secondary" href="contract-empty.html">Add contract to start</a>
+                </div>
+                <p class="page-note">Primary action for this zone: set up a contract to see your amount.</p>
+              </section>
+            </div>
+          </div>
+
+        </main>
+      </div>
+    </div>
+  </div>
+  </div>
+
+  <script src="../_nav/tree.js"></script>
+  <script src="../_nav/nav.js"></script>
+</body>
+</html>
