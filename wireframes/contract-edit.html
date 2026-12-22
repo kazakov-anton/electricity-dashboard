@@ -1,0 +1,169 @@
+<!--
+  Screen: Contract and meter (wireframes/contract-edit.html)
+  State: Edit. Functional form view for editing contract details.
+  JTBD: J1/J0/J2 - correct identifiers, billing model, tariff.
+  Exit actions: Save changes or Cancel (not a dead end).
+-->
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contract and meter (edit) — Electro Depo (wireframe)</title>
+  <link rel="stylesheet" href="../_nav/nav.css">
+  <link rel="stylesheet" href="_frame.css">
+</head>
+<body data-root="../" class="wireframe-page">
+  <div class="wf-page">
+  <div class="device">
+    <div class="app">
+      <!-- Global navigation (identical across product screens): sidebar, desktop. -->
+      <aside class="sidebar" aria-label="Product navigation">
+        <div class="brand">
+          <p class="brand-name">Electro Depo</p>
+          <p class="brand-tag">Independent electricity account</p>
+        </div>
+
+        <nav class="global-nav" aria-label="Primary">
+          <p class="nav-label">Navigation</p>
+          <ul>
+            <li><a href="home.html">Home</a></li>
+            <li><a href="readings.html">Readings</a></li>
+            <li><a href="forecast.html">Money</a></li>
+          </ul>
+        </nav>
+
+        <div class="nav-meta">
+          <p class="nav-label">Account</p>
+          <p>Lena Fischer<br><span class="status">Signed in</span></p>
+          <p><a href="contract.html">Contract and meter</a></p>
+          <p>English / Deutsch</p>
+        </div>
+      </aside>
+
+      <div class="main-column">
+        <header class="page-header">
+          <div>
+            <p class="eyebrow">Contract and meter</p>
+            <h1>Edit contract and meter</h1>
+            <p>Update the details used for readings, amounts, and confirmations.</p>
+          </div>
+          <div class="header-meta">
+            <p><strong>Contract:</strong> Stadtwerke Berlin · Single-rate apartment</p>
+            <p><strong>Customer no.:</strong> 104-889-210</p>
+            <p><strong>Meter no. (Zählernummer):</strong> 1EMH00 734 821</p>
+          </div>
+        </header>
+
+        <main class="content" id="main-content">
+
+          <div class="grid-2">
+            <section class="zone" aria-labelledby="zone-contract-heading">
+              <div class="zone-header">
+                <p class="eyebrow">Zone: Contract details</p>
+                <h2 id="zone-contract-heading">Edit contract</h2>
+                <p>Update supplier or contract details. Changes affect future readings and confirmations.</p>
+              </div>
+
+              <form action="#" method="post">
+                <div class="form-grid">
+                  <div class="field">
+                    <label for="supplier">Supplier name</label>
+                    <p class="hint" id="supplier-hint">The company that supplies your electricity.</p>
+                    <input id="supplier" name="supplier" type="text" value="Stadtwerke Berlin" aria-describedby="supplier-hint">
+                  </div>
+                  <div class="field">
+                    <label for="connection">Connection type</label>
+                    <p class="hint" id="connection-hint">Connected suppliers can receive readings directly.</p>
+                    <select id="connection" name="connection" aria-describedby="connection-hint">
+                      <option selected>Connected (simulated API)</option>
+                      <option>Not connected (confirmation by email/PDF)</option>
+                    </select>
+                  </div>
+                  <div class="field">
+                    <label for="kundennummer">Customer number (Kundennummer)</label>
+                    <p class="hint" id="kundennummer-hint">Shown on your contract or bill.</p>
+                    <input id="kundennummer" name="kundennummer" type="text" value="104-889-210" aria-describedby="kundennummer-hint">
+                  </div>
+                  <div class="field">
+                    <label for="vertragskonto">Contract account (Vertragskonto)</label>
+                    <p class="hint" id="vertragskonto-hint">Shown on your contract or bill.</p>
+                    <input id="vertragskonto" name="vertragskonto" type="text" value="VK-889210-001" aria-describedby="vertragskonto-hint">
+                  </div>
+                  <div class="field">
+                    <label for="billing">Billing model</label>
+                    <select id="billing" name="billing">
+                      <option selected>Monthly advance (Abschlag) + yearly settlement</option>
+                      <option>Monthly actual bill</option>
+                    </select>
+                  </div>
+                  <div class="field">
+                    <label for="abschlag">Monthly advance (Abschlag)</label>
+                    <p class="hint" id="abschlag-hint">Current amount: €91.00 / month.</p>
+                    <input id="abschlag" name="abschlag" type="text" value="€91.00" aria-describedby="abschlag-hint">
+                  </div>
+                  <div class="field">
+                    <label for="arbeitspreis">Work price (Arbeitspreis)</label>
+                    <p class="hint" id="arbeitspreis-hint">Price per kWh (ct/kWh).</p>
+                    <input id="arbeitspreis" name="arbeitspreis" type="text" value="34.20 ct/kWh" aria-describedby="arbeitspreis-hint">
+                  </div>
+                  <div class="field">
+                    <label for="grundpreis">Base price (Grundpreis)</label>
+                    <p class="hint" id="grundpreis-hint">Standing charge per month.</p>
+                    <input id="grundpreis" name="grundpreis" type="text" value="€12.90 / month" aria-describedby="grundpreis-hint">
+                  </div>
+                  <div class="field">
+                    <label for="delivery-start">Delivery start date</label>
+                    <p class="hint" id="delivery-start-hint">Readings can only be accepted from this date.</p>
+                    <input id="delivery-start" name="delivery-start" type="text" value="1 Mar 2023" aria-describedby="delivery-start-hint">
+                  </div>
+                  <div class="field">
+                    <label for="delivery-end">Delivery end date</label>
+                    <p class="hint" id="delivery-end-hint">Leave empty if the contract is open-ended.</p>
+                    <input id="delivery-end" name="delivery-end" type="text" value="" placeholder="Open-ended" aria-describedby="delivery-end-hint">
+                  </div>
+                  <div class="field">
+                    <label for="reading-window">Reading due window</label>
+                    <p class="hint" id="reading-window-hint">The days each month when your reading is due.</p>
+                    <input id="reading-window" name="reading-window" type="text" value="20–25 each month" aria-describedby="reading-window-hint">
+                  </div>
+                </div>
+                <div class="form-actions">
+                  <a class="button button-primary" href="contract-success.html">Save changes</a>
+                  <a class="button button-secondary" href="contract-validation-error.html">Example: invalid date/value</a>
+                  <a class="button button-secondary" href="contract.html">Cancel</a>
+                </div>
+                <p class="page-note">Primary action for this zone: save contract changes.</p>
+              </form>
+            </section>
+
+            <section class="zone" aria-labelledby="zone-meter-heading">
+              <div class="zone-header">
+                <p class="eyebrow">Zone: Meter details</p>
+                <h2 id="zone-meter-heading">Meter</h2>
+                <p>The meter is edited separately when it is replaced.</p>
+              </div>
+              <p><span class="status">Active</span></p>
+              <dl class="key-value" style="margin-top:12px;">
+                <dt>Meter number (Zählernummer)</dt><dd>1EMH00 734 821</dd>
+                <dt>Meter type</dt><dd>Single-rate (1 value)</dd>
+                <dt>Zones</dt><dd>1 (total consumption)</dd>
+                <dt>Location ID (Marktlokations-ID)</dt><dd>DE0001234567890000000000000012345 (optional)</dd>
+                <dt>Last reading</dt><dd>12,987 kWh (22 Dec 2026, Accepted)</dd>
+              </dl>
+              <div class="form-actions">
+                <a class="button button-secondary" href="contract-meter-change.html">Record a meter change</a>
+              </div>
+            </section>
+          </div>
+
+        </main>
+      </div>
+    </div>
+  </div>
+  </div>
+
+  <script src="../_nav/tree.js"></script>
+  <script src="../_nav/nav.js"></script>
+</body>
+</html>

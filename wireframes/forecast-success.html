@@ -1,0 +1,88 @@
+<!--
+  Screen: Forecast (wireframes/forecast-success.html)
+  State: Abschlag change sent (success). Action confirmation after user requests Abschlag adjustment.
+  Exit actions: Back to home / Back to forecast.
+-->
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Forecast (change sent) — Electro Depo (wireframe)</title>
+  <link rel="stylesheet" href="../_nav/nav.css">
+  <link rel="stylesheet" href="_frame.css">
+</head>
+<body data-root="../" class="wireframe-page">
+  <div class="wf-page">
+  <div class="device">
+    <div class="app">
+      <!-- Global navigation (identical across product screens): sidebar, desktop. -->
+      <aside class="sidebar" aria-label="Product navigation">
+        <div class="brand">
+          <p class="brand-name">Electro Depo</p>
+          <p class="brand-tag">Independent electricity account</p>
+        </div>
+
+        <nav class="global-nav" aria-label="Primary">
+          <p class="nav-label">Navigation</p>
+          <ul>
+            <li><a href="home.html">Home</a></li>
+            <li><a href="readings.html">Readings</a></li>
+            <li><a href="forecast.html" aria-current="page">Money</a></li>
+          </ul>
+        </nav>
+
+        <div class="nav-meta">
+          <p class="nav-label">Account</p>
+          <p>Lena Fischer<br><span class="status">Signed in</span></p>
+          <p><a href="contract.html">Contract and meter</a></p>
+          <p>English / Deutsch</p>
+        </div>
+      </aside>
+
+      <div class="main-column">
+        <header class="page-header">
+          <div>
+            <p class="eyebrow">Forecast</p>
+            <h1>Year-end forecast</h1>
+            <p>Your monthly advance change request was sent.</p>
+          </div>
+          <div class="header-meta">
+            <p><strong>Contract:</strong> Stadtwerke Berlin · Single-rate apartment</p>
+            <p><strong>Customer no.:</strong> 104-889-210</p>
+            <p><strong>Meter no. (Zählernummer):</strong> 1EMH00 734 821</p>
+          </div>
+        </header>
+
+        <main class="content" id="main-content">
+
+          <section class="zone" aria-labelledby="zone-summary-heading">
+            <div class="zone-header">
+              <p class="eyebrow">Zone: Forecast summary</p>
+              <h2 id="zone-summary-heading">Abschlag change request sent</h2>
+              <p>Your request to change the monthly advance was sent.</p>
+            </div>
+            <p class="message"><strong>Request sent.</strong> You asked to change your monthly advance (Abschlag) from €91.00 to €85.00 per month. Your supplier will confirm the change.</p>
+            <dl class="key-value" style="margin-top:12px;">
+              <dt>Previous Abschlag</dt><dd>€91.00 / month</dd>
+              <dt>Requested Abschlag</dt><dd>€85.00 / month</dd>
+              <dt>Expected effect</dt><dd>Smaller refund/back-payment gap by year end</dd>
+              <dt>Status</dt><dd><span class="status">Change request sent</span></dd>
+            </dl>
+            <div class="form-actions">
+              <a class="button button-primary" href="home.html">Back to home</a>
+              <a class="button button-secondary" href="forecast.html">Back to forecast</a>
+            </div>
+            <p class="page-note">Next step: nothing else to do now. Watch for supplier confirmation.</p>
+          </section>
+
+        </main>
+      </div>
+    </div>
+  </div>
+  </div>
+
+  <script src="../_nav/tree.js"></script>
+  <script src="../_nav/nav.js"></script>
+</body>
+</html>

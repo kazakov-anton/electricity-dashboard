@@ -1,0 +1,140 @@
+<!--
+  Screen: Contract and meter (wireframes/contract-meter-change.html)
+  State: Record a meter change. From flows.md J3: "Record the meter change: new Zählernummer, start reading".
+  JTBD: J1 correct value / J3 fix refusal caused by replaced meter.
+  Exit actions: Save meter change or Cancel (not a dead end).
+-->
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contract and meter (meter change) — Electro Depo (wireframe)</title>
+  <link rel="stylesheet" href="../_nav/nav.css">
+  <link rel="stylesheet" href="_frame.css">
+</head>
+<body data-root="../" class="wireframe-page">
+  <div class="wf-page">
+  <div class="device">
+    <div class="app">
+      <!-- Global navigation (identical across product screens): sidebar, desktop. -->
+      <aside class="sidebar" aria-label="Product navigation">
+        <div class="brand">
+          <p class="brand-name">Electro Depo</p>
+          <p class="brand-tag">Independent electricity account</p>
+        </div>
+
+        <nav class="global-nav" aria-label="Primary">
+          <p class="nav-label">Navigation</p>
+          <ul>
+            <li><a href="home.html">Home</a></li>
+            <li><a href="readings.html">Readings</a></li>
+            <li><a href="forecast.html">Money</a></li>
+          </ul>
+        </nav>
+
+        <div class="nav-meta">
+          <p class="nav-label">Account</p>
+          <p>Lena Fischer<br><span class="status">Signed in</span></p>
+          <p><a href="contract.html">Contract and meter</a></p>
+          <p>English / Deutsch</p>
+        </div>
+      </aside>
+
+      <div class="main-column">
+        <header class="page-header">
+          <div>
+            <p class="eyebrow">Contract and meter</p>
+            <h1>Record a meter change</h1>
+            <p>Register the new meter so your readings stay correct.</p>
+          </div>
+          <div class="header-meta">
+            <p><strong>Contract:</strong> Stadtwerke Berlin · Single-rate apartment</p>
+            <p><strong>Customer no.:</strong> 104-889-210</p>
+            <p><strong>Meter no. (Zählernummer):</strong> 1EMH00 734 821</p>
+          </div>
+        </header>
+
+        <main class="content" id="main-content">
+
+          <div class="grid-2">
+            <section class="zone" aria-labelledby="zone-meter-heading">
+              <div class="zone-header">
+                <p class="eyebrow">Zone: Meter details</p>
+                <h2 id="zone-meter-heading">Record a meter change</h2>
+                <p>Use this when your meter was replaced. We keep the old meter history and start the new meter from its first reading.</p>
+              </div>
+
+              <form action="#" method="post">
+                <dl class="key-value" style="margin-bottom:16px;">
+                  <dt>Current meter (will be marked replaced)</dt>
+                  <dd>1EMH00 734 821 · Single-rate · last reading 12,987 kWh (22 Dec 2026)</dd>
+                </dl>
+                <div class="form-grid">
+                  <div class="field">
+                    <label for="new-meter">New meter number (Zählernummer)</label>
+                    <p class="hint" id="new-meter-hint">Enter the number shown on the new meter.</p>
+                    <input id="new-meter" name="new-meter" type="text" value="" aria-describedby="new-meter-hint" placeholder="e.g. 1EMH00 999 002">
+                  </div>
+                  <div class="field">
+                    <label for="meter-type">Meter type</label>
+                    <select id="meter-type" name="meter-type">
+                      <option selected>Single-rate (1 value)</option>
+                      <option>2-zone (HT/NT, day/night)</option>
+                      <option>3-zone (peak / semi-peak / night)</option>
+                    </select>
+                  </div>
+                  <div class="field">
+                    <label for="marktlokation">Location ID (Marktlokations-ID, optional)</label>
+                    <p class="hint" id="marktlokation-hint">Only if shown on your documents.</p>
+                    <input id="marktlokation" name="marktlokation" type="text" value="" aria-describedby="marktlokation-hint" placeholder="e.g. DE000...">
+                  </div>
+                  <div class="field">
+                    <label for="start-reading">New meter start reading (kWh)</label>
+                    <p class="hint" id="start-reading-hint">The value shown on the new meter on the day it was installed.</p>
+                    <input id="start-reading" name="start-reading" type="text" inputmode="numeric" value="" aria-describedby="start-reading-hint" placeholder="e.g. 000001">
+                  </div>
+                  <div class="field">
+                    <label for="change-date">Change date</label>
+                    <p class="hint" id="change-date-hint">The day the meter was replaced.</p>
+                    <input id="change-date" name="change-date" type="text" value="22 Dec 2026" aria-describedby="change-date-hint">
+                  </div>
+                </div>
+                <div class="form-actions">
+                  <a class="button button-primary" href="contract-success.html">Save meter change</a>
+                  <a class="button button-secondary" href="contract-validation-error.html">Example: invalid value</a>
+                  <a class="button button-secondary" href="contract.html">Cancel</a>
+                </div>
+                <p class="page-note">Primary action for this zone: save the new meter so future readings use the correct meter. After saving, return to Home or the reading to enter the reading for the new meter.</p>
+              </form>
+            </section>
+
+            <section class="zone" aria-labelledby="zone-contract-heading">
+              <div class="zone-header">
+                <p class="eyebrow">Zone: Contract details</p>
+                <h2 id="zone-contract-heading">Contract (unchanged)</h2>
+                <p>Contract details stay the same when a meter is replaced.</p>
+              </div>
+              <dl class="key-value">
+                <dt>Supplier</dt><dd>Stadtwerke Berlin (connected)</dd>
+                <dt>Customer number (Kundennummer)</dt><dd>104-889-210</dd>
+                <dt>Contract account (Vertragskonto)</dt><dd>VK-889210-001</dd>
+                <dt>Billing model</dt><dd>Monthly advance (Abschlag) + yearly settlement</dd>
+                <dt>Monthly advance (Abschlag)</dt><dd>€91.00 / month</dd>
+                <dt>Tariff (Arbeitspreis / Grundpreis)</dt><dd>34.20 ct/kWh + €12.90 / month</dd>
+                <dt>Delivery start</dt><dd>1 Mar 2023</dd>
+                <dt>Reading due window</dt><dd>20–25 each month</dd>
+              </dl>
+            </section>
+          </div>
+
+        </main>
+      </div>
+    </div>
+  </div>
+  </div>
+
+  <script src="../_nav/tree.js"></script>
+  <script src="../_nav/nav.js"></script>
+</body>
+</html>

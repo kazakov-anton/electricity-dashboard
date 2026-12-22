@@ -1,0 +1,102 @@
+<!--
+  Screen: Reading (wireframes/reading-proof.html)
+  State: Proof/confirmation view. From flows.md J2: open submission confirmation -> proof shows values, dates, time sent, meter/contract numbers, status.
+  Exit actions: download/copy/send proof, back to reading.
+-->
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Reading (proof) — Electro Depo (wireframe)</title>
+  <link rel="stylesheet" href="../_nav/nav.css">
+  <link rel="stylesheet" href="_frame.css">
+</head>
+<body data-root="../" class="wireframe-page">
+  <div class="wf-page">
+  <div class="device">
+    <div class="app">
+      <!-- Global navigation (identical across product screens): sidebar, desktop. -->
+      <aside class="sidebar" aria-label="Product navigation">
+        <div class="brand">
+          <p class="brand-name">Electro Depo</p>
+          <p class="brand-tag">Independent electricity account</p>
+        </div>
+
+        <nav class="global-nav" aria-label="Primary">
+          <p class="nav-label">Navigation</p>
+          <ul>
+            <li><a href="home.html">Home</a></li>
+            <li><a href="readings.html" aria-current="page">Readings</a></li>
+            <li><a href="forecast.html">Money</a></li>
+          </ul>
+        </nav>
+
+        <div class="nav-meta">
+          <p class="nav-label">Account</p>
+          <p>Lena Fischer<br><span class="status">Signed in</span></p>
+          <p><a href="contract.html">Contract and meter</a></p>
+          <p>English / Deutsch</p>
+        </div>
+      </aside>
+
+      <div class="main-column">
+        <header class="page-header">
+          <div>
+            <p class="eyebrow">Reading</p>
+            <h1>Meter reading</h1>
+            <p>One reading: status, details, and proof.</p>
+          </div>
+          <div class="header-meta">
+            <p><strong>Contract:</strong> Stadtwerke Berlin · Single-rate apartment</p>
+            <p><strong>Customer no.:</strong> 104-889-210</p>
+            <p><strong>Meter no. (Zählernummer):</strong> 1EMH00 734 821</p>
+          </div>
+        </header>
+
+        <main class="content" id="main-content">
+
+          <div class="grid-2">
+            <section class="zone" aria-labelledby="zone-proof-heading">
+              <div class="zone-header"><p class="eyebrow">Zone: Submission confirmation (proof)</p><h2 id="zone-proof-heading">Proof of reading</h2><p>Keep this as proof of what you sent and when.</p></div>
+              <p><span class="status">Accepted</span></p>
+              <dl class="key-value" style="margin-top:12px;">
+                <dt>Reading value</dt><dd><strong class="value-strong">12,987 kWh</strong></dd>
+                <dt>Reading date</dt><dd>22 Dec 2026</dd>
+                <dt>Submitted (sent)</dt><dd>22 Dec 2026, 09:14</dd>
+                <dt>Accepted by supplier</dt><dd>22 Dec 2026, 09:15</dd>
+                <dt>Meter number (Zählernummer)</dt><dd>1EMH00 734 821</dd>
+                <dt>Customer number (Kundennummer)</dt><dd>104-889-210</dd>
+                <dt>Contract account (Vertragskonto)</dt><dd>VK-889210-001</dd>
+                <dt>Supplier</dt><dd>Stadtwerke Berlin (connected)</dd>
+                <dt>Delivery channel</dt><dd>Sent directly to supplier</dd>
+              </dl>
+              <div class="form-actions">
+                <a class="button button-primary" href="reading.html">Download PDF (saved)</a>
+                <a class="button button-secondary" href="mailto:service@stadtwerke-berlin.example?subject=Meter%20reading%20proof%201EMH00%20734%20821&body=Hello%2C%0A%0APlease%20find%20my%20meter%20reading%20proof%20details%20below.%0AReading%3A%2012%2C987%20kWh%0AReading%20date%3A%2022%20Dec%202026%0ASubmitted%3A%2022%20Dec%202026%2C%2009%3A14%0AStatus%3A%20Accepted%20(22%20Dec%202026%2C%2009%3A15)%0AMeter%20number%20(Z%C3%A4hlernummer)%3A%201EMH00%20734%20821%0ACustomer%20number%20(Kundennummer)%3A%20104-889-210%0AContract%20account%20(Vertragskonto)%3A%20VK-889210-001%0ASupplier%3A%20Stadtwerke%20Berlin%0A">Send proof by email</a>
+                <a class="button button-secondary" href="reading-proof-error.html">PDF could not be created</a>
+                <a class="button button-secondary" href="reading.html">Back to reading</a>
+                <a class="button button-secondary" href="readings.html">Back to reading history</a>
+              </div>
+              <p class="page-note">Primary action for this zone: download or copy the proof. You can also send it by email to the supplier.</p>
+            </section>
+            <section class="zone" aria-labelledby="zone-details-heading">
+              <div class="zone-header"><p class="eyebrow">Zone: Reading details</p><h2 id="zone-details-heading">What this proof is for</h2></div>
+              <p class="message">This confirmation shows what was sent, when it was sent, and the supplier status. You can use it if a bill ignores your reading or if you need to contact the supplier.</p>
+              <div class="form-actions" style="margin-top:16px;">
+                <a class="button button-secondary" href="readings.html">Back to reading history</a>
+                <a class="button button-secondary" href="home.html">Back to home</a>
+              </div>
+            </section>
+          </div>
+
+        </main>
+      </div>
+    </div>
+  </div>
+  </div>
+
+  <script src="../_nav/tree.js"></script>
+  <script src="../_nav/nav.js"></script>
+</body>
+</html>

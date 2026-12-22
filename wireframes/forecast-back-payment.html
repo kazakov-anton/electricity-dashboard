@@ -1,0 +1,146 @@
+<!--
+  Screen: Forecast (wireframes/forecast-back-payment.html)
+  State: Back-payment expected (Nachzahlung). From sitemap/flows J0: Abschlag not enough -> suggestion to adjust.
+  JTBD: J4/E2.
+  Exit actions: send change request, or back to home.
+-->
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Forecast (back-payment) — Electro Depo (wireframe)</title>
+  <link rel="stylesheet" href="../_nav/nav.css">
+  <link rel="stylesheet" href="_frame.css">
+</head>
+<body data-root="../" class="wireframe-page">
+  <div class="wf-page">
+  <div class="device">
+    <div class="app">
+      <!-- Global navigation (identical across product screens): sidebar, desktop. -->
+      <aside class="sidebar" aria-label="Product navigation">
+        <div class="brand">
+          <p class="brand-name">Electro Depo</p>
+          <p class="brand-tag">Independent electricity account</p>
+        </div>
+
+        <nav class="global-nav" aria-label="Primary">
+          <p class="nav-label">Navigation</p>
+          <ul>
+            <li><a href="home.html">Home</a></li>
+            <li><a href="readings.html">Readings</a></li>
+            <li><a href="forecast.html" aria-current="page">Money</a></li>
+          </ul>
+        </nav>
+
+        <div class="nav-meta">
+          <p class="nav-label">Account</p>
+          <p>Lena Fischer<br><span class="status">Signed in</span></p>
+          <p><a href="contract.html">Contract and meter</a></p>
+          <p>English / Deutsch</p>
+        </div>
+      </aside>
+
+      <div class="main-column">
+        <header class="page-header">
+          <div>
+            <p class="eyebrow">Forecast</p>
+            <h1>Year-end forecast</h1>
+            <p>See whether your monthly advance (Abschlag) covers your real use and what to expect at year end.</p>
+          </div>
+          <div class="header-meta">
+            <p><strong>Contract:</strong> Stadtwerke Berlin · Single-rate apartment</p>
+            <p><strong>Customer no.:</strong> 104-889-210</p>
+            <p><strong>Meter no. (Zählernummer):</strong> 1EMH00 734 821</p>
+          </div>
+        </header>
+
+        <main class="content" id="main-content">
+
+          <section class="zone" aria-labelledby="zone-summary-heading">
+            <div class="zone-header">
+              <p class="eyebrow">Zone: Forecast summary</p>
+              <h2 id="zone-summary-heading">Year-end forecast</h2>
+              <p>Based on your accepted readings and your monthly advance payments (Abschlag).</p>
+            </div>
+
+            <div class="grid-2">
+              <div class="stack">
+                <p><span class="status">Back-payment expected (Nachzahlung)</span></p>
+                <p class="value-xl">€96.00</p>
+                <p class="message"><strong>Plain language:</strong> at the end of your billing year, you may need to pay about about €96.00 extra at year end. Your monthly advance (Abschlag) is lower than your expected cost so far.</p>
+                <dl class="key-value">
+                  <dt>Billing year</dt><dd>1 Jan 2026 – 31 Dec 2026</dd>
+                  <dt>Forecast date</dt><dd>22 Dec 2026 (based on accepted readings up to 22 Dec 2026)</dd>
+                  <dt>Next step</dt><dd>Consider increasing your Abschlag to avoid a larger back-payment.</dd>
+                </dl>
+              </div>
+              <div class="stack">
+                <h3>What to do (primary action)</h3>
+                <p class="page-note">Primary action for this zone: review the forecast. If it changes a lot, adjust your monthly advance below.</p>
+                <div class="form-actions">
+                  <a class="button button-secondary" href="home.html">Back to home</a>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <div class="grid-2">
+            <section class="zone" aria-labelledby="zone-breakdown-heading">
+              <div class="zone-header">
+                <p class="eyebrow">Zone: Calculation breakdown</p>
+                <h2 id="zone-breakdown-heading">How this was calculated</h2>
+                <p>Every number explained (plain language).</p>
+              </div>
+              <table>
+                <caption>Forecast calculation (estimate)</caption>
+                <tbody>
+                  <tr><th scope="row">Consumption so far (accepted readings)</th><td>3,180 kWh</td></tr>
+                  <tr><th scope="row">Expected consumption by year end</th><td>3,470 kWh</td></tr>
+                  <tr><th scope="row">Work price (Arbeitspreis)</th><td>34.20 ct/kWh × 3,470 kWh = €1,186.74</td></tr>
+                  <tr><th scope="row">Base price (Grundpreis)</th><td>€12.90 × 12 months = €154.80</td></tr>
+                  <tr><th scope="row">Expected yearly cost</th><td>€1,341.54</td></tr>
+                  <tr><th scope="row">Abschlag paid so far</th><td>€1,001.00 (11 payments of €91.00)</td></tr>
+                  <tr><th scope="row">Expected Abschlag by year end</th><td>€1,092.00 (12 × €91.00)</td></tr>
+                  <tr><th scope="row">Expected result</th><td><strong>€96.00 back-payment (Nachzahlung)</strong></td></tr>
+                </tbody>
+              </table>
+              <p class="page-note" style="margin-top:12px;">This is an estimate. The final amount is confirmed in your yearly settlement.</p>
+            </section>
+
+            <section class="zone" aria-labelledby="zone-adjust-heading">
+              <div class="zone-header">
+                <p class="eyebrow">Zone: Adjust monthly advance</p>
+                <h2 id="zone-adjust-heading">Monthly advance (Abschlag)</h2>
+                <p>Change your advance if the forecast shows a big gap.</p>
+              </div>
+              <dl class="key-value">
+                <dt>Current Abschlag</dt><dd><strong class="value-strong">€91.00</strong> / month</dd>
+                <dt>Recommended Abschlag</dt><dd>€112.00 / month (based on current forecast)</dd>
+                <dt>Difference</dt><dd>€21.00 more per month</dd>
+              </dl>
+              <form action="#" method="post" style="margin-top:16px;">
+                <div class="field">
+                  <label for="new-abschlag">New monthly advance (Abschlag)</label>
+                  <p class="hint" id="new-abschlag-hint">Current: €91.00. Recommended: €112.00. You can keep your current amount.</p>
+                  <input id="new-abschlag" name="new-abschlag" type="text" value="€112.00" aria-describedby="new-abschlag-hint">
+                </div>
+                <div class="form-actions">
+                  <a class="button button-primary" href="forecast-success.html">Send change request</a>
+                  <a class="button button-secondary" href="forecast.html">See refund example</a>
+                </div>
+                <p class="page-note">Primary action for this zone: send a request to adjust your Abschlag.</p>
+              </form>
+            </section>
+          </div>
+
+        </main>
+      </div>
+    </div>
+  </div>
+  </div>
+
+  <script src="../_nav/tree.js"></script>
+  <script src="../_nav/nav.js"></script>
+</body>
+</html>

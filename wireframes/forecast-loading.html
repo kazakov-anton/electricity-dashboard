@@ -1,0 +1,82 @@
+<!--
+  Screen: Forecast (wireframes/forecast-loading.html)
+  State: Loading. Waiting for forecast calculation and contract data.
+-->
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Forecast (loading) — Electro Depo (wireframe)</title>
+  <link rel="stylesheet" href="../_nav/nav.css">
+  <link rel="stylesheet" href="_frame.css">
+</head>
+<body data-root="../" class="wireframe-page">
+  <div class="wf-page">
+  <div class="device">
+    <div class="app">
+      <!-- Global navigation (identical across product screens): sidebar, desktop. -->
+      <aside class="sidebar" aria-label="Product navigation">
+        <div class="brand">
+          <p class="brand-name">Electro Depo</p>
+          <p class="brand-tag">Independent electricity account</p>
+        </div>
+
+        <nav class="global-nav" aria-label="Primary">
+          <p class="nav-label">Navigation</p>
+          <ul>
+            <li><a href="home.html">Home</a></li>
+            <li><a href="readings.html">Readings</a></li>
+            <li><a href="forecast.html" aria-current="page">Money</a></li>
+          </ul>
+        </nav>
+
+        <div class="nav-meta">
+          <p class="nav-label">Account</p>
+          <p>Lena Fischer<br><span class="status">Signed in</span></p>
+          <p><a href="contract.html">Contract and meter</a></p>
+          <p>English / Deutsch</p>
+        </div>
+      </aside>
+
+      <div class="main-column">
+        <header class="page-header">
+          <div>
+            <p class="eyebrow">Forecast</p>
+            <h1>Year-end forecast</h1>
+            <p>Loading your forecast.</p>
+          </div>
+          <div class="header-meta">
+            <p><strong>Contract:</strong> Stadtwerke Berlin · Single-rate apartment</p>
+            <p><strong>Customer no.:</strong> 104-889-210</p>
+            <p><strong>Meter no. (Zählernummer):</strong> 1EMH00 734 821</p>
+          </div>
+        </header>
+
+        <main class="content" id="main-content">
+
+          <section class="zone" aria-labelledby="zone-summary-heading">
+            <div class="zone-header">
+              <p class="eyebrow">Zone: Forecast summary</p>
+              <h2 id="zone-summary-heading">Year-end forecast</h2>
+              <p>Loading your forecast.</p>
+            </div>
+            <p class="status">Loading</p>
+            <div class="placeholder" aria-hidden="true">Loading forecast result, amount, and recommendation</div>
+            <div class="form-actions"><a class="button button-primary" href="forecast.html">Continue to forecast</a></div>
+          </section>
+          <div class="grid-2">
+            <section class="zone"><div class="zone-header"><p class="eyebrow">Zone: Calculation breakdown</p><h2>How this was calculated</h2></div><div class="placeholder" aria-hidden="true">Loading calculation breakdown</div></section>
+            <section class="zone"><div class="zone-header"><p class="eyebrow">Zone: Adjust monthly advance</p><h2>Monthly advance (Abschlag)</h2></div><div class="placeholder" aria-hidden="true">Loading Abschlag recommendation</div></section>
+          </div>
+
+        </main>
+      </div>
+    </div>
+  </div>
+  </div>
+
+  <script src="../_nav/tree.js"></script>
+  <script src="../_nav/nav.js"></script>
+</body>
+</html>

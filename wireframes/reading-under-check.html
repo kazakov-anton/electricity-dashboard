@@ -1,0 +1,99 @@
+<!--
+  Screen: Reading (wireframes/reading-under-check.html)
+  State: Under check by supplier [?]. From sitemap status note.
+  Exit actions: back to home/history; check back later.
+-->
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Reading (under check) — Electro Depo (wireframe)</title>
+  <link rel="stylesheet" href="../_nav/nav.css">
+  <link rel="stylesheet" href="_frame.css">
+</head>
+<body data-root="../" class="wireframe-page">
+  <div class="wf-page">
+  <div class="device">
+    <div class="app">
+      <!-- Global navigation (identical across product screens): sidebar, desktop. -->
+      <aside class="sidebar" aria-label="Product navigation">
+        <div class="brand">
+          <p class="brand-name">Electro Depo</p>
+          <p class="brand-tag">Independent electricity account</p>
+        </div>
+
+        <nav class="global-nav" aria-label="Primary">
+          <p class="nav-label">Navigation</p>
+          <ul>
+            <li><a href="home.html">Home</a></li>
+            <li><a href="readings.html" aria-current="page">Readings</a></li>
+            <li><a href="forecast.html">Money</a></li>
+          </ul>
+        </nav>
+
+        <div class="nav-meta">
+          <p class="nav-label">Account</p>
+          <p>Lena Fischer<br><span class="status">Signed in</span></p>
+          <p><a href="contract.html">Contract and meter</a></p>
+          <p>English / Deutsch</p>
+        </div>
+      </aside>
+
+      <div class="main-column">
+        <header class="page-header">
+          <div>
+            <p class="eyebrow">Reading</p>
+            <h1>Meter reading</h1>
+            <p>One reading: status, details, and proof.</p>
+          </div>
+          <div class="header-meta">
+            <p><strong>Contract:</strong> Stadtwerke Berlin · Single-rate apartment</p>
+            <p><strong>Customer no.:</strong> 104-889-210</p>
+            <p><strong>Meter no. (Zählernummer):</strong> 1EMH00 734 821</p>
+          </div>
+        </header>
+
+        <main class="content" id="main-content">
+
+          <div class="grid-2">
+            <section class="zone" aria-labelledby="zone-status-heading">
+              <div class="zone-header"><p class="eyebrow">Zone: Reading status</p><h2 id="zone-status-heading">Status: Under check</h2><p>The supplier is checking this reading.</p></div>
+              <p><span class="status">Under check by supplier</span></p>
+              <dl class="key-value" style="margin-top:12px;">
+                <dt>Reading value</dt><dd><strong class="value-strong">12,987 kWh</strong></dd>
+                <dt>Reading date</dt><dd>22 Dec 2026</dd>
+                <dt>Sent</dt><dd>22 Dec 2026, 09:14</dd>
+                <dt>Supplier</dt><dd>Stadtwerke Berlin (connected)</dd>
+              </dl>
+              <p class="message" style="margin-top:12px;"><strong>No action needed now.</strong> The supplier is checking this reading. The forecast may stay unchanged until the check is finished.</p>
+              <div class="form-actions">
+                <a class="button button-primary" href="reading.html">Reading accepted (refresh status)</a>
+                <a class="button button-secondary" href="reading-rejected.html">Reading rejected (see reason)</a>
+                <a class="button button-secondary" href="reading-proof.html">View submission confirmation (proof)</a>
+                <a class="button button-secondary" href="forecast-not-updated.html">See forecast (not updated yet)</a>
+                <a class="button button-secondary" href="home.html">Back to home</a>
+                <a class="button button-secondary" href="readings.html">Back to reading history</a>
+              </div>
+            </section>
+            <section class="zone" aria-labelledby="zone-details-heading">
+              <div class="zone-header"><p class="eyebrow">Zone: Reading details</p><h2 id="zone-details-heading">Details</h2></div>
+              <dl class="key-value">
+                <dt>Meter number (Zählernummer)</dt><dd>1EMH00 734 821</dd>
+                <dt>Previous reading</dt><dd>12,634 kWh (20 Nov 2026)</dd>
+                <dt>Customer number (Kundennummer)</dt><dd>104-889-210</dd>
+                <dt>Contract account (Vertragskonto)</dt><dd>VK-889210-001</dd>
+              </dl>
+            </section>
+          </div>
+
+        </main>
+      </div>
+    </div>
+  </div>
+  </div>
+
+  <script src="../_nav/tree.js"></script>
+  <script src="../_nav/nav.js"></script>
+</body>
+</html>

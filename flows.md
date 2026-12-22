@@ -274,14 +274,98 @@ flowchart TD
 
 ---
 
+## P5 / J4 — Know if the monthly advance covers real use
+
+[J4 in jtbd.md](jtbd.md#related-jobs-on-the-path-to-the-main-job) · Persona: The Confirmer (primary, Abschlag contract). From home or Money to a clear forecast and an optional Abschlag adjustment.
+
+**Where the user arrives from:** `home.html` (forecast figure / "See forecast details"), or global nav **Money** (`forecast.html` for an Abschlag contract).
+
+```mermaid
+flowchart TD
+    S([User wants to know if the Abschlag is enough]) --> H["Home — main — home.html"]
+    H --> F0["Forecast — forecast.html"]
+    M[Money nav] --> F0
+    F0 --> L("Loading forecast"):::loading
+    L --> L1{"Forecast loaded?"}
+    L1 -->|no| E("Error: could not load forecast. Retry"):::error
+    E --> L
+    L1 -->|yes| ST{"Result?"}
+    ST -->|Refund expected| R1("Refund expected: amount, breakdown, reason")
+    ST -->|Back-payment expected| R2("Back-payment expected: amount, breakdown, reason")
+    ST -->|Reading under check| R3("Forecast not updated: reading under check"):::error
+    R3 --> RD["Reading — reading.html"]
+    RD --> F0
+    R1 --> A{"Adjust Abschlag?"}
+    R2 --> A
+    A -->|no| END(["Job closed: user knows the forecast"]):::success
+    A -->|yes| SND("Send change request")
+    SND --> S1{"Request saved?"}
+    S1 -->|no| E2("Error: could not send request. Retry"):::error
+    E2 --> SND
+    S1 -->|yes| OK(["Abschlag change sent (success)"]):::success
+    OK --> H
+
+    classDef loading fill:#1b2233,stroke:#34466a,color:#a9c4f0
+    classDef error fill:#2a1d1b,stroke:#6a3a32,color:#f0b4a6
+    classDef success fill:#1a2a1f,stroke:#36503d,color:#b9dbbf
+```
+
+**Where they go next:** back to `home.html`, or to `reading.html` if the forecast is not updated because a reading is under check.
+
+---
+
+## P6 / J5 — Pay the period's bill at once and on time
+
+[J5 in jtbd.md](jtbd.md#related-jobs-on-the-path-to-the-main-job) · Persona: The Pay-per-reading customer (monthly-bill contract); also The Confirmer for a yearly settlement. From home/Money to a paid bill.
+
+**Where the user arrives from:** `home.html` ("what to pay" / bill link), or global nav **Money** (`bill.html` for a monthly-bill contract or yearly settlement).
+
+```mermaid
+flowchart TD
+    S([Bill is due or user wants to pay]) --> H["Home — main — home.html"]
+    M[Money nav] --> B["Bill — bill.html"]
+    H --> B
+    B --> L("Loading bill"):::loading
+    L --> L1{"Bill loaded?"}
+    L1 -->|no| E("Error: could not load bill. Retry"):::error
+    E --> L
+    L1 -->|yes| ST{"Bill status?"}
+    ST -->|Expected, not issued yet| EX("Expected: bill not issued yet"):::empty
+    EX --> RD["Reading — reading.html"]
+    RD --> B
+    ST -->|Covered by direct debit| DD("Covered by direct debit: no action needed")
+    DD --> OK0(["Job closed: will be debited"]):::success
+    ST -->|Paid| PD("Paid: receipt/status shown")
+    PD --> OKP(["Job closed: already paid"]):::success
+    ST -->|Due / Overdue| PAY("Open pay panel")
+    PAY --> MTH{"Payment method?"}
+    MTH -->|Bank transfer / SEPA / card / wallet| CONF("Confirm payment")
+    CONF --> RES{"Payment completed?"}
+    RES -->|no| FAIL("Payment failed: retry or choose another method"):::error
+    FAIL --> PAY
+    RES -->|yes| DONE("Payment done (success)"):::success
+    DONE --> H
+    DONE --> B2["Bill — bill.html (paid)"]
+
+    classDef loading fill:#1b2233,stroke:#34466a,color:#a9c4f0
+    classDef empty fill:#262a25,stroke:#4a4f48,color:#c9cdc6
+    classDef error fill:#2a1d1b,stroke:#6a3a32,color:#f0b4a6
+    classDef success fill:#1a2a1f,stroke:#36503d,color:#b9dbbf
+```
+
+**Where they go next:** back to `home.html`, or stay on `bill.html` (paid/covered). If the bill is only expected, the user can go to `reading.html` to check the reading that the bill depends on.
+
+---
+
 ## Screens used
 
 | Screen (sitemap.md) | File | Flows |
 |---|---|---|
-| Home — main | `home.html` | J0, J2, J3 |
-| Reading | `reading.html` | J2, J3 |
+| Home — main | `home.html` | J0, J2, J3, J4, J5 |
+| Reading | `reading.html` | J2, J3, J4, J5 |
 | Reading history | `readings.html` | J2 |
-| Forecast | `forecast.html` | J0 |
+| Forecast | `forecast.html` | J0, J4 |
+| Bill | `bill.html` | J5 |
 | Contract and meter | `contract.html` | J0, J3 |
 
-No new screen was added to sitemap.md. `bill.html` appears in J0 context (monthly-bill/yearly settlement result) but has no separate flow here (P6, after core). Sign-in is pre-product access (outside sitemap).
+No new screen was added to sitemap.md. Sign-in is pre-product access (outside sitemap).

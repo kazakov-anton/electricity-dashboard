@@ -1,0 +1,102 @@
+<!--
+  Screen: Reading (wireframes/reading-confirmation-ready.html)
+  State: Confirmation ready (non-connected supplier). From flows.md J0: confirmation ready -> send email/download PDF -> mark as submitted.
+  Exit actions: download PDF, open email, mark as submitted.
+-->
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Reading (confirmation ready) — Electro Depo (wireframe)</title>
+  <link rel="stylesheet" href="../_nav/nav.css">
+  <link rel="stylesheet" href="_frame.css">
+</head>
+<body data-root="../" class="wireframe-page">
+  <div class="wf-page">
+  <div class="device">
+    <div class="app">
+      <!-- Global navigation (identical across product screens): sidebar, desktop. -->
+      <aside class="sidebar" aria-label="Product navigation">
+        <div class="brand">
+          <p class="brand-name">Electro Depo</p>
+          <p class="brand-tag">Independent electricity account</p>
+        </div>
+
+        <nav class="global-nav" aria-label="Primary">
+          <p class="nav-label">Navigation</p>
+          <ul>
+            <li><a href="home.html">Home</a></li>
+            <li><a href="readings.html" aria-current="page">Readings</a></li>
+            <li><a href="forecast.html">Money</a></li>
+          </ul>
+        </nav>
+
+        <div class="nav-meta">
+          <p class="nav-label">Account</p>
+          <p>Lena Fischer<br><span class="status">Signed in</span></p>
+          <p><a href="contract.html">Contract and meter</a></p>
+          <p>English / Deutsch</p>
+        </div>
+      </aside>
+
+      <div class="main-column">
+        <header class="page-header">
+          <div>
+            <p class="eyebrow">Reading</p>
+            <h1>Meter reading</h1>
+            <p>One reading: status, details, and proof.</p>
+          </div>
+          <div class="header-meta">
+            <p><strong>Contract:</strong> Stadtwerke Berlin · Single-rate apartment</p>
+            <p><strong>Customer no.:</strong> 104-889-210</p>
+            <p><strong>Meter no. (Zählernummer):</strong> 1EMH00 734 821</p>
+          </div>
+        </header>
+
+        <main class="content" id="main-content">
+
+          <div class="grid-2">
+            <section class="zone" aria-labelledby="zone-status-heading">
+              <div class="zone-header"><p class="eyebrow">Zone: Reading status</p><h2 id="zone-status-heading">Status: Confirmation ready</h2><p>Your supplier is not connected. Send the confirmation yourself, then mark it as submitted.</p></div>
+              <p><span class="status">Confirmation ready</span></p>
+              <dl class="key-value" style="margin-top:12px;">
+                <dt>Reading value</dt><dd><strong class="value-strong">12,987 kWh</strong></dd>
+                <dt>Reading date</dt><dd>22 Dec 2026</dd>
+                <dt>Saved</dt><dd>22 Dec 2026, 09:14</dd>
+                <dt>Supplier</dt><dd>Stadtwerke Musterstadt (not connected)</dd>
+              </dl>
+              <p class="message" style="margin-top:12px;"><strong>Honest status:</strong> Electro Depo cannot confirm delivery to a non-connected supplier. After you send the confirmation, mark it as submitted by you.</p>
+              <div class="form-actions">
+                <a class="button button-primary" href="reading-proof.html">Download PDF confirmation</a>
+                <a class="button button-secondary" href="mailto:ablesen@stadtwerke-musterstadt.example?subject=Meter%20reading%201EMH00%20734%20821&body=Meter%20reading%20proof%0AReading%3A%2012%2C987%20kWh%0AReading%20date%3A%2022%20Dec%202026%0AMeter%20number%20(Z%C3%A4hlernummer)%3A%201EMH00%20734%20821%0ACustomer%20number%20(Kundennummer)%3A%20104-889-210%0AContract%20account%20(Vertragskonto)%3A%20VK-889210-001">Open pre-filled email</a>
+                <a class="button button-secondary" href="reading-marked-submitted.html">Mark as submitted</a>
+              </div>
+              <p class="page-note">If you cannot create the file, copy the identifiers from this page and send them yourself. You can return later if you do not mark it now (status stays Confirmation ready).</p>
+              <div class="form-actions">
+                <a class="button button-secondary" href="reading-proof-error.html">Problem creating PDF</a>
+                <a class="button button-secondary" href="home-confirmation-ready.html">Back to home</a>
+                <a class="button button-secondary" href="readings.html">Back to reading history</a>
+              </div>
+            </section>
+            <section class="zone" aria-labelledby="zone-details-heading">
+              <div class="zone-header"><p class="eyebrow">Zone: Reading details</p><h2 id="zone-details-heading">Details</h2></div>
+              <dl class="key-value">
+                <dt>Meter number (Zählernummer)</dt><dd>1EMH00 734 821</dd>
+                <dt>Customer number (Kundennummer)</dt><dd>104-889-210</dd>
+                <dt>Contract account (Vertragskonto)</dt><dd>VK-889210-001</dd>
+                <dt>Supplier</dt><dd>Stadtwerke Musterstadt (not connected)</dd>
+              </dl>
+            </section>
+          </div>
+
+        </main>
+      </div>
+    </div>
+  </div>
+  </div>
+
+  <script src="../_nav/tree.js"></script>
+  <script src="../_nav/nav.js"></script>
+</body>
+</html>

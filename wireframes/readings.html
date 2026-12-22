@@ -1,0 +1,137 @@
+<!--
+  Screen: Reading history (wireframes/readings.html)
+  Main flow relation (flows.md J2): "Prove a reading later" -> Reading history (readings.html) -> find reading -> Reading (reading.html).
+  JTBD: J2 be able to prove what I sent and when.
+  Base page = functional list view.
+-->
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Reading history — Electro Depo (wireframe)</title>
+  <link rel="stylesheet" href="../_nav/nav.css">
+  <link rel="stylesheet" href="_frame.css">
+</head>
+<body data-root="../" class="wireframe-page">
+  <div class="wf-page">
+  <div class="device">
+    <div class="app">
+      <!-- Global navigation (identical across product screens): sidebar, desktop. -->
+      <aside class="sidebar" aria-label="Product navigation">
+        <div class="brand">
+          <p class="brand-name">Electro Depo</p>
+          <p class="brand-tag">Independent electricity account</p>
+        </div>
+
+        <nav class="global-nav" aria-label="Primary">
+          <p class="nav-label">Navigation</p>
+          <ul>
+            <li><a href="home.html">Home</a></li>
+            <li><a href="readings.html" aria-current="page">Readings</a></li>
+            <li><a href="forecast.html">Money</a></li>
+          </ul>
+        </nav>
+
+        <div class="nav-meta">
+          <p class="nav-label">Account</p>
+          <p>Lena Fischer<br><span class="status">Signed in</span></p>
+          <p><a href="contract.html">Contract and meter</a></p>
+          <p>English / Deutsch</p>
+        </div>
+      </aside>
+
+      <div class="main-column">
+        <header class="page-header">
+          <div>
+            <p class="eyebrow">Readings</p>
+            <h1>Reading history</h1>
+            <p>All readings for this meter, with status and proof.</p>
+          </div>
+          <div class="header-meta">
+            <p><strong>Contract:</strong> Stadtwerke Berlin · Single-rate apartment</p>
+            <p><strong>Customer no.:</strong> 104-889-210</p>
+            <p><strong>Meter no. (Zählernummer):</strong> 1EMH00 734 821</p>
+          </div>
+        </header>
+
+        <main class="content" id="main-content">
+
+          <section class="zone" aria-labelledby="zone-list-heading">
+            <div class="zone-header">
+              <p class="eyebrow">Zone: Reading history</p>
+              <h2 id="zone-list-heading">All readings for this meter</h2>
+              <p>Every reading you submitted, with its status and proof. Use this to check or prove what was sent and when.</p>
+            </div>
+
+            <div class="form-actions" style="margin-top:0;margin-bottom:16px;">
+              <a class="button button-primary" href="home.html">Submit a new reading</a>
+            </div>
+            <p class="page-note">Primary action for this zone: submit a new reading (or open a reading to view proof).</p>
+
+            <div class="table-wrap">
+              <table>
+                <caption>Reading history — 1EMH00 734 821 (single-rate)</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Reading date</th>
+                    <th scope="col">Value</th>
+                    <th scope="col">Consumption</th>
+                    <th scope="col">Status</th>
+                    <th scope="col">Submitted</th>
+                    <th scope="col">Proof</th>
+                    <th scope="col">Action</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>22 Dec 2026</td>
+                    <td>12,987 kWh</td>
+                    <td>353 kWh</td>
+                    <td><span class="status">Accepted</span></td>
+                    <td>22 Dec 2026, 09:14</td>
+                    <td>Saved</td>
+                    <td><a href="reading.html">View reading</a></td>
+                  </tr>
+                  <tr>
+                    <td>20 Nov 2026</td>
+                    <td>12,634 kWh</td>
+                    <td>318 kWh</td>
+                    <td><span class="status">Accepted</span></td>
+                    <td>20 Nov 2026, 18:42</td>
+                    <td>Saved</td>
+                    <td><a href="reading.html">View reading</a></td>
+                  </tr>
+                  <tr>
+                    <td>20 Oct 2026</td>
+                    <td>12,316 kWh</td>
+                    <td>301 kWh</td>
+                    <td><span class="status">Accepted</span></td>
+                    <td>20 Oct 2026, 08:11</td>
+                    <td>Saved</td>
+                    <td><a href="reading.html">View reading</a></td>
+                  </tr>
+                  <tr>
+                    <td>21 Sep 2026</td>
+                    <td>12,015 kWh</td>
+                    <td>289 kWh</td>
+                    <td><span class="status">Accepted</span></td>
+                    <td>21 Sep 2026, 19:05</td>
+                    <td>Saved</td>
+                    <td><a href="reading.html">View reading</a></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+        </main>
+      </div>
+    </div>
+  </div>
+  </div>
+
+  <script src="../_nav/tree.js"></script>
+  <script src="../_nav/nav.js"></script>
+</body>
+</html>

@@ -1,0 +1,131 @@
+<!--
+  Screen: Home — main (wireframes/home-confirmation-ready.html)
+  State: Confirmation ready (not marked submitted). From flows.md J0: non-connected supplier -> Confirmation ready -> send email/download PDF -> Mark as submitted.
+  Exit actions: download PDF, open email, mark as submitted (or leave as ready; not a dead end).
+-->
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Home (confirmation ready) — Electro Depo (wireframe)</title>
+  <link rel="stylesheet" href="../_nav/nav.css">
+  <link rel="stylesheet" href="_frame.css">
+</head>
+<body data-root="../" class="wireframe-page">
+  <div class="wf-page">
+  <div class="device">
+    <div class="app">
+      <!-- Global navigation (identical across product screens): sidebar, desktop. -->
+      <aside class="sidebar" aria-label="Product navigation">
+        <div class="brand">
+          <p class="brand-name">Electro Depo</p>
+          <p class="brand-tag">Independent electricity account</p>
+        </div>
+
+        <nav class="global-nav" aria-label="Primary">
+          <p class="nav-label">Navigation</p>
+          <ul>
+            <li><a href="home.html" aria-current="page">Home</a></li>
+            <li><a href="readings.html">Readings</a></li>
+            <li><a href="forecast.html">Money</a></li>
+          </ul>
+        </nav>
+
+        <div class="nav-meta">
+          <p class="nav-label">Account</p>
+          <p>Lena Fischer<br><span class="status">Signed in</span></p>
+          <p><a href="contract.html">Contract and meter</a></p>
+          <p>English / Deutsch</p>
+        </div>
+      </aside>
+
+      <div class="main-column">
+        <header class="page-header">
+          <div>
+            <p class="eyebrow">Home — main</p>
+            <h1>What to do now</h1>
+            <p>Submit your meter reading and see what you owe, in one place.</p>
+          </div>
+          <div class="header-meta">
+            <p><strong>Contract:</strong> Stadtwerke Berlin · Single-rate apartment</p>
+            <p><strong>Customer no.:</strong> 104-889-210</p>
+            <p><strong>Meter no. (Zählernummer):</strong> 1EMH00 734 821</p>
+          </div>
+        </header>
+
+        <main class="content" id="main-content">
+
+          <div class="grid-2">
+            <section class="zone" aria-labelledby="zone-action-heading">
+              <div class="zone-header">
+                <p class="eyebrow">Zone: What to do now (main job)</p>
+                <h2 id="zone-action-heading">Confirmation ready to send</h2>
+                <p>Your supplier is not connected. Your reading is saved and the confirmation is ready.</p>
+              </div>
+
+              <article class="stack" aria-labelledby="conf-heading">
+                <h3 id="conf-heading">Reading panel (non-connected supplier)</h3>
+                <p><span class="status">Confirmation ready</span></p>
+                <dl class="key-value" style="margin-top:12px;">
+                  <dt>Reading</dt><dd><strong class="value-strong">12,987 kWh</strong></dd>
+                  <dt>Reading date</dt><dd>22 Dec 2026</dd>
+                  <dt>Supplier</dt><dd>Stadtwerke Musterstadt (not connected)</dd>
+                  <dt>Confirmation</dt><dd>PDF and pre-filled email ready (includes meter/contract numbers)</dd>
+                </dl>
+                <p class="message" style="margin-top:12px;"><strong>Next step:</strong> send the confirmation to your supplier, then mark it as submitted. Electro Depo cannot confirm delivery for a non-connected supplier.</p>
+                <div class="form-actions">
+                  <a class="button button-primary" href="reading-proof.html">Download PDF confirmation</a>
+                  <a class="button button-secondary" href="mailto:ablesen@stadtwerke-musterstadt.example?subject=Meter%20reading%201EMH00%20734%20821&body=Meter%20reading%20proof%0AReading%3A%2012%2C987%20kWh%0AReading%20date%3A%2022%20Dec%202026%0AMeter%20number%20(Z%C3%A4hlernummer)%3A%201EMH00%20734%20821%0ACustomer%20number%20(Kundennummer)%3A%20104-889-210%0AContract%20account%20(Vertragskonto)%3A%20VK-889210-001">Open pre-filled email</a>
+                  <a class="button button-secondary" href="reading-marked-submitted.html">Mark as submitted</a>
+                </div>
+                <p class="page-note">If the file cannot be created, open the reading to copy the identifiers by hand. After you mark it as submitted, the reading stays on record as submitted by you (not confirmed by the supplier).</p>
+                <div class="form-actions">
+                  <a class="button button-secondary" href="reading-proof-error.html">Problem creating PDF</a>
+                </div>
+                <p class="page-note">Primary action for this zone: send the confirmation and mark it as submitted.</p>
+              </article>
+            </section>
+
+            <div class="stack">
+              <section class="zone" aria-labelledby="zone-status-heading">
+                <div class="zone-header">
+                  <p class="eyebrow">Zone: Last reading and its status (trust trigger)</p>
+                  <h2 id="zone-status-heading">Last reading</h2>
+                  <p>Status is honest: submitted by you, not confirmed by the supplier.</p>
+                </div>
+                <p><span class="status">Confirmation ready</span> — not marked as submitted yet</p>
+                <dl class="key-value" style="margin-top:12px;">
+                  <dt>Reading</dt><dd><strong class="value-strong">12,987 kWh</strong></dd>
+                  <dt>Saved</dt><dd>22 Dec 2026, 09:14</dd>
+                  <dt>Proof</dt><dd>Confirmation PDF / email available</dd>
+                </dl>
+                <div class="form-actions"><a class="button button-secondary" href="reading.html">View reading and proof</a></div>
+              </section>
+
+              <section class="zone" aria-labelledby="zone-money-heading">
+                <div class="zone-header">
+                  <p class="eyebrow">Zone: What to pay, by when, and status</p>
+                  <h2 id="zone-money-heading">Your amount</h2>
+                  <p>One clear answer for this contract.</p>
+                </div>
+                <dl class="key-value">
+                  <dt>Next monthly advance (Abschlag)</dt><dd><span class="value-strong">€91.00</span></dd>
+                  <dt>Due date</dt><dd>1 Jan 2027</dd>
+                  <dt>Status</dt><dd><span class="status">Covered by direct debit</span> (debit 2 Jan 2027)</dd>
+                  <dt>Year-end forecast</dt><dd><strong>€74.00 refund expected</strong> (Guthaben)</dd>
+                </dl>
+              </section>
+            </div>
+          </div>
+
+        </main>
+      </div>
+    </div>
+  </div>
+  </div>
+
+  <script src="../_nav/tree.js"></script>
+  <script src="../_nav/nav.js"></script>
+</body>
+</html>

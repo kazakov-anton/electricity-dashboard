@@ -1,0 +1,125 @@
+<!--
+  Screen: Contract and meter (wireframes/contract.html)
+  Main flow relation (flows.md J0): "No contract yet" empty state leads here to add supplier/identifiers/meter/tariff; after save user returns to Home.
+  Also supports J1 (meter type/zones define correct reading), J3 (check/fix contract dates), J2 (identifiers for confirmation).
+  JTBD: J1 record the correct value the first time; J0 billing model/tariff define what I owe; J2 identifiers for confirmation.
+  Base page = functional view (active contract).
+-->
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contract and meter — Electro Depo (wireframe)</title>
+  <link rel="stylesheet" href="../_nav/nav.css">
+  <link rel="stylesheet" href="_frame.css">
+</head>
+<body data-root="../" class="wireframe-page">
+  <div class="wf-page">
+  <div class="device">
+    <div class="app">
+      <!-- Global navigation (identical across product screens): sidebar, desktop. -->
+      <aside class="sidebar" aria-label="Product navigation">
+        <div class="brand">
+          <p class="brand-name">Electro Depo</p>
+          <p class="brand-tag">Independent electricity account</p>
+        </div>
+
+        <nav class="global-nav" aria-label="Primary">
+          <p class="nav-label">Navigation</p>
+          <ul>
+            <li><a href="home.html">Home</a></li>
+            <li><a href="readings.html">Readings</a></li>
+            <li><a href="forecast.html">Money</a></li>
+          </ul>
+        </nav>
+
+        <div class="nav-meta">
+          <p class="nav-label">Account</p>
+          <p>Lena Fischer<br><span class="status">Signed in</span></p>
+          <p><a href="contract.html">Contract and meter</a></p>
+          <p>English / Deutsch</p>
+        </div>
+      </aside>
+
+      <div class="main-column">
+        <header class="page-header">
+          <div>
+            <p class="eyebrow">Contract and meter</p>
+            <h1>Contract and meter</h1>
+            <p>Your supplier, contract, and meter details used for readings, amounts, and confirmations.</p>
+          </div>
+          <div class="header-meta">
+            <p><strong>Contract:</strong> Stadtwerke Berlin · Single-rate apartment</p>
+            <p><strong>Customer no.:</strong> 104-889-210</p>
+            <p><strong>Meter no. (Zählernummer):</strong> 1EMH00 734 821</p>
+          </div>
+        </header>
+
+        <main class="content" id="main-content">
+
+          <div class="grid-2">
+            <section class="zone" aria-labelledby="zone-contract-heading">
+              <div class="zone-header">
+                <p class="eyebrow">Zone: Contract details</p>
+                <h2 id="zone-contract-heading">Contract</h2>
+                <p>Your supplier, contract numbers, and billing model. These details are used on your readings and confirmations.</p>
+              </div>
+
+              <p><span class="status">Active</span></p>
+              <dl class="key-value" style="margin-top:12px;">
+                <dt>Supplier</dt><dd>Stadtwerke Berlin (connected — readings can be sent directly)</dd>
+                <dt>Customer number (Kundennummer)</dt><dd>104-889-210</dd>
+                <dt>Contract account (Vertragskonto)</dt><dd>VK-889210-001</dd>
+                <dt>Billing model</dt><dd>Monthly advance payment (Abschlag) + yearly settlement</dd>
+                <dt>Monthly advance (Abschlag)</dt><dd>€91.00 / month</dd>
+                <dt>Tariff (work price / Arbeitspreis)</dt><dd>34.20 ct/kWh</dd>
+                <dt>Tariff (base price / Grundpreis)</dt><dd>€12.90 / month</dd>
+                <dt>Billing year</dt><dd>1 Jan 2026 – 31 Dec 2026</dd>
+                <dt>Delivery start</dt><dd>1 Mar 2023</dd>
+                <dt>Delivery end</dt><dd>Open-ended (no end date)</dd>
+                <dt>Reading due window</dt><dd>20–25 each month</dd>
+              </dl>
+
+              <div class="form-actions">
+                <a class="button button-primary" href="contract-edit.html">Edit contract</a>
+                <a class="button button-secondary" href="contract-meter-change.html">Record meter change</a>
+                <a class="button button-secondary" href="home.html">Back to home</a>
+              </div>
+              <p class="page-note">Primary action for this zone: edit contract details when something changes.</p>
+            </section>
+
+            <section class="zone" aria-labelledby="zone-meter-heading">
+              <div class="zone-header">
+                <p class="eyebrow">Zone: Meter details</p>
+                <h2 id="zone-meter-heading">Meter</h2>
+                <p>The meter defines the reading form (zones and number of digits) and plausibility checks.</p>
+              </div>
+
+              <p><span class="status">Active</span></p>
+              <dl class="key-value" style="margin-top:12px;">
+                <dt>Meter number (Zählernummer)</dt><dd>1EMH00 734 821</dd>
+                <dt>Meter type</dt><dd>Single-rate (1 value)</dd>
+                <dt>Zones</dt><dd>1 (total consumption)</dd>
+                <dt>Digits</dt><dd>6 digits before comma</dd>
+                <dt>Last reading</dt><dd>12,987 kWh (22 Dec 2026, Accepted)</dd>
+                <dt>Location ID (Marktlokations-ID)</dt><dd>DE0001234567890000000000000012345 (optional)</dd>
+              </dl>
+
+              <div class="form-actions">
+                <a class="button button-secondary" href="contract-meter-change.html">Record a meter change</a>
+              </div>
+              <p class="page-note">Primary action for this zone: record a meter change when your meter is replaced.</p>
+            </section>
+          </div>
+
+        </main>
+      </div>
+    </div>
+  </div>
+  </div>
+
+  <script src="../_nav/tree.js"></script>
+  <script src="../_nav/nav.js"></script>
+</body>
+</html>

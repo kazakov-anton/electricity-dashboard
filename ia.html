@@ -474,6 +474,61 @@
     </div>
     <p class="meta" data-i18n-html="ia.resultMeta">Result: no empty rows and no empty columns in the MVP matrix. MVP screens: <code>home.html</code>, <code>reading.html</code>, <code>readings.html</code>, <code>forecast.html</code>, <code>bill.html</code>, <code>contract.html</code>. Deferred: H1, H2.</p>
 
+    <h2 id="wireframes" data-i18n="ia.wireframesTitle">Wireframes</h2>
+    <p class="meta" data-i18n-html="ia.wireframesMeta">Grayscale structural screens for every MVP screen and named state in <a href="sitemap.md">sitemap.md</a>, wired to the scenarios in <a href="flows.md">flows.md</a>. Start at <a href="wireframes/home.html">home.html</a>, or use the live preview and full index in <a href="review.html">review.html</a>.</p>
+
+    <div class="note">
+      <strong data-i18n="ia.wfScopeTitle">Scope.</strong> <span data-i18n-html="ia.wfScopeBody">Structure, hierarchy and zones only, inside a 1280 px desktop <code>.device</code> frame. Shared rules: <a href="wireframes/_conventions.md">_conventions.md</a> and <a href="wireframes/_frame.css">_frame.css</a>. No colour, branding, icons or final UI — that comes with the design system.</span>
+    </div>
+
+    <div class="table-wrap">
+      <table style="min-width:760px;">
+        <thead>
+          <tr>
+            <th data-i18n="ia.wfColScreen">Screen</th>
+            <th data-i18n="ia.wfColPages">Pages</th>
+            <th data-i18n="ia.wfColBase">Base (functional view)</th>
+            <th data-i18n="ia.wfColCoverage">States covered</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td data-i18n="ia.wfHome">Home — main</td><td class="ok">11</td><td><a href="wireframes/home.html" data-i18n-skip><code>home.html</code></a></td><td data-i18n="ia.wfHomeStates">Empty · loading · error · plausibility warning · sending · send failed · success · sent · confirmation ready · nothing due</td></tr>
+          <tr><td data-i18n="ia.wfReadings">Reading history</td><td class="ok">4</td><td><a href="wireframes/readings.html" data-i18n-skip><code>readings.html</code></a></td><td data-i18n="ia.wfReadingsStates">Base list · empty · loading · error</td></tr>
+          <tr><td data-i18n="ia.wfReading">Reading</td><td class="ok">13</td><td><a href="wireframes/reading.html" data-i18n-skip><code>reading.html</code></a></td><td data-i18n="ia.wfReadingStates">Saved · sent · rejected (reason / no reason) · confirmation ready · marked as submitted · under check · correcting · proof · proof error · loading · error</td></tr>
+          <tr><td data-i18n="ia.wfForecast">Forecast</td><td class="ok">6</td><td><a href="wireframes/forecast.html" data-i18n-skip><code>forecast.html</code></a></td><td data-i18n="ia.wfForecastStates">Refund expected · back-payment · not updated · Abschlag change sent · loading · error</td></tr>
+          <tr><td data-i18n="ia.wfBill">Bill</td><td class="ok">10</td><td><a href="wireframes/bill.html" data-i18n-skip><code>bill.html</code></a></td><td data-i18n="ia.wfBillStates">Due · direct debit · paid · overdue · pay panel · payment done · payment failed · expected · loading · error</td></tr>
+          <tr><td data-i18n="ia.wfContract">Contract and meter</td><td class="ok">9</td><td><a href="wireframes/contract.html" data-i18n-skip><code>contract.html</code></a></td><td data-i18n="ia.wfContractStates">Empty · edit · meter change · not started · ended · saved · validation error · error</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="meta" data-i18n-html="ia.wfResultMeta">Total: <strong>53 pages</strong> (6 base screens + 47 states). Every state has a visible exit path; every action label links to the page that performs that action. Full index with live preview: <a href="review.html">review.html</a>.</p>
+
+    <div class="tree-wrap">
+      <div class="detail-card">
+        <h3 data-i18n="ia.wfPrinciplesTitle">Wireframe principles</h3>
+        <table style="min-width:0;">
+          <thead><tr><th data-i18n="ia.tableItem">Item</th><th data-i18n="ia.tableDecision">Decision</th></tr></thead>
+          <tbody>
+            <tr><td data-i18n="ia.wfP1T">Frame and nav</td><td data-i18n-html="ia.wfP1B">1280 px desktop <code>.device</code>; identical product sidebar (Home / Readings / Money) on every screen, plus the repo navigator.</td></tr>
+            <tr><td data-i18n="ia.wfP2T">Content</td><td data-i18n-html="ia.wfP2B">Real domain data for both personas: Lena Fischer / Stadtwerke Berlin (connected, single-rate Abschlag) and Markus Weber / GrünStrom AG (non-connected, 2-zone monthly bill), with 2+ years of readings.</td></tr>
+            <tr><td data-i18n="ia.wfP3T">Flow links</td><td data-i18n-html="ia.wfP3B">Primary actions lead to the next screen or result; loading, error, empty and success states are separate pages with exits — no dead ends.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="detail-card">
+        <h3 data-i18n="ia.wfFixesTitle">Audit fixes (priority order)</h3>
+        <table style="min-width:0;">
+          <thead><tr><th data-i18n="ia.wfFixFile">File</th><th data-i18n="ia.wfFixChange">Fix</th></tr></thead>
+          <tbody>
+            <tr><td><code>wireframes/_frame.css</code></td><td data-i18n-html="ia.wfFixFrame">Fieldset border moved from inline colour to a grayscale token; page layout aligned with the shared navigator.</td></tr>
+            <tr><td><code>wireframes/bill-pay-panel.html</code></td><td data-i18n-html="ia.wfFixBill">Replaced the QR placeholder with concrete GiroCode/EPC details (amount, IBAN, Verwendungszweck).</td></tr>
+            <tr><td><code>wireframes/home-confirmation-ready.html</code></td><td data-i18n-html="ia.wfFixHome">“Download PDF confirmation” now links to <code>reading-proof.html</code>, matching J0/J2.</td></tr>
+            <tr><td data-i18n="ia.wfFixAll">All 53 pages</td><td data-i18n="ia.wfFixVerified">Verified no dead ends, missing states or broken local links.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
     <footer>
       <p data-i18n-html="ia.footer">Electro Depo IA preview. Built from <a href="https://github.com/kazakov-anton/electricity-dashboard/blob/main/sitemap.md">sitemap.md</a> and <a href="https://github.com/kazakov-anton/electricity-dashboard/blob/main/flows.md">flows.md</a>. See also <a href="personas.html">Personas &amp; JTBD</a> and <a href="research/research.html">Research synthesis</a>.</p>
     </footer>

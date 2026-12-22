@@ -1,0 +1,113 @@
+<!--
+  Screen: Home — main (wireframes/home-error.html)
+  State: Error / data could not be retrieved. From flows.md J0: "Error: could not load. Retry".
+  Exit actions: Try again + where to seek help + contract link (not a dead end).
+-->
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Home (error) — Electro Depo (wireframe)</title>
+  <link rel="stylesheet" href="../_nav/nav.css">
+  <link rel="stylesheet" href="_frame.css">
+</head>
+<body data-root="../" class="wireframe-page">
+  <div class="wf-page">
+  <div class="device">
+    <div class="app">
+      <!-- Global navigation (identical across product screens): sidebar, desktop. -->
+      <aside class="sidebar" aria-label="Product navigation">
+        <div class="brand">
+          <p class="brand-name">Electro Depo</p>
+          <p class="brand-tag">Independent electricity account</p>
+        </div>
+
+        <nav class="global-nav" aria-label="Primary">
+          <p class="nav-label">Navigation</p>
+          <ul>
+            <li><a href="home.html" aria-current="page">Home</a></li>
+            <li><a href="readings.html">Readings</a></li>
+            <li><a href="forecast.html">Money</a></li>
+          </ul>
+        </nav>
+
+        <div class="nav-meta">
+          <p class="nav-label">Account</p>
+          <p>Lena Fischer<br><span class="status">Signed in</span></p>
+          <p><a href="contract.html">Contract and meter</a></p>
+          <p>English / Deutsch</p>
+        </div>
+      </aside>
+
+      <div class="main-column">
+        <header class="page-header">
+          <div>
+            <p class="eyebrow">Home — main</p>
+            <h1>What to do now</h1>
+            <p>Submit your meter reading and see what you owe, in one place.</p>
+          </div>
+          <div class="header-meta">
+            <p><strong>Contract:</strong> Stadtwerke Berlin · Single-rate apartment</p>
+            <p><strong>Customer no.:</strong> 104-889-210</p>
+            <p><strong>Meter no. (Zählernummer):</strong> 1EMH00 734 821</p>
+          </div>
+        </header>
+
+        <main class="content" id="main-content">
+
+          <div class="grid-2">
+            <section class="zone" aria-labelledby="zone-action-heading">
+              <div class="zone-header">
+                <p class="eyebrow">Zone: What to do now (main job)</p>
+                <h2 id="zone-action-heading">We could not load your account</h2>
+                <p>Your data could not be retrieved right now. Nothing was lost.</p>
+              </div>
+
+              <article class="stack" aria-labelledby="error-action-heading">
+                <h3 id="error-action-heading">Try again</h3>
+                <p class="message"><strong>Could not load account data.</strong> Check your connection and try again. If it keeps happening, you can still contact your supplier with your contract details.</p>
+                <div class="form-actions">
+                  <a class="button button-primary" href="home-loading.html">Try again</a>
+                  <a class="button button-secondary" href="contract.html">Open contract and meter</a>
+                </div>
+                <p class="page-note">Primary action for this zone: try loading again.</p>
+              </article>
+
+              <aside class="message" aria-label="Where to seek help">
+                <p><strong>Where to get help</strong></p>
+                <p>If the problem continues: check your internet connection, refresh this page, or contact Electro Depo support at <strong>support@electrodepo.example</strong>. For urgent meter or billing questions, contact your supplier (Stadtwerke Berlin, customer service).</p>
+              </aside>
+            </section>
+
+            <div class="stack">
+              <section class="zone" aria-labelledby="zone-status-heading">
+                <div class="zone-header">
+                  <p class="eyebrow">Zone: Last reading and its status (trust trigger)</p>
+                  <h2 id="zone-status-heading">Last reading</h2>
+                  <p>Could not load your last reading.</p>
+                </div>
+                <p class="message">Reading status is unavailable right now. Use <strong>Try again</strong> to reload.</p>
+              </section>
+
+              <section class="zone" aria-labelledby="zone-money-heading">
+                <div class="zone-header">
+                  <p class="eyebrow">Zone: What to pay, by when, and status</p>
+                  <h2 id="zone-money-heading">Your amount</h2>
+                  <p>Could not load your amount.</p>
+                </div>
+                <p class="message">Amount and forecast are unavailable right now. Use <strong>Try again</strong> to reload.</p>
+              </section>
+            </div>
+          </div>
+
+        </main>
+      </div>
+    </div>
+  </div>
+  </div>
+
+  <script src="../_nav/tree.js"></script>
+  <script src="../_nav/nav.js"></script>
+</body>
+</html>

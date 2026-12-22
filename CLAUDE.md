@@ -119,6 +119,7 @@ Users can:
 - Use Playwright (MCP) to check pages visually at desktop and mobile widths.
 - Keep this brief current. Record decisions and their reasons here.
 - **Create only what is needed now.** Add a directory or registry only when the current lesson or step requires it — never in advance.
+- **Wireframe hygiene:** keep all styling in `wireframes/_frame.css` using its grayscale variables (no inline colors or visual styling in `wireframes/*.html`), and make every action label link to the screen that performs that action.
 - **OpenAI Codex is for graphics only.** It runs with the API key through the AUTO1 Delorean gateway. Use it only for graphic work: images, illustrations, icons and other visual assets. Don't use it for code, research, copy or analysis; that work stays with Claude.
 
 ## 11. Repository

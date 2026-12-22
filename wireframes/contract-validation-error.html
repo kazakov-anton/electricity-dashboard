@@ -1,0 +1,163 @@
+<!--
+  Screen: Contract and meter (wireframes/contract-validation-error.html)
+  State: Field/validation error. From flows.md J0: "Error: field missing or invalid" on contract save.
+  Exit actions: fix fields and save, or Cancel (not a dead end).
+-->
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contract and meter (validation error) — Electro Depo (wireframe)</title>
+  <link rel="stylesheet" href="../_nav/nav.css">
+  <link rel="stylesheet" href="_frame.css">
+</head>
+<body data-root="../" class="wireframe-page">
+  <div class="wf-page">
+  <div class="device">
+    <div class="app">
+      <!-- Global navigation (identical across product screens): sidebar, desktop. -->
+      <aside class="sidebar" aria-label="Product navigation">
+        <div class="brand">
+          <p class="brand-name">Electro Depo</p>
+          <p class="brand-tag">Independent electricity account</p>
+        </div>
+
+        <nav class="global-nav" aria-label="Primary">
+          <p class="nav-label">Navigation</p>
+          <ul>
+            <li><a href="home.html">Home</a></li>
+            <li><a href="readings.html">Readings</a></li>
+            <li><a href="forecast.html">Money</a></li>
+          </ul>
+        </nav>
+
+        <div class="nav-meta">
+          <p class="nav-label">Account</p>
+          <p>Lena Fischer<br><span class="status">Signed in</span></p>
+          <p><a href="contract.html">Contract and meter</a></p>
+          <p>English / Deutsch</p>
+        </div>
+      </aside>
+
+      <div class="main-column">
+        <header class="page-header">
+          <div>
+            <p class="eyebrow">Contract and meter</p>
+            <h1>Edit contract and meter</h1>
+            <p>Fix the highlighted fields and save again.</p>
+          </div>
+          <div class="header-meta">
+            <p><strong>Contract:</strong> Stadtwerke Berlin · Single-rate apartment</p>
+            <p><strong>Customer no.:</strong> 104-889-210</p>
+            <p><strong>Meter no. (Zählernummer):</strong> 1EMH00 734 821</p>
+          </div>
+        </header>
+
+        <main class="content" id="main-content">
+
+          <div class="grid-2">
+            <section class="zone" aria-labelledby="zone-contract-heading">
+              <div class="zone-header">
+                <p class="eyebrow">Zone: Contract details</p>
+                <h2 id="zone-contract-heading">Edit contract</h2>
+                <p>Please fix the highlighted fields. Your changes were not saved yet.</p>
+              </div>
+
+              <p class="message"><strong>Some details need attention.</strong> Check the fields marked below and try saving again.</p>
+
+              <form action="#" method="post" style="margin-top:16px;">
+                <div class="form-grid">
+                  <div class="field">
+                    <label for="supplier">Supplier name</label>
+                    <input id="supplier" name="supplier" type="text" value="Stadtwerke Berlin">
+                  </div>
+                  <div class="field">
+                    <label for="connection">Connection type</label>
+                    <select id="connection" name="connection">
+                      <option selected>Connected (simulated API)</option>
+                      <option>Not connected (confirmation by email/PDF)</option>
+                    </select>
+                  </div>
+                  <div class="field field-error">
+                    <label for="kundennummer">Customer number (Kundennummer)</label>
+                    <p class="hint" id="kundennummer-hint">Shown on your contract or bill.</p>
+                    <input id="kundennummer" name="kundennummer" type="text" value="" aria-describedby="kundennummer-hint kundennummer-error">
+                    <p class="error-text" id="kundennummer-error">Enter your customer number (Kundennummer).</p>
+                  </div>
+                  <div class="field">
+                    <label for="vertragskonto">Contract account (Vertragskonto)</label>
+                    <input id="vertragskonto" name="vertragskonto" type="text" value="VK-889210-001">
+                  </div>
+                  <div class="field">
+                    <label for="billing">Billing model</label>
+                    <select id="billing" name="billing">
+                      <option selected>Monthly advance (Abschlag) + yearly settlement</option>
+                      <option>Monthly actual bill</option>
+                    </select>
+                  </div>
+                  <div class="field">
+                    <label for="abschlag">Monthly advance (Abschlag)</label>
+                    <input id="abschlag" name="abschlag" type="text" value="€91.00">
+                  </div>
+                  <div class="field">
+                    <label for="arbeitspreis">Work price (Arbeitspreis)</label>
+                    <input id="arbeitspreis" name="arbeitspreis" type="text" value="34.20 ct/kWh">
+                  </div>
+                  <div class="field">
+                    <label for="grundpreis">Base price (Grundpreis)</label>
+                    <input id="grundpreis" name="grundpreis" type="text" value="€12.90 / month">
+                  </div>
+                  <div class="field field-error">
+                    <label for="start-date">Delivery start date</label>
+                    <p class="hint" id="start-date-hint">The date your supply started with this supplier. Readings can only be accepted from this date.</p>
+                    <input id="start-date" name="start-date" type="text" value="32 Mar 2023" aria-describedby="start-date-hint start-date-error">
+                    <p class="error-text" id="start-date-error">Enter a valid date (for example 1 Mar 2023).</p>
+                  </div>
+                  <div class="field">
+                    <label for="delivery-end">Delivery end date</label>
+                    <p class="hint" id="delivery-end-hint">Leave empty if the contract is open-ended.</p>
+                    <input id="delivery-end" name="delivery-end" type="text" value="" placeholder="Open-ended" aria-describedby="delivery-end-hint">
+                  </div>
+                  <div class="field">
+                    <label for="reading-window">Reading due window</label>
+                    <input id="reading-window" name="reading-window" type="text" value="20–25 each month">
+                  </div>
+                </div>
+                <div class="form-actions">
+                  <a class="button button-primary" href="contract-success.html">Save changes</a>
+                  <a class="button button-secondary" href="contract-edit.html">Back to edit (fix fields)</a>
+                  <a class="button button-secondary" href="contract-empty.html">Start over (empty form)</a>
+                  <a class="button button-secondary" href="contract.html">Cancel</a>
+                </div>
+                <p class="page-note">Primary action for this zone: fix the fields and save again. Cancel returns without saving.</p>
+              </form>
+            </section>
+
+            <section class="zone" aria-labelledby="zone-meter-heading">
+              <div class="zone-header">
+                <p class="eyebrow">Zone: Meter details</p>
+                <h2 id="zone-meter-heading">Meter</h2>
+                <p>The meter is edited separately when it is replaced.</p>
+              </div>
+              <p><span class="status">Active</span></p>
+              <dl class="key-value" style="margin-top:12px;">
+                <dt>Meter number (Zählernummer)</dt><dd>1EMH00 734 821</dd>
+                <dt>Meter type</dt><dd>Single-rate (1 value)</dd>
+                <dt>Zones</dt><dd>1 (total consumption)</dd>
+                <dt>Location ID (Marktlokations-ID)</dt><dd>DE0001234567890000000000000012345 (optional)</dd>
+                <dt>Last reading</dt><dd>12,987 kWh (22 Dec 2026)</dd>
+              </dl>
+            </section>
+          </div>
+
+        </main>
+      </div>
+    </div>
+  </div>
+  </div>
+
+  <script src="../_nav/tree.js"></script>
+  <script src="../_nav/nav.js"></script>
+</body>
+</html>
