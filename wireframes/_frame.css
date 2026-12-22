@@ -34,34 +34,10 @@ body {
   line-height: 1.4;
 }
 
-/* Wireframe page layout: repo navigator (left, outside) + device frame (right).
- * nav.js inserts .ednav as first child of body; .wf-page wraps the .device.
- * So the layout is: body.wireframe-page > .ednav + .wf-page > .device */
-body.wireframe-page {
-  display: flex;
-  align-items: flex-start;
-  gap: 24px;
-  padding: 24px;
-}
-
-html.has-ednav body.wireframe-page {
-  margin-left: 0;
-}
-
-body.wireframe-page > .ednav {
-  position: sticky;
-  top: 24px;
-  inset: auto;
-  flex: 0 0 var(--ednav-width);
-  width: var(--ednav-width);
-  max-height: calc(100vh - 48px);
-  overflow-y: auto;
-  align-self: flex-start;
-  z-index: 1;
-}
-
+/* Wireframe page layout: repo navigator (fixed left, outside the device) + .wf-page.
+ * _nav/nav.css reserves the navigator width on body[data-root]; .wf-page holds .device. */
 body.wireframe-page > .wf-page {
-  flex: 1 1 auto;
+  padding: 24px;
   min-width: 0;
 }
 
@@ -76,26 +52,13 @@ body.wireframe-page > .wf-page {
 }
 
 @media (max-width: 1312px) {
-  body.wireframe-page {
+  body.wireframe-page > .wf-page {
     padding: 0;
-    gap: 0;
   }
   .device {
     margin: 0;
     border-left: 0;
     border-right: 0;
-  }
-}
-
-@media (max-width: 760px) {
-  body.wireframe-page {
-    display: block;
-    padding: 0;
-  }
-  body.wireframe-page > .ednav {
-    position: static;
-    width: auto;
-    max-height: none;
   }
 }
 

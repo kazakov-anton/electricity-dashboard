@@ -27,11 +27,11 @@ window.NAV_TREE = [
     { title: "JTBD matrix", path: "personas.html#matrix" },
     { title: "MVP core", path: "personas.html#mvp" }
   ] },
-  { title: "Flows", path: "flows.html" },
   { title: "Structure", path: "ia.html", children: [
     { title: "Sitemap / job map", path: "ia.html#structure" },
     { title: "User flows", path: "ia.html#flows" },
-    { title: "Tracing matrix", path: "ia.html#matrix" }
+    { title: "Tracing matrix", path: "ia.html#matrix" },
+    { title: "Wireframes", path: "ia.html#wireframes" }
   ] },
   { title: "Wireframes review", path: "review.html" },
   { title: "Screens", path: "wireframes/home.html", children: [

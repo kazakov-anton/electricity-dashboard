@@ -1,8 +1,8 @@
 # User flows
 
-Interactive diagram: [`flows.html`](flows.html) (happy path in green; click a step to focus incoming/outgoing connections).
+Interactive diagrams: [`ia.html#flows`](ia.html#flows) (covers all three flows; happy path in green, click a step to focus incoming/outgoing connections). Those diagrams are a **simplified overview** of 6–9 steps each, hand-built SVG on the diagram-design dark skin (tokens matched to the dark IA page), limited to one screen so the main answer is visible at a glance. The Mermaid blocks below stay the **detailed source**: they keep every branch and every loading, empty and error state, so update both when a flow changes.
 
-**Date:** 11 Dec 2026.
+**Date:** 13 Dec 2026.
 **Input:** [`jtbd.md`](jtbd.md) (jobs), [`personas.md`](personas.md) (primary persona and context), [`sitemap.md`](sitemap.md) (screen names, files, states, navigation).
 **Rule:** every screen node uses a screen name and file from the [screen registry](sitemap.md#screen-registry). No new screens were needed for these flows.
 
@@ -17,7 +17,7 @@ Interactive diagram: [`flows.html`](flows.html) (happy path in green; click a st
 | `{Question?}` diamond | A decision point, with `yes` / `no` (or named) branches |
 | `([End])` stadium | The end of the flow: job closed |
 
-Colours mark the state of a node: **loading** (blue), **empty** (grey), **error** (red), **success** (green).
+Colours mark the state of a node: **loading** (blue), **empty** (grey), **error** (red), **success** (green). The **happy path** (main success scenario) is drawn in green in the interactive version; dotted arrows are fallback/retry edges.
 
 **Context of the primary persona** ([personas.md](personas.md), The Confirmer): a returning, signed-in user who submits a reading every month, single-rate meter, Abschlag contract paid by direct debit (mock data, brief §8). The supplier can be connected or non-connected (brief §5.1). Sign-in is pre-product access (outside sitemap).
 
@@ -33,14 +33,14 @@ flowchart TD
     H --> H0("Loading account data"):::loading
     H0 --> H1{"Data loaded?"}
     H1 -->|no| H2("Error: could not load. Retry"):::error
-    H2 --> H0
+    H2 -.-> H0
     H1 -->|yes| C{"Contract set up?"}
     C -->|no| C1("Empty: no contract yet"):::empty
     C1 --> CT["Contract and meter — contract.html"]
     CT --> CT1("Add supplier, identifiers, meter, tariff")
     CT1 --> CT2{"Contract saved?"}
     CT2 -->|no| CT3("Error: field missing or invalid"):::error
-    CT3 --> CT1
+    CT3 -.-> CT1
     CT2 -->|yes| H
     C -->|yes| W{"Due window open?"}
     W -->|yes| F("Reading field is open on the home card")
@@ -59,8 +59,8 @@ flowchart TD
     K1 --> K2{"Supplier service reachable?"}
     K2 -->|no| K3("Error: not sent. Reading is Saved, retry later"):::error
     K3 --> K4{"Try again now?"}
-    K4 -->|yes| K1
-    K4 -->|no, later| SAVED("Saved on home. Retry when ready")
+    K4 -.->|yes| K1
+    K4 -.->|no, later| SAVED("Saved on home. Retry when ready")
     SAVED --> H
     K2 -->|yes| K5("Status: Sent to supplier")
 
@@ -92,13 +92,16 @@ flowchart TD
     R7 -->|no answer yet| WT("Status stays Sent, with expected time")
     R7 -->|non-connected| OK2(["Job closed: submitted by you, amount known"]):::success
     WT --> WT1{"Answer within expected time?"}
-    WT1 -->|yes| R7
+    WT1 -.->|yes| R7
     WT1 -->|no| J2(["Continue in flow J2"])
 
     classDef loading fill:#1b2233,stroke:#34466a,color:#a9c4f0
     classDef empty fill:#262a25,stroke:#4a4f48,color:#c9cdc6
     classDef error fill:#2a1d1b,stroke:#6a3a32,color:#f0b4a6
     classDef success fill:#1a2a1f,stroke:#36503d,color:#b9dbbf
+    classDef happy fill:#1a2a1f,stroke:#4caf7a,color:#d6f0de,stroke-width:2px
+    class H,H0,H1,C,W,F,T,P,SND,K,K1,K2,K5,R0,R1,R3,R4,R7,OK happy
+    linkStyle 1,2,5,13,14,17,18,23,24,25,26,32,42,44,47,48,54,55 stroke:#4caf7a,stroke-width:2.5px
 ```
 
 **Branches and states**
@@ -150,7 +153,7 @@ flowchart TD
     RH --> RH0("Loading readings"):::loading
     RH0 --> RH1{"Readings loaded?"}
     RH1 -->|no| RH2("Error: could not load. Retry"):::error
-    RH2 --> RH0
+    RH2 -.-> RH0
     RH1 -->|yes| RH3{"Any readings for this meter?"}
     RH3 -->|no| RH4(["Empty: no readings yet. Nothing to prove"]):::empty
     RH3 -->|yes| RH5{"Reading for that date found?"}
@@ -179,7 +182,9 @@ flowchart TD
     classDef empty fill:#262a25,stroke:#4a4f48,color:#c9cdc6
     classDef error fill:#2a1d1b,stroke:#6a3a32,color:#f0b4a6
     classDef success fill:#1a2a1f,stroke:#36503d,color:#b9dbbf
-
+    classDef happy fill:#1a2a1f,stroke:#4caf7a,color:#d6f0de,stroke-width:2px
+    class H,H1,RD,P1,P2,P3,P5,D,OK happy
+    linkStyle 3,4,22,23,24,27,28,29 stroke:#4caf7a,stroke-width:2.5px
 ```
 
 **Branches and states**
@@ -240,7 +245,7 @@ flowchart TD
     SND("Send again") --> L("Loading: sending to supplier"):::loading
     L --> L1{"Supplier service reachable?"}
     L1 -->|no| L2("Error: not sent, saved, retry later"):::error
-    L2 --> SND
+    L2 -.-> SND
     L1 -->|yes| A{"Supplier answer?"}
     A -->|Accepted| OK(["Job closed: Accepted"]):::success
     A -->|Rejected again| A1{"Second refusal?"}
@@ -252,7 +257,9 @@ flowchart TD
     classDef loading fill:#1b2233,stroke:#34466a,color:#a9c4f0
     classDef error fill:#2a1d1b,stroke:#6a3a32,color:#f0b4a6
     classDef success fill:#1a2a1f,stroke:#36503d,color:#b9dbbf
-
+    classDef happy fill:#1a2a1f,stroke:#4caf7a,color:#d6f0de,stroke-width:2px
+    class S,H,H1,RD,R0,R1,V1,V2,V3,SND,L,L1,A,OK happy
+    linkStyle 0,1,2,3,8,9,10,11,13,29,30,33,34 stroke:#4caf7a,stroke-width:2.5px
 ```
 
 **Branches and states**

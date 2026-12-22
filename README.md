@@ -31,15 +31,18 @@ Apartment and house owners and tenants aged 25–65 who want clarity and peace o
 | [`research/notes/04-matrix.md`](./research/notes/04-matrix.md) | Competitor matrix: five competitors compared on first screen, key task, amount due, completion and language |
 | [`research/notes/05-benchmark.md`](./research/notes/05-benchmark.md) | Benchmark on submission-status transparency: criteria, cross-niche exemplars, MVP takeaways |
 | [`research/notes/06-patterns.md`](./research/notes/06-patterns.md) | UX patterns for the key task: five approaches, best-fit recommendation, unsuitable pattern |
-| [`personas.md`](./personas.md) | Persona registry (primary: Lena Fischer / The Confirmer) |
+| [`research/notes/people.md`](./research/notes/people.md) | People: who uses and pays, motivation, fears, mistakes, support reasons — sourced observations from research.md, plus a list of unknowns |
+| [`personas.md`](./personas.md) | Persona registry (primary: Lena Fischer / The Confirmer), secondary personas, behaviour-based and sourced |
 | [`jtbd.md`](./jtbd.md) | Jobs to be done + JTBD matrix |
 | [Personas & JTBD (HTML)](https://kazakov-anton.github.io/electricity-dashboard/personas.html) · [`personas.html`](./personas.html) | Personas, jobs and matrix (dark page) |
 | [`sitemap.md`](./sitemap.md) | Screen registry, entities, navigation, tracing matrix |
 | [`flows.md`](./flows.md) | User flows for J0/J2/J3/J4/J5 (markdown) |
-| [User flows (HTML)](https://kazakov-anton.github.io/electricity-dashboard/flows.html) · [`flows.html`](./flows.html) | Interactive flow diagram (happy path in green; click a step to focus connections) |
-| [IA preview (HTML)](https://kazakov-anton.github.io/electricity-dashboard/ia.html) · [`ia.html`](./ia.html) | Sitemap/job map + Mermaid flows + tracing matrix (orphans highlighted) |
+| [User flows (HTML)](https://kazakov-anton.github.io/electricity-dashboard/ia.html#flows) · [`flows.md`](./flows.md) | Interactive user flows (3 simplified diagrams: happy path in green, click a step to focus its connections; full branch set in `flows.md`) |
+| [IA preview (HTML)](https://kazakov-anton.github.io/electricity-dashboard/ia.html) · [`ia.html`](./ia.html) | Sitemap/job map + interactive flow diagrams + wireframes section + tracing matrix (orphans highlighted) |
+| [Wireframes review (HTML)](https://kazakov-anton.github.io/electricity-dashboard/review.html) · [`review.html`](./review.html) | Priority-ordered fixes, live preview and full index of 53 grayscale wireframe pages |
 | [Wireframes (HTML)](https://kazakov-anton.github.io/electricity-dashboard/wireframes/home.html) · [`wireframes/`](./wireframes/) | 53 grayscale wireframe pages covering all MVP screens and their named states (desktop 1280 px) |
 | [`wireframes/_conventions.md`](./wireframes/_conventions.md) · [`wireframes/_frame.css`](./wireframes/_frame.css) | Wireframe rules (naming, states, grayscale skeleton) and shared frame styles |
+| [`research/notes/personas-review.md`](./research/notes/personas-review.md) | Critical review of personas.md and jtbd.md: evidence status, risks, research questions |
 | [`research/screens/`](./research/screens/) | Screen captures of competitors' public pages (`04-*.png`); `own/` is for redacted captures from our own accounts |
 
 ## Status

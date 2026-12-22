@@ -1,40 +1,62 @@
-/* Repository navigator — neutral tooling styles, scoped to .ednav. */
+/*
+ * Repository navigator — neutral tooling styles, not part of the product UI.
+ *
+ * Dark theme only. Page links, nested links and section links share one row
+ * geometry, and the current page (.is-current) and active section (.is-active)
+ * share one highlight. Nodes with children get a disclosure button with a
+ * rotating chevron; collapsed child lists are hidden.
+ *
+ * This file is loaded twice:
+ *   1. by the page (only the "Page level" block below): it reserves the
+ *      navigator's space before nav.js runs, so nothing shifts when it mounts;
+ *   2. inside the navigator's shadow root (everything below "Shadow root"):
+ *      page CSS cannot reach in there, so the sidebar is identical everywhere.
+ *      `:host` matches only in the shadow root and `body[data-root]` only in
+ *      the page, so the same file is safe in both contexts.
+ */
 
+/* ------------------------------------------------------------------ *
+ * Page level — layout reservation only (no navigator visuals here).
+ * ------------------------------------------------------------------ */
 :root {
   --ednav-width: 232px;
-  --ednav-bg: #f6f6f5;
-  --ednav-border: #e2e2df;
-  --ednav-text: #3b3b38;
-  --ednav-muted: #8a8a85;
-  --ednav-hover: #ebebe8;
-  --ednav-current-bg: #e1e1dd;
-  --ednav-current-text: #111110;
-}
-@media (prefers-color-scheme: dark) {
-  :root {
-    --ednav-bg: #1b1b1a;
-    --ednav-border: #2e2e2c;
-    --ednav-text: #c9c9c4;
-    --ednav-muted: #7c7c77;
-    --ednav-hover: #262624;
-    --ednav-current-bg: #31312e;
-    --ednav-current-text: #f4f4f1;
-  }
+  --ednav-mobile-height: 46px;
 }
 
-/* Dark pages opt in with <body data-nav-theme="dark"> (always dark, any OS setting). */
-body[data-nav-theme="dark"] {
+/* A vertical scrollbar must not move the page content sideways. */
+html {
+  scrollbar-gutter: stable;
+}
+
+/* Reserve the sidebar before the script mounts it. */
+body[data-root] {
+  margin-left: var(--ednav-width);
+}
+
+/* Anchored headings do not hide under the top of the window. */
+html.has-ednav [id] {
+  scroll-margin-top: 16px;
+}
+
+/* ------------------------------------------------------------------ *
+ * Shadow root — all navigator visuals.
+ * `:host` never matches in the page, so these rules are inert there.
+ * ------------------------------------------------------------------ */
+:host {
+  all: initial; /* nothing inherits from the page */
+  display: block;
+  box-sizing: border-box;
+
+  --ednav-width: 232px;
+  --ednav-mobile-height: 46px;
   --ednav-bg: #151714;
   --ednav-border: #2e332d;
   --ednav-text: #c9cdc6;
-  --ednav-muted: #8b9088;
+  --ednav-muted: #9aa19a;
   --ednav-hover: #1f221e;
-  --ednav-current-bg: #262a25;
-  --ednav-current-text: #f1f2ee;
-}
-
-html.has-ednav body {
-  margin-left: var(--ednav-width);
+  --ednav-current-bg: #1f2d26;
+  --ednav-current-text: #dff0e7;
+  --ednav-accent: #7dc89f;
 }
 
 .ednav {
@@ -46,23 +68,74 @@ html.has-ednav body {
   padding: 16px 10px 24px;
   background: var(--ednav-bg);
   border-right: 1px solid var(--ednav-border);
-  font: 13px/1.4 ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.4;
+  letter-spacing: normal;
+  text-align: left;
   color: var(--ednav-text);
+  color-scheme: light dark;
   z-index: 1000;
+}
+.ednav,
+.ednav * {
+  box-sizing: border-box;
 }
 
 .ednav__head {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   justify-content: space-between;
+  gap: 10px;
   padding: 0 8px 10px;
 }
+.ednav__head-main {
+  min-width: 0;
+}
 .ednav__label {
+  display: block;
   font-size: 11px;
   font-weight: 600;
   letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--ednav-muted);
+}
+.ednav__utilities {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 8px;
+  flex-wrap: wrap;
+}
+.ednav__util-btn {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: var(--ednav-muted);
+  font: inherit;
+  font-size: 12px;
+  line-height: 1.2;
+  padding: 2px 0;
+  margin: 0;
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.ednav__util-btn:hover {
+  color: var(--ednav-accent);
+}
+.ednav__util-btn:focus-visible,
+.ednav__toggle:focus-visible,
+.ednav__link:focus-visible,
+.ednav__disclosure:focus-visible {
+  outline: 2px solid var(--ednav-accent);
+  outline-offset: 1px;
+}
+.ednav__util-sep {
+  color: var(--ednav-muted);
+  font-size: 12px;
+  line-height: 1;
 }
 .ednav__toggle { display: none; }
 
@@ -76,58 +149,96 @@ html.has-ednav body {
   padding-left: 6px;
   border-left: 1px solid var(--ednav-border);
 }
+.ednav__list[hidden] { display: none; }
 
+/* Row: page link + (for branches) the disclosure button. */
+.ednav__row {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+/* One geometry for top-level links, nested links and section links. */
 .ednav__link {
   display: block;
+  flex: 1 1 auto;
+  min-width: 0;
   padding: 5px 8px;
   border-radius: 5px;
+  font-size: 13px;
+  line-height: 1.4;
   color: inherit;
   text-decoration: none;
   overflow-wrap: anywhere;
 }
 .ednav__link:hover { background: var(--ednav-hover); }
-.ednav__link:focus-visible {
-  outline: 2px solid var(--ednav-muted);
-  outline-offset: 1px;
-}
-.ednav__link.is-current {
+
+/* Current page and active section share one highlight. */
+.ednav__link.is-current,
+.ednav__link--section.is-active {
   background: var(--ednav-current-bg);
   color: var(--ednav-current-text);
   font-weight: 600;
 }
 
-/* Section links (anchors inside a page) */
-.ednav__link--section {
-  padding-top: 3px;
-  padding-bottom: 3px;
-  color: var(--ednav-muted);
-}
+/* Section links (anchors inside a page) stay muted until active. */
+.ednav__link--section { color: var(--ednav-muted); }
 .ednav__link--section:hover { color: var(--ednav-text); }
-.ednav__link--section.is-active {
-  color: var(--ednav-current-text);
+
+/* Disclosure button for branches with children. */
+.ednav__disclosure {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 0;
+  border-radius: 5px;
+  background: transparent;
+  color: var(--ednav-muted);
+  font: inherit;
+  cursor: pointer;
+}
+.ednav__disclosure:hover {
   background: var(--ednav-hover);
-  font-weight: 600;
+  color: var(--ednav-text);
 }
-
-/* Anchored headings do not hide under the top of the window. */
-html.has-ednav [id] { scroll-margin-top: 16px; }
+.ednav__chevron { display: block; }
+.ednav__disclosure[aria-expanded="true"] .ednav__chevron {
+  transform: rotate(90deg);
+}
 @media (prefers-reduced-motion: no-preference) {
-  html.has-ednav { scroll-behavior: smooth; }
+  .ednav__chevron { transition: transform 120ms ease; }
 }
 
-/* Narrow screens: collapse into a top bar with a toggle. */
+/* ------------------------------------------------------------------ *
+ * Narrow screens: a pinned top bar with a toggle. Its height is reserved
+ * on the page (body padding-top) so content does not jump on mount.
+ * ------------------------------------------------------------------ */
 @media (max-width: 760px) {
-  html.has-ednav body { margin-left: 0; }
+  body[data-root] {
+    margin-left: 0;
+    padding-top: var(--ednav-mobile-height);
+  }
+
   .ednav {
-    position: sticky;
-    top: 0;
+    position: fixed;
+    inset: 0 0 auto 0;
     width: auto;
-    max-height: 100vh;
-    padding: 8px 10px;
+    height: var(--ednav-mobile-height);
+    max-height: none;
+    padding: 0 10px;
     border-right: 0;
     border-bottom: 1px solid var(--ednav-border);
   }
-  .ednav__head { padding: 0 6px; }
+  .ednav__head {
+    height: 100%;
+    padding: 0 6px;
+    align-items: center;
+  }
+  .ednav__utilities { display: none; }
   .ednav__toggle {
     display: inline-block;
     font: inherit;
@@ -138,7 +249,27 @@ html.has-ednav [id] { scroll-margin-top: 16px; }
     padding: 4px 10px;
     cursor: pointer;
   }
-  .ednav > .ednav__list { display: none; padding-top: 8px; }
+  .ednav__toggle:hover {
+    background: var(--ednav-hover);
+  }
+  .ednav > .ednav__list { display: none; padding: 8px 0 10px; }
+  .ednav.is-open {
+    height: auto;
+    max-height: 100vh;
+    overflow-y: auto;
+  }
   .ednav.is-open > .ednav__list { display: block; }
-  html.has-ednav [id] { scroll-margin-top: 64px; }
+  .ednav.is-open .ednav__head {
+    height: auto;
+    min-height: calc(var(--ednav-mobile-height) - 1px);
+    padding: 8px 6px;
+    align-items: flex-start;
+  }
+  .ednav.is-open .ednav__utilities {
+    display: flex;
+  }
+
+  html.has-ednav [id] {
+    scroll-margin-top: calc(var(--ednav-mobile-height) + 16px);
+  }
 }
