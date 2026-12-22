@@ -33,6 +33,7 @@ window.NAV_TREE = [
     { title: "User flows", path: "ia.html#flows" },
     { title: "Tracing matrix", path: "ia.html#matrix" }
   ] },
+  { title: "Wireframes review", path: "review.html" },
   { title: "Screens", path: "wireframes/home.html", children: [
     { title: "Overview", path: "wireframes/home.html", children: [
       { title: "Home — main", path: "wireframes/home.html", children: [
