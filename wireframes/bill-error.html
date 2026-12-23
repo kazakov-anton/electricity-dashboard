@@ -58,14 +58,14 @@
 
           <div class="grid-2">
             <section class="zone" aria-labelledby="zone-bill-heading">
-              <div class="zone-header"><p class="eyebrow">Zone: Bill details</p><h2 id="zone-bill-heading">Could not load bill</h2></div>
+              <div class="zone-header"><h2 id="zone-bill-heading">Could not load bill</h2></div>
               <p class="message"><strong>Could not load bill.</strong> Check your connection and try again. If the problem continues, contact support at <strong>support@electrodepo.example</strong>.</p>
               <div class="form-actions">
                 <a class="button button-primary" href="bill-loading.html">Try again</a>
                 <a class="button button-secondary" href="home.html">Back to home</a>
               </div>
             </section>
-            <section class="zone"><div class="zone-header"><p class="eyebrow">Zone: Pay this bill</p><h2>Payment</h2></div><p class="message">Payment options are unavailable until the bill loads.</p></section>
+            <section class="zone"><div class="zone-header"><h2>Payment</h2></div><p class="message">Payment options are unavailable until the bill loads.</p></section>
           </div>
 
         </main>
@@ -76,5 +76,6 @@
 
   <script src="../_nav/tree.js"></script>
   <script src="../_nav/nav.js"></script>
+  <script>if(window.self!==window.top)document.documentElement.classList.add('in-iframe');</script>
 </body>
 </html>
