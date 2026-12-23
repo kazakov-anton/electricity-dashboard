@@ -58,7 +58,7 @@
 
           <div class="grid-2">
             <section class="zone" aria-labelledby="zone-status-heading">
-              <div class="zone-header"><p class="eyebrow">Zone: Reading status</p><h2 id="zone-status-heading">Could not load reading</h2><p>This reading could not be retrieved right now.</p></div>
+              <div class="zone-header"><h2 id="zone-status-heading">Could not load reading</h2><p>This reading could not be retrieved right now.</p></div>
               <p class="message"><strong>Could not load reading.</strong> Check your connection and try again.</p>
               <div class="form-actions">
                 <a class="button button-primary" href="reading-loading.html">Try again</a>
@@ -68,7 +68,7 @@
               <p class="page-note">If the problem continues, contact support at <strong>support@electrodepo.example</strong>.</p>
             </section>
             <section class="zone" aria-labelledby="zone-details-heading">
-              <div class="zone-header"><p class="eyebrow">Zone: Reading details</p><h2 id="zone-details-heading">Details</h2></div>
+              <div class="zone-header"><h2 id="zone-details-heading">Details</h2></div>
               <p class="message">Details are unavailable until the reading loads.</p>
             </section>
           </div>
@@ -81,5 +81,6 @@
 
   <script src="../_nav/tree.js"></script>
   <script src="../_nav/nav.js"></script>
+  <script>if(window.self!==window.top)document.documentElement.classList.add('in-iframe');</script>
 </body>
 </html>

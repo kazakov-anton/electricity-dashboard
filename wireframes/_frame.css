@@ -5,7 +5,7 @@
  */
 
 :root {
-  --wf-bg: #f3f3f3;
+  --wf-bg: #141714;
   --wf-surface: #ffffff;
   --wf-surface-alt: #ebebeb;
   --wf-border: #8a8a8a;
@@ -39,6 +39,21 @@ body {
 body.wireframe-page > .wf-page {
   padding: 24px;
   min-width: 0;
+}
+
+/* Embedded preview (review.html iframe): hide repo nav and fit content. */
+html.in-iframe body[data-root] {
+  margin-left: 0 !important;
+  padding-top: 0 !important;
+}
+html.in-iframe #ednav-host {
+  display: none !important;
+}
+html.in-iframe body.wireframe-page > .wf-page {
+  padding: 0;
+}
+html.in-iframe .device {
+  min-height: 0;
 }
 
 /* Device frame: desktop-first main product width (brief §8: from 1280px). */
