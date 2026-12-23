@@ -31,79 +31,79 @@ window.NAV_TREE = [
     { title: "Sitemap / job map", path: "ia.html#structure" },
     { title: "User flows", path: "ia.html#flows" },
     { title: "Tracing matrix", path: "ia.html#matrix" },
-    { title: "Wireframes", path: "ia.html#wireframes" }
+    { title: "Wireframe scope", path: "ia.html#wireframes" }
   ] },
-  { title: "Wireframes", path: "review.html", children: [
-    { title: "Overview", path: "review.html" },
-    { title: "Home", path: "wireframes/home.html", children: [
-      { title: "Base (reading due)", path: "wireframes/home.html" },
-      { title: "Empty (no contract)", path: "wireframes/home-empty.html" },
-      { title: "Loading", path: "wireframes/home-loading.html" },
-      { title: "Error", path: "wireframes/home-error.html" },
-      { title: "Plausibility warning", path: "wireframes/home-plausibility-warning.html" },
-      { title: "Sending", path: "wireframes/home-sending.html" },
-      { title: "Send failed / saved", path: "wireframes/home-send-failed.html" },
-      { title: "Result (success)", path: "wireframes/home-success.html" },
-      { title: "Sent (no answer yet)", path: "wireframes/home-sent.html" },
-      { title: "Confirmation ready", path: "wireframes/home-confirmation-ready.html" },
-      { title: "Nothing due", path: "wireframes/home-nothing-due.html" }
+  { title: "Wireframes", uk: "Вайрфрейми", path: "review.html", children: [
+    { title: "Overview", uk: "Огляд", path: "review.html" },
+    { title: "Home", uk: "Головна", path: "wireframes/home.html", children: [
+      { title: "Base (reading due)", uk: "Базовий (час передати показник)", path: "wireframes/home.html" },
+      { title: "Empty (no contract)", uk: "Порожній (немає договору)", path: "wireframes/home-empty.html" },
+      { title: "Loading", uk: "Завантаження", path: "wireframes/home-loading.html" },
+      { title: "Error", uk: "Помилка", path: "wireframes/home-error.html" },
+      { title: "Plausibility warning", uk: "Попередження про правдоподібність", path: "wireframes/home-plausibility-warning.html" },
+      { title: "Sending", uk: "Надсилання", path: "wireframes/home-sending.html" },
+      { title: "Send failed / saved", uk: "Не надіслано / збережено", path: "wireframes/home-send-failed.html" },
+      { title: "Result (success)", uk: "Результат (успіх)", path: "wireframes/home-success.html" },
+      { title: "Sent (no answer yet)", uk: "Надіслано (ще без відповіді)", path: "wireframes/home-sent.html" },
+      { title: "Confirmation ready", uk: "Підтвердження готове", path: "wireframes/home-confirmation-ready.html" },
+      { title: "Nothing due", uk: "Нічого не потрібно", path: "wireframes/home-nothing-due.html" }
     ] },
-    { title: "Readings", path: "wireframes/readings.html", children: [
-      { title: "Reading history", path: "wireframes/readings.html", children: [
-        { title: "Base (list)", path: "wireframes/readings.html" },
-        { title: "Empty", path: "wireframes/readings-empty.html" },
-        { title: "Loading", path: "wireframes/readings-loading.html" },
-        { title: "Error", path: "wireframes/readings-error.html" }
+    { title: "Readings", uk: "Показники", path: "wireframes/readings.html", children: [
+      { title: "Reading history", uk: "Історія показників", path: "wireframes/readings.html", children: [
+        { title: "Base (list)", uk: "Базовий (список)", path: "wireframes/readings.html" },
+        { title: "Empty", uk: "Порожній", path: "wireframes/readings-empty.html" },
+        { title: "Loading", uk: "Завантаження", path: "wireframes/readings-loading.html" },
+        { title: "Error", uk: "Помилка", path: "wireframes/readings-error.html" }
       ] },
-      { title: "Reading", path: "wireframes/reading.html", children: [
-        { title: "Base (accepted)", path: "wireframes/reading.html" },
-        { title: "Saved", path: "wireframes/reading-saved.html" },
-        { title: "Sent to supplier", path: "wireframes/reading-sent.html" },
-        { title: "Rejected (reason)", path: "wireframes/reading-rejected.html" },
-        { title: "Rejected (no reason)", path: "wireframes/reading-rejected-no-reason.html" },
-        { title: "Confirmation ready", path: "wireframes/reading-confirmation-ready.html" },
-        { title: "Marked as submitted", path: "wireframes/reading-marked-submitted.html" },
-        { title: "Under check [?]", path: "wireframes/reading-under-check.html" },
-        { title: "Correcting", path: "wireframes/reading-correcting.html" },
-        { title: "Proof / confirmation", path: "wireframes/reading-proof.html" },
-        { title: "Proof/PDF error", path: "wireframes/reading-proof-error.html" },
-        { title: "Loading", path: "wireframes/reading-loading.html" },
-        { title: "Error", path: "wireframes/reading-error.html" }
+      { title: "Reading", uk: "Показник", path: "wireframes/reading.html", children: [
+        { title: "Base (accepted)", uk: "Базовий (прийнято)", path: "wireframes/reading.html" },
+        { title: "Saved", uk: "Збережено", path: "wireframes/reading-saved.html" },
+        { title: "Sent to supplier", uk: "Надіслано постачальнику", path: "wireframes/reading-sent.html" },
+        { title: "Rejected (reason)", uk: "Відхилено (з причиною)", path: "wireframes/reading-rejected.html" },
+        { title: "Rejected (no reason)", uk: "Відхилено (без причини)", path: "wireframes/reading-rejected-no-reason.html" },
+        { title: "Confirmation ready", uk: "Підтвердження готове", path: "wireframes/reading-confirmation-ready.html" },
+        { title: "Marked as submitted", uk: "Позначено як передане", path: "wireframes/reading-marked-submitted.html" },
+        { title: "Under check [?]", uk: "На перевірці [?]", path: "wireframes/reading-under-check.html" },
+        { title: "Correcting", uk: "Виправлення", path: "wireframes/reading-correcting.html" },
+        { title: "Proof / confirmation", uk: "Доказ / підтвердження", path: "wireframes/reading-proof.html" },
+        { title: "Proof/PDF error", uk: "Помилка доказу / PDF", path: "wireframes/reading-proof-error.html" },
+        { title: "Loading", uk: "Завантаження", path: "wireframes/reading-loading.html" },
+        { title: "Error", uk: "Помилка", path: "wireframes/reading-error.html" }
       ] }
     ] },
-    { title: "Money", path: "wireframes/forecast.html", children: [
-      { title: "Forecast", path: "wireframes/forecast.html", children: [
-        { title: "Base (refund expected)", path: "wireframes/forecast.html" },
-        { title: "Back-payment expected", path: "wireframes/forecast-back-payment.html" },
-        { title: "Not updated (under check)", path: "wireframes/forecast-not-updated.html" },
-        { title: "Abschlag change sent", path: "wireframes/forecast-success.html" },
-        { title: "Loading", path: "wireframes/forecast-loading.html" },
-        { title: "Error", path: "wireframes/forecast-error.html" }
+    { title: "Money", uk: "Гроші", path: "wireframes/forecast.html", children: [
+      { title: "Forecast", uk: "Прогноз", path: "wireframes/forecast.html", children: [
+        { title: "Base (refund expected)", uk: "Базовий (очікується повернення)", path: "wireframes/forecast.html" },
+        { title: "Back-payment expected", uk: "Очікується доплата", path: "wireframes/forecast-back-payment.html" },
+        { title: "Not updated (under check)", uk: "Не оновлено (на перевірці)", path: "wireframes/forecast-not-updated.html" },
+        { title: "Abschlag change sent", uk: "Зміну Abschlag надіслано", path: "wireframes/forecast-success.html" },
+        { title: "Loading", uk: "Завантаження", path: "wireframes/forecast-loading.html" },
+        { title: "Error", uk: "Помилка", path: "wireframes/forecast-error.html" }
       ] },
-      { title: "Bill", path: "wireframes/bill.html", children: [
-        { title: "Base (due)", path: "wireframes/bill.html" },
-        { title: "Covered by direct debit", path: "wireframes/bill-direct-debit.html" },
-        { title: "Paid", path: "wireframes/bill-paid.html" },
-        { title: "Overdue", path: "wireframes/bill-overdue.html" },
-        { title: "Pay panel open", path: "wireframes/bill-pay-panel.html" },
-        { title: "Payment done (success)", path: "wireframes/bill-success.html" },
-        { title: "Payment failed", path: "wireframes/bill-payment-failed.html" },
-        { title: "Expected (not issued) [?]", path: "wireframes/bill-expected.html" },
-        { title: "Loading", path: "wireframes/bill-loading.html" },
-        { title: "Error", path: "wireframes/bill-error.html" }
+      { title: "Bill", uk: "Рахунок", path: "wireframes/bill.html", children: [
+        { title: "Base (due)", uk: "Базовий (до сплати)", path: "wireframes/bill.html" },
+        { title: "Covered by direct debit", uk: "Покривається прямим дебетом", path: "wireframes/bill-direct-debit.html" },
+        { title: "Paid", uk: "Сплачено", path: "wireframes/bill-paid.html" },
+        { title: "Overdue", uk: "Прострочено", path: "wireframes/bill-overdue.html" },
+        { title: "Pay panel open", uk: "Панель оплати відкрита", path: "wireframes/bill-pay-panel.html" },
+        { title: "Payment done (success)", uk: "Платіж виконано (успіх)", path: "wireframes/bill-success.html" },
+        { title: "Payment failed", uk: "Платіж не вдався", path: "wireframes/bill-payment-failed.html" },
+        { title: "Expected (not issued) [?]", uk: "Очікується (ще не виставлено) [?]", path: "wireframes/bill-expected.html" },
+        { title: "Loading", uk: "Завантаження", path: "wireframes/bill-loading.html" },
+        { title: "Error", uk: "Помилка", path: "wireframes/bill-error.html" }
       ] }
     ] },
-    { title: "Contract", path: "wireframes/contract.html", children: [
-      { title: "Contract and meter", path: "wireframes/contract.html", children: [
-        { title: "Base (view / active)", path: "wireframes/contract.html" },
-        { title: "Empty (add first contract)", path: "wireframes/contract-empty.html" },
-        { title: "Edit", path: "wireframes/contract-edit.html" },
-        { title: "Record meter change", path: "wireframes/contract-meter-change.html" },
-        { title: "Not started yet", path: "wireframes/contract-not-started.html" },
-        { title: "Ended", path: "wireframes/contract-ended.html" },
-        { title: "Saved (success)", path: "wireframes/contract-success.html" },
-        { title: "Validation error", path: "wireframes/contract-validation-error.html" },
-        { title: "Error", path: "wireframes/contract-error.html" }
+    { title: "Contract", uk: "Договір", path: "wireframes/contract.html", children: [
+      { title: "Contract and meter", uk: "Договір і лічильник", path: "wireframes/contract.html", children: [
+        { title: "Base (view / active)", uk: "Базовий (перегляд / активний)", path: "wireframes/contract.html" },
+        { title: "Empty (add first contract)", uk: "Порожній (додати перший договір)", path: "wireframes/contract-empty.html" },
+        { title: "Edit", uk: "Редагування", path: "wireframes/contract-edit.html" },
+        { title: "Record meter change", uk: "Записати заміну лічильника", path: "wireframes/contract-meter-change.html" },
+        { title: "Not started yet", uk: "Ще не почався", path: "wireframes/contract-not-started.html" },
+        { title: "Ended", uk: "Завершений", path: "wireframes/contract-ended.html" },
+        { title: "Saved (success)", uk: "Збережено (успіх)", path: "wireframes/contract-success.html" },
+        { title: "Validation error", uk: "Помилка перевірки", path: "wireframes/contract-validation-error.html" },
+        { title: "Error", uk: "Помилка", path: "wireframes/contract-error.html" }
       ] }
     ] }
   ] }
