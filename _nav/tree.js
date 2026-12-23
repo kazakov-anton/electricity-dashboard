@@ -33,22 +33,20 @@ window.NAV_TREE = [
     { title: "Tracing matrix", path: "ia.html#matrix" },
     { title: "Wireframes", path: "ia.html#wireframes" }
   ] },
-  { title: "Wireframes review", path: "review.html" },
-  { title: "Screens", path: "wireframes/home.html", children: [
-    { title: "Overview", path: "wireframes/home.html", children: [
-      { title: "Home — main", path: "wireframes/home.html", children: [
-        { title: "Base (reading due)", path: "wireframes/home.html" },
-        { title: "Empty (no contract)", path: "wireframes/home-empty.html" },
-        { title: "Loading", path: "wireframes/home-loading.html" },
-        { title: "Error", path: "wireframes/home-error.html" },
-        { title: "Plausibility warning", path: "wireframes/home-plausibility-warning.html" },
-        { title: "Sending", path: "wireframes/home-sending.html" },
-        { title: "Send failed / saved", path: "wireframes/home-send-failed.html" },
-        { title: "Result (success)", path: "wireframes/home-success.html" },
-        { title: "Sent (no answer yet)", path: "wireframes/home-sent.html" },
-        { title: "Confirmation ready", path: "wireframes/home-confirmation-ready.html" },
-        { title: "Nothing due", path: "wireframes/home-nothing-due.html" }
-      ] }
+  { title: "Wireframes", path: "review.html", children: [
+    { title: "Overview", path: "review.html" },
+    { title: "Home", path: "wireframes/home.html", children: [
+      { title: "Base (reading due)", path: "wireframes/home.html" },
+      { title: "Empty (no contract)", path: "wireframes/home-empty.html" },
+      { title: "Loading", path: "wireframes/home-loading.html" },
+      { title: "Error", path: "wireframes/home-error.html" },
+      { title: "Plausibility warning", path: "wireframes/home-plausibility-warning.html" },
+      { title: "Sending", path: "wireframes/home-sending.html" },
+      { title: "Send failed / saved", path: "wireframes/home-send-failed.html" },
+      { title: "Result (success)", path: "wireframes/home-success.html" },
+      { title: "Sent (no answer yet)", path: "wireframes/home-sent.html" },
+      { title: "Confirmation ready", path: "wireframes/home-confirmation-ready.html" },
+      { title: "Nothing due", path: "wireframes/home-nothing-due.html" }
     ] },
     { title: "Readings", path: "wireframes/readings.html", children: [
       { title: "Reading history", path: "wireframes/readings.html", children: [
