@@ -132,7 +132,8 @@
       "ia.html": "Структура",
       "ia.html#structure": "Карта сайту / карта завдань",
       "ia.html#flows": "Шляхи користувача",
-      "ia.html#matrix": "Матриця трасування"
+      "ia.html#matrix": "Матриця трасування",
+      "ia.html#wireframes": "Обсяг вайрфреймів"
     }
   };
 
@@ -140,7 +141,8 @@
     return UI[lang] || UI.en;
   }
 
-  function labelFor(path, lang) {
+  function labelFor(path, lang, uk) {
+    if (lang === "uk" && uk) return uk;
     if (lang === "uk" && NAV_LABELS.uk && NAV_LABELS.uk[path]) return NAV_LABELS.uk[path];
     return null;
   }
@@ -181,9 +183,9 @@
         var a = document.createElement("a");
         a.className = "ednav__link";
         a.href = root + node.path;
-        a.textContent = labelFor(node.path, lang) || node.title;
+        a.textContent = labelFor(node.path, lang, node.uk) || node.title;
         a.setAttribute("data-nav-path", node.path);
-        linkNodes.push({ el: a, path: node.path, title: node.title });
+        linkNodes.push({ el: a, path: node.path, title: node.title, uk: node.uk });
 
         var id = hashOf(a.href);
         if (id) {
@@ -222,7 +224,7 @@
         var setOpen = function (open, persist) {
           var ui = getUi(lang);
           button.setAttribute("aria-expanded", open ? "true" : "false");
-          button.setAttribute("aria-label", (open ? ui.collapse : ui.expand) + " " + (labelFor(node.path, lang) || node.title));
+          button.setAttribute("aria-label", (open ? ui.collapse : ui.expand) + " " + (labelFor(node.path, lang, node.uk) || node.title));
           button.title = (open ? ui.collapse : ui.expand);
           if (open) children.removeAttribute("hidden");
           else children.setAttribute("hidden", "");
@@ -297,7 +299,7 @@
 
       for (var i = 0; i < linkNodes.length; i++) {
         var item = linkNodes[i];
-        item.el.textContent = labelFor(item.path, lang) || item.title;
+        item.el.textContent = labelFor(item.path, lang, item.uk) || item.title;
       }
       for (var j = 0; j < disclosureNodes.length; j++) {
         var d = disclosureNodes[j];
