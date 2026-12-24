@@ -95,18 +95,16 @@ window.NAV_TREE = [
         { title: "Error", uk: "Помилка", path: "wireframes/bill-error.html" }
       ] }
     ] },
-    { title: "Contract", uk: "Договір", path: "wireframes/contract.html", children: [
-      { title: "Contract and meter", uk: "Договір і лічильник", path: "wireframes/contract.html", children: [
-        { title: "Base (view / active)", uk: "Базовий (перегляд / активний)", path: "wireframes/contract.html" },
-        { title: "Empty (add first contract)", uk: "Порожній (додати перший договір)", path: "wireframes/contract-empty.html" },
-        { title: "Edit", uk: "Редагування", path: "wireframes/contract-edit.html" },
-        { title: "Record meter change", uk: "Записати заміну лічильника", path: "wireframes/contract-meter-change.html" },
-        { title: "Not started yet", uk: "Ще не почався", path: "wireframes/contract-not-started.html" },
-        { title: "Ended", uk: "Завершений", path: "wireframes/contract-ended.html" },
-        { title: "Saved (success)", uk: "Збережено (успіх)", path: "wireframes/contract-success.html" },
-        { title: "Validation error", uk: "Помилка перевірки", path: "wireframes/contract-validation-error.html" },
-        { title: "Error", uk: "Помилка", path: "wireframes/contract-error.html" }
-      ] }
+    { title: "Contract and meter", uk: "Договір і лічильник", path: "wireframes/contract.html", children: [
+      { title: "Base (view / active)", uk: "Базовий (перегляд / активний)", path: "wireframes/contract.html" },
+      { title: "Empty (add first contract)", uk: "Порожній (додати перший договір)", path: "wireframes/contract-empty.html" },
+      { title: "Edit", uk: "Редагування", path: "wireframes/contract-edit.html" },
+      { title: "Record meter change", uk: "Записати заміну лічильника", path: "wireframes/contract-meter-change.html" },
+      { title: "Not started yet", uk: "Ще не почався", path: "wireframes/contract-not-started.html" },
+      { title: "Ended", uk: "Завершений", path: "wireframes/contract-ended.html" },
+      { title: "Saved (success)", uk: "Збережено (успіх)", path: "wireframes/contract-success.html" },
+      { title: "Validation error", uk: "Помилка перевірки", path: "wireframes/contract-validation-error.html" },
+      { title: "Error", uk: "Помилка", path: "wireframes/contract-error.html" }
     ] }
   ] }
 ];
