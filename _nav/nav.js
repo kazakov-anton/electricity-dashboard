@@ -425,6 +425,8 @@
         if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2) {
           current = sectionLinks[sectionLinks.length - 1];
         }
+        // A page with no own nav link (e.g. research.html) still shows one highlighted item at the top.
+        if (!current && !list.querySelector(".is-current")) current = sectionLinks[0];
         if (current === active) return;
         if (active) {
           active.link.classList.remove("is-active");
