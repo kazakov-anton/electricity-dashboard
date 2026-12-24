@@ -20,6 +20,7 @@
  * ------------------------------------------------------------------ */
 :root {
   --ednav-width: 232px;
+  --ednav-rail: 56px;
   --ednav-mobile-height: 46px;
 }
 
@@ -31,6 +32,13 @@ html {
 /* Reserve the sidebar before the script mounts it. */
 body[data-root] {
   margin-left: var(--ednav-width);
+}
+
+/* Collapsed sidebar (icon rail) on desktop. nav.js sets the class at once. */
+@media (min-width: 761px) {
+  html.ednav-collapsed body[data-root] {
+    margin-left: var(--ednav-rail);
+  }
 }
 
 /* Anchored headings do not hide under the top of the window. */
@@ -48,6 +56,7 @@ html.has-ednav [id] {
   box-sizing: border-box;
 
   --ednav-width: 232px;
+  --ednav-rail: 56px;
   --ednav-mobile-height: 46px;
   --ednav-bg: #151714;
   --ednav-border: #2e332d;
@@ -138,6 +147,79 @@ html.has-ednav [id] {
   line-height: 1;
 }
 .ednav__toggle { display: none; }
+
+/* Collapse button for the whole sidebar (desktop only). */
+.ednav__collapse {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  margin: -4px -4px 0 0;
+  border: 0;
+  border-radius: 5px;
+  background: transparent;
+  color: var(--ednav-muted);
+  cursor: pointer;
+}
+.ednav__collapse:hover {
+  background: var(--ednav-hover);
+  color: var(--ednav-text);
+}
+.ednav__collapse:focus-visible {
+  outline: 2px solid var(--ednav-accent);
+  outline-offset: 1px;
+}
+.ednav__collapse svg { display: block; }
+
+/* Top-level items: icon + label. */
+.ednav__link.ednav__link--top {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.ednav__icon {
+  display: block;
+  flex: 0 0 auto;
+  width: 18px;
+  height: 18px;
+  color: var(--ednav-muted);
+}
+.ednav__link--top:hover .ednav__icon,
+.ednav__link--top.is-current .ednav__icon { color: currentColor; }
+.ednav__text { min-width: 0; }
+
+/* Collapsed: an icon rail. Only top-level icons and the expand button stay. */
+.ednav.is-collapsed {
+  width: var(--ednav-rail);
+  padding: 12px 8px 24px;
+  overflow-x: hidden;
+}
+.ednav.is-collapsed .ednav__head {
+  justify-content: center;
+  padding: 0 0 10px;
+}
+.ednav.is-collapsed .ednav__head-main,
+.ednav.is-collapsed .ednav__disclosure,
+.ednav.is-collapsed .ednav__list--nested,
+.ednav.is-collapsed .ednav__text { display: none; }
+.ednav.is-collapsed .ednav__collapse { margin: 0; }
+.ednav.is-collapsed .ednav__collapse-arrow { transform: rotate(180deg); transform-origin: 14.5px 12px; }
+.ednav.is-collapsed .ednav__link--top {
+  justify-content: center;
+  padding: 8px 0;
+}
+.ednav.is-collapsed .ednav__list > .ednav__item + .ednav__item { margin-top: 2px; }
+/* In the rail, a page inside a branch also marks its top-level icon. */
+.ednav.is-collapsed .ednav__item:has(.is-current, .is-active) > .ednav__row > .ednav__link--top {
+  background: var(--ednav-current-bg);
+  color: var(--ednav-current-text);
+}
+.ednav.is-collapsed .ednav__item:has(.is-current, .is-active) > .ednav__row > .ednav__link--top .ednav__icon {
+  color: currentColor;
+}
 
 .ednav__list {
   list-style: none;
@@ -239,6 +321,15 @@ html.has-ednav [id] {
     align-items: center;
   }
   .ednav__utilities { display: none; }
+  .ednav__collapse { display: none; }
+  /* The rail is desktop-only: on mobile a collapsed nav looks like an open one. */
+  .ednav.is-collapsed { width: auto; padding: 0 10px; }
+  .ednav.is-collapsed .ednav__head { justify-content: space-between; padding: 0 6px; }
+  .ednav.is-collapsed .ednav__head-main,
+  .ednav.is-collapsed .ednav__text { display: revert; }
+  .ednav.is-collapsed .ednav__disclosure { display: inline-flex; }
+  .ednav.is-collapsed .ednav__list--nested:not([hidden]) { display: block; }
+  .ednav.is-collapsed .ednav__link--top { justify-content: flex-start; padding: 5px 8px; }
   .ednav__toggle {
     display: inline-block;
     font: inherit;

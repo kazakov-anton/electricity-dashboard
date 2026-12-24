@@ -154,6 +154,7 @@ The navigator is the left sidebar that appears on every HTML page in the reposit
 - Shared page assets: `assets/site.css` (semantic tokens and layout), `assets/theme-init.js` (early theme/language setup to prevent flash), `assets/i18n.js` (runtime language switch), and `assets/i18n-data.js` (EN/UA dictionary). The EN / UA and theme toggles sit in the nav head, on one row, and are also reachable in the mobile menu.
 - `review.html` and `wireframes/*.html` have no `data-i18n` keys. They load `assets/i18n-wireframes.js` (Ukrainian text keyed by the exact English text) and `assets/text-i18n.js` (swaps text nodes and attributes). When you change English text on these pages, update its key in `assets/i18n-wireframes.js`. Navigator items can carry their own Ukrainian label as `uk:` in `_nav/tree.js`.
 - The navigator renders inside a Shadow DOM, so page styles cannot change it; its width is reserved in CSS before it mounts, so pages do not shift.
+- Every top-level item in `tree.js` has an `icon` (a key of `ICONS` in `nav.js`, Lucide icons). On desktop the whole sidebar collapses to an icon rail; the choice is remembered per browser. On mobile it is a top bar with a "Menu" button.
 - `tree.js` lists only pages that exist. A branch appears with its first page, and nested pages (e.g. screen states) go in `children`.
 - A node with children is a collapsible branch; the branch with the current page opens automatically; the user's choice is remembered per browser.
 
