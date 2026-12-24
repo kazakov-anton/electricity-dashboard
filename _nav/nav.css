@@ -19,7 +19,7 @@
  * Page level — layout reservation only (no navigator visuals here).
  * ------------------------------------------------------------------ */
 :root {
-  --ednav-width: 232px;
+  --ednav-width: 312px;
   --ednav-rail: 56px;
   --ednav-mobile-height: 46px;
 }
@@ -55,7 +55,7 @@ html.has-ednav [id] {
   display: block;
   box-sizing: border-box;
 
-  --ednav-width: 232px;
+  --ednav-width: 312px;
   --ednav-rail: 56px;
   --ednav-mobile-height: 46px;
   --ednav-bg: #151714;
@@ -189,7 +189,7 @@ html.has-ednav [id] {
 }
 .ednav__link--top:hover .ednav__icon,
 .ednav__link--top.is-current .ednav__icon { color: currentColor; }
-.ednav__text { min-width: 0; }
+.ednav__text { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
 
 /* Collapsed: an icon rail. Only top-level icons and the expand button stay. */
 .ednav.is-collapsed {
@@ -251,7 +251,10 @@ html.has-ednav [id] {
   line-height: 1.4;
   color: inherit;
   text-decoration: none;
-  overflow-wrap: anywhere;
+  /* Every label stays on one line in EN and UA; the sidebar width fits the longest one. */
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 .ednav__link:hover { background: var(--ednav-hover); }
 

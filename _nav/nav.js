@@ -450,7 +450,7 @@
 
     var critical = document.createElement("style");
     critical.textContent =
-      ':host{all:initial;display:block;--ednav-width:232px;--ednav-mobile-height:46px;--ednav-bg:#f6f8f5;' +
+      ':host{all:initial;display:block;--ednav-width:312px;--ednav-mobile-height:46px;--ednav-bg:#f6f8f5;' +
       'color:#2a3029;font:400 13px/1.4 ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}' +
       '.ednav{position:fixed;inset:0 auto 0 0;width:var(--ednav-width);box-sizing:border-box;' +
       'overflow-y:auto;background:var(--ednav-bg);color:inherit;font:inherit;z-index:1000}' +
