@@ -185,10 +185,9 @@ html.has-ednav [id] {
   flex: 0 0 auto;
   width: 18px;
   height: 18px;
-  color: var(--ednav-muted);
+  /* Icons take the label color, so every item has one color. */
+  color: currentColor;
 }
-.ednav__link--top:hover .ednav__icon,
-.ednav__link--top.is-current .ednav__icon { color: currentColor; }
 .ednav__text { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
 
 /* Collapsed: an icon rail. Only top-level icons and the expand button stay. */
@@ -266,9 +265,7 @@ html.has-ednav [id] {
   font-weight: 600;
 }
 
-/* Section links (anchors inside a page) stay muted until active. */
-.ednav__link--section { color: var(--ednav-muted); }
-.ednav__link--section:hover { color: var(--ednav-text); }
+/* Section links (anchors inside a page) use the same color as all other items. */
 
 /* Disclosure button for branches with children. */
 .ednav__disclosure {
