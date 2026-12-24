@@ -252,13 +252,14 @@ html.in-iframe .device {
 /* Layout helpers */
 .grid-2 {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  /* minmax(0, 1fr): form controls and long text must not push a column past the screen. */
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   gap: 24px;
 }
 
 .grid-3 {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 16px;
 }
 
@@ -272,8 +273,24 @@ html.in-iframe .device {
 .key-value {
   margin: 0;
   display: grid;
-  grid-template-columns: minmax(160px, 220px) 1fr;
+  grid-template-columns: minmax(120px, 220px) minmax(0, 1fr);
   gap: 8px 16px;
+}
+
+/* Long IDs (e.g. Marktlokations-ID) break inside the column instead of leaving the screen. */
+.key-value dd {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+@container (max-width: 420px) {
+  .key-value {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2px;
+  }
+  .key-value dd {
+    margin-bottom: 8px;
+  }
 }
 
 .key-value dt {
@@ -331,13 +348,25 @@ fieldset {
 
 .form-grid {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   gap: 16px;
+}
+
+/* A form in a narrow zone (e.g. one column of .grid-2) uses one field per row. */
+.zone {
+  container-type: inline-size;
+}
+
+@container (max-width: 520px) {
+  .form-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 
 .field {
   display: flex;
   flex-direction: column;
+  min-width: 0;
   gap: 6px;
 }
 
@@ -362,6 +391,9 @@ fieldset {
   font: inherit;
   font-size: 15px;
   min-height: 44px;
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
 }
 
 .field textarea {
