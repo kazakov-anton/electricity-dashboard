@@ -57,7 +57,7 @@ window.NAV_TREE = [
         { title: "Loading", uk: "Завантаження", path: "wireframes/readings-loading.html" },
         { title: "Error", uk: "Помилка", path: "wireframes/readings-error.html" }
       ] },
-      { title: "Reading", uk: "Показник", path: "wireframes/reading.html", children: [
+      { title: "Reading details", uk: "Деталі показника", path: "wireframes/reading.html", children: [
         { title: "Base (accepted)", uk: "Базовий (прийнято)", path: "wireframes/reading.html" },
         { title: "Saved", uk: "Збережено", path: "wireframes/reading-saved.html" },
         { title: "Sent to supplier", uk: "Надіслано постачальнику", path: "wireframes/reading-sent.html" },
