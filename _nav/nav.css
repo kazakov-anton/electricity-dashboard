@@ -213,11 +213,11 @@ html.has-ednav [id] {
 }
 .ednav.is-collapsed .ednav__list > .ednav__item + .ednav__item { margin-top: 2px; }
 /* In the rail, a page inside a branch also marks its top-level icon. */
-.ednav.is-collapsed .ednav__item:has(.is-current, .is-active) > .ednav__row > .ednav__link--top {
+.ednav.is-collapsed .ednav__item:has(.is-current, .is-active, .is-on-page) > .ednav__row > .ednav__link--top {
   background: var(--ednav-current-bg);
   color: var(--ednav-current-text);
 }
-.ednav.is-collapsed .ednav__item:has(.is-current, .is-active) > .ednav__row > .ednav__link--top .ednav__icon {
+.ednav.is-collapsed .ednav__item:has(.is-current, .is-active, .is-on-page) > .ednav__row > .ednav__link--top .ednav__icon {
   color: currentColor;
 }
 
