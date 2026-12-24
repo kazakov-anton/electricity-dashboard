@@ -10,10 +10,12 @@
  *   The navigator highlights the section that is in view on that page.
  *
  * Node shape: { title: "…", path: "dir/page.html", children: [ …nodes ] }
+ * - Optional `uk: "…"` is the Ukrainian label.
+ * - Every top-level node needs `icon`: a key of ICONS in _nav/nav.js (Lucide).
  */
 window.NAV_TREE = [
-  { title: "Electro Depo", path: "index.html" },
-  { title: "Research", path: "research/index.html", children: [
+  { title: "Electro Depo", icon: "house", path: "index.html" },
+  { title: "Research", icon: "search", path: "research/index.html", children: [
     { title: "Competitors", path: "research/research.html#competitors" },
     { title: "Benchmark", path: "research/research.html#benchmark" },
     { title: "Patterns", path: "research/research.html#patterns" },
@@ -21,19 +23,19 @@ window.NAV_TREE = [
     { title: "Screens", path: "research/research.html#screens" },
     { title: "Resources", path: "research/research.html#resources" }
   ] },
-  { title: "Personas", path: "personas.html", children: [
+  { title: "Personas", icon: "users", path: "personas.html", children: [
     { title: "Personas", path: "personas.html#personas" },
     { title: "Jobs", path: "personas.html#jobs" },
     { title: "JTBD matrix", path: "personas.html#matrix" },
     { title: "MVP core", path: "personas.html#mvp" }
   ] },
-  { title: "Structure", path: "ia.html", children: [
+  { title: "Structure", icon: "network", path: "ia.html", children: [
     { title: "Sitemap / job map", path: "ia.html#structure" },
     { title: "User flows", path: "ia.html#flows" },
     { title: "Tracing matrix", path: "ia.html#matrix" },
     { title: "Wireframe scope", path: "ia.html#wireframes" }
   ] },
-  { title: "Wireframes", uk: "Вайрфрейми", path: "review.html", children: [
+  { title: "Wireframes", icon: "layout", uk: "Вайрфрейми", path: "review.html", children: [
     { title: "Overview", uk: "Огляд", path: "review.html" },
     { title: "Home", uk: "Головна", path: "wireframes/home.html", children: [
       { title: "Base (reading due)", uk: "Базовий (час передати показник)", path: "wireframes/home.html" },
