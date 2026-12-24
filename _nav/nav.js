@@ -232,6 +232,7 @@
         if (id) {
           a.className += " ednav__link--section";
           if (normalize(a.href) === here) {
+            a.className += " is-on-page";
             var target = document.getElementById(id);
             if (target) sectionLinks.push({ link: a, target: target });
           }
