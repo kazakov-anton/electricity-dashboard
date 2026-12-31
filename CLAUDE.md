@@ -158,6 +158,8 @@ The navigator is the left sidebar that appears on every HTML page in the reposit
 - `tree.js` lists only pages that exist. A branch appears with its first page, and nested pages (e.g. screen states) go in `children`.
 - A node with children is a collapsible branch; the branch with the current page opens automatically; the user's choice is remembered per browser.
 
+**Page skeleton (content pages):** H1 → one `.lede` paragraph (max 2 sentences) → H2 sections → a "Related" list at the end (`section.related`, key `common.related`). No kicker, pill or date line above the H1, and no "Electro Depo —" prefix in the H1. Say each fact once and link to it from other places. Explanatory text follows ASD-STE100, and every change updates the EN and UA text together.
+
 **Rule:** whenever a new HTML page is created, it must include the navigator and be added as an entry in `_nav/tree.js` in that same step.
 
 Exception: a redirect-only page (such as `flows.html`) has no navigator and no tree.js entry.
