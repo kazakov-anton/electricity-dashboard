@@ -769,3 +769,25 @@ figure {
     min-width: 860px;
   }
 }
+
+/* Page skeleton (all content pages), modelled on a docs page:
+ * h1 → one .lede paragraph → h2 sections → "Related" list at the end.
+ * No eyebrow/kicker label or date line above the h1. */
+.lede {
+  font-size: 18px;
+  line-height: 1.6;
+  color: var(--text);
+  max-width: var(--reading-width);
+}
+.related {
+  margin-top: 40px;
+  padding-top: 20px;
+  border-top: 1px solid var(--border);
+}
+.related ul {
+  list-style: none;
+  padding: 0;
+}
+.related li + li {
+  margin-top: 6px;
+}
