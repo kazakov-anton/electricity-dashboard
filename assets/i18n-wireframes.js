@@ -11,7 +11,7 @@ window.TEXT_I18N.uk = {
   "Home wireframe": "Вайрфрейм головної",
   "— the main screen in its base state.": "— основний екран у базовому стані.",
   "Wireframe scope": "Обсяг вайрфреймів",
-  "— the principles and the audit fixes.": "— принципи та виправлення після аудиту.",
+  "— the pages and the wireframe principles.": "— сторінки та принципи вайрфреймів.",
   "— all screens and their states.": "— усі екрани та їхні стани.",
   "User flows": "Сценарії користувача",
   "— the routes through the screens.": "— маршрути між екранами.",
