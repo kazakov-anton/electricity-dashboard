@@ -9,10 +9,9 @@
   <link rel="stylesheet" href="../assets/site.css">
   <style>
     /* Page-specific layout. All colours come from shared semantic tokens. */
-    .meta, .muted, .src { color: var(--text-muted); font-size: 13px; }
+    .muted, .src { color: var(--text-muted); font-size: 13px; }
     .note > span { display: block; margin-top: 6px; }
     .pill { display:inline-block; font-size:11px; font-weight:700; letter-spacing:.04em; text-transform:uppercase; padding:3px 8px; border-radius:999px; background:var(--surface-soft); color:var(--text-muted); border:1px solid var(--border); vertical-align:middle; }
-    .pill.pub { color:var(--accent); border-color:var(--accent); }
     .pill.own { color:var(--text-muted); border-style:solid; }
     .note { padding:12px 14px; border:1px solid var(--border); border-left:3px solid var(--accent); border-radius:var(--radius); color:var(--text-muted); font-size:14px; margin:14px 0 18px; background:var(--surface); }
     .note strong { color:var(--text); }
@@ -36,10 +35,6 @@
     .tag-maybe { border-bottom:1px solid var(--text-muted); }
     ul.clean { margin:8px 0 0; padding-left:18px; color:var(--text); }
     ul.clean li { margin:8px 0; }
-    .kpi { display:flex; gap:14px; flex-wrap:wrap; margin:16px 0 4px; }
-    .kpi .box { background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); padding:12px 16px; min-width:220px; flex:1; }
-    .kpi .label { font-size:12px; color:var(--text-muted); display:block; margin-bottom:4px; }
-    .kpi .val { font-size:15px; color:var(--text); font-weight:600; }
     .screens { display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:14px; margin:14px 0; }
     figure.shot { margin:0; background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); overflow:hidden; }
     figure.shot a.imglink { display:block; background:var(--surface-soft); aspect-ratio:16/10; overflow:hidden; border-bottom:1px solid var(--border); }
@@ -53,31 +48,22 @@
     table.refs tr:target td { background:var(--accent-soft); }
     a.ref { display:inline-block; font-size:11px; font-weight:650; padding:0 6px; margin-left:4px; border-radius:999px; border:1px solid var(--border); color:var(--accent); text-decoration:none; line-height:18px; }
     a.ref:hover { border-color:var(--accent); }
-    footer { margin-top:40px; padding-top:16px; border-top:1px solid var(--border); color:var(--text-muted); font-size:13px; }
     @media (max-width:980px) { .screens { grid-template-columns:repeat(2, minmax(0,1fr)); } .grid { grid-template-columns:1fr; } }
     @media (max-width:700px) { .screens { grid-template-columns:1fr; } }
   </style>
 </head>
 <body data-root="../">
   <main class="page-main page-shell">
-    <p class="meta"><span class="pill" data-i18n="research.kicker">Research synthesis</span> &nbsp;<span data-i18n="research.metaDate">Steps 03–06 · 5 Dec 2026 · desk research + public-page captures</span></p>
-    <h1 data-i18n="research.title">Electro Depo — research synthesis</h1>
-    <p class="lede" data-i18n-html="research.lede">What the market does today, where it fails the people we serve, and which pattern fits the key task: <strong>submit a meter reading → know the amount due</strong>.</p>
+    <h1 data-i18n="research.title">Research synthesis</h1>
+    <p class="lede" data-i18n-html="research.lede">This page gives the results of research steps 03–06 for the key task: <strong>submit a meter reading → know the amount due</strong>. Source: <a href="https://github.com/kazakov-anton/electricity-dashboard/blob/main/research/research.md">research.md</a>.</p>
 
     <div class="note">
-      <strong data-i18n="research.provenanceTitle">Provenance.</strong> <span data-i18n-html="research.provenance1">Facts come from <span class="pill pub">public pages</span> (vendor sites, help docs, app stores, reviews), our own desk-research notes and two <span class="pill own">own account</span> captures.</span>
-      <span data-i18n-html="research.provenance2">Every capture in <code>research/screens/own/</code> was checked for personal data before publishing. Only fully redacted captures are shown (see <a href="#screens">Screens</a>).</span>
-      <span data-i18n-html="research.provenance3">Logged-in screens are marked <em>“Access restricted”</em>. Unverified items are marked <em>“data unverified”</em>. Sources: <a href="https://github.com/kazakov-anton/electricity-dashboard/blob/main/research/notes/03-competitors.md">03</a>, <a href="https://github.com/kazakov-anton/electricity-dashboard/blob/main/research/notes/04-matrix.md">04</a>, <a href="https://github.com/kazakov-anton/electricity-dashboard/blob/main/research/notes/05-benchmark.md">05</a>, <a href="https://github.com/kazakov-anton/electricity-dashboard/blob/main/research/notes/06-patterns.md">06</a>, <a href="https://github.com/kazakov-anton/electricity-dashboard/blob/main/research/research.md">synthesis (md)</a>.</span>
+      <strong data-i18n="research.provenanceTitle">Sources.</strong> <span data-i18n-html="research.provenance1">All facts come from public pages: supplier sites, help pages, app stores and reviews. Two screens come from our own accounts. They have the label <span class="pill own">Own account</span>. “Access restricted” means that we did not see the logged-in screen. “Data unverified” means that the fact needs a check.</span>
     </div>
 
-    <div class="kpi">
-      <div class="box"><span class="label" data-i18n="research.kpi1Label">Key task (brief §1)</span><span class="val" data-i18n="research.kpi1Val">Submit a reading → see it accepted → know what to pay.</span></div>
-      <div class="box"><span class="label" data-i18n="research.kpi2Label">Audience priority (brief §2)</span><span class="val" data-i18n="research.kpi2Val">Clarity and peace of mind — “Was my reading accepted?”</span></div>
-      <div class="box"><span class="label" data-i18n="research.kpi3Label">Weakest market dimension</span><span class="val" data-i18n="research.kpi3Val">Submission-to-acceptance status transparency.</span></div>
-    </div>
     <!-- COMPETITORS -->
     <h2 id="competitors" data-i18n="research.competitorsTitle">Competitors</h2>
-    <p class="meta" data-i18n-html="research.competitorsMeta">Five competitors from the Step 03 list (all three groups represented). Compared on the axes that matter for Electro Depo. <span class="pill pub">public evidence only</span></p>
+    <p data-i18n-html="research.competitorsMeta">The table compares five competitors from note <a href="https://github.com/kazakov-anton/electricity-dashboard/blob/main/research/notes/03-competitors.md">03</a> on five axes. Each of the three competitor groups is in the table.</p>
 
     <div class="table-wrap">
       <table>
@@ -135,10 +121,10 @@
         </tbody>
       </table>
     </div>
-    <p class="src" data-i18n-html="research.fullMatrixNote">Full matrix with per-cell citations: <a href="https://github.com/kazakov-anton/electricity-dashboard/blob/main/research/notes/04-matrix.md">research/notes/04-matrix.md</a>. Caveat: desk research of public pages only; no logged-in screen seen; zähler. shots use its built-in example data and a local test reading.</p>
+    <p class="src" data-i18n-html="research.fullMatrixNote">Full matrix with a source for each cell: <a href="https://github.com/kazakov-anton/electricity-dashboard/blob/main/research/notes/04-matrix.md">04-matrix.md</a>. The zähler. screens use its example data and one local test reading.</p>
 
-    <h3 id="ostrom" data-i18n-html="research.ostromTitle">Added competitor: Ostrom (H6, HARD) <span class="pill pub">public</span></h3>
-    <p class="muted" data-i18n-html="research.ostromMeta">Added 10 Dec 2026. Source: <a href="https://www.ostrom.de/en">ostrom.de/en</a> · <a href="https://www.ostrom.de/en/app">app page</a> · <a href="https://support.ostrom.de/en/articles/15070382-step-by-step-what-can-i-do-in-the-ostrom-app">help center</a> · <a href="https://apps.apple.com/in/app/ostrom-energy-smart-green/id1566216511">App Store</a> (public screenshots). Evidence: public website/help docs + public App Store mobile screenshots. No logged-in account tested.</p>
+    <h3 id="ostrom" data-i18n="research.ostromTitle">Ostrom (H6, HARD)</h3>
+    <p data-i18n-html="research.ostromMeta">We added Ostrom on 10 Dec 2026. Sources: <a href="https://www.ostrom.de/en">ostrom.de/en</a> · <a href="https://www.ostrom.de/en/app">app page</a> · <a href="https://support.ostrom.de/en/articles/15070382-step-by-step-what-can-i-do-in-the-ostrom-app">help center</a> · <a href="https://apps.apple.com/in/app/ostrom-energy-smart-green/id1566216511">App Store</a>. We did not test a logged-in account. App screens: <a href="#ostrom-app">Ostrom mobile app</a>.</p>
     <div class="table-wrap">
       <table>
         <thead>
@@ -173,64 +159,37 @@
     </div>
 
     <div class="note">
-      <strong data-i18n="research.ostromNoteTitle">Ostrom mobile-screen analysis (public App Store screenshots, EN).</strong> <span data-i18n-html="research.ostromNoteBody">The public screenshots (Jul 2025 App Store set) present Ostrom as a mobile self-service energy account: (1) consumption/usage tracking with regular meter-reading updates; (2) billing management (adjust monthly deposit, view invoices/payments, change payment method); (3) smart-meter/dynamic tariff hourly consumption and pricing; (4) EV/solar/heat-pump smart-device controls; (5) CO₂ savings. For our key task, the relevant screens/flows are the <em>usage + “Add meter reading”</em> path and <em>deposit/invoice</em> management. The flow is simple, but the outcome is framed as keeping deposit aligned with usage — not as a supplier-accepted reading status plus a single “amount due by date”. <span class="muted">Sources: App Store listing description/screenshots; Ostrom help center.</span></span>
+      <strong data-i18n="research.ostromNoteTitle">Ostrom mobile app.</strong> <span data-i18n-html="research.ostromNoteBody">The App Store screens (Jul 2025 set) show five areas: (1) usage tracking with regular meter readings; (2) billing: change the monthly deposit, see invoices and payments, change the payment method; (3) hourly consumption and prices for the dynamic tariff; (4) controls for EV, solar and heat pump; (5) CO₂ savings. For our key task, the important paths are <em>usage + “Add meter reading”</em> and <em>deposit and invoices</em>. The flow is simple. But the result is “the deposit matches the usage”. The app shows no supplier acceptance of the reading and no single “amount due by date”. Without the app, a web form sends a confirmation email.</span>
     </div>
 
-    <div class="screens" aria-label="Ostrom public mobile app screenshots">
-      <figure class="shot">
-        <a class="imglink" href="./screens/07-ostrom-appstore-1-home.webp"><img src="./screens/07-ostrom-appstore-1-home.webp" alt="Ostrom app App Store screenshot: home/marketing screen" loading="lazy"></a>
-        <figcaption data-i18n-html="research.shot1"><strong>Ostrom — app home (App Store)</strong><span class="pill pub">public screenshot</span> <span class="muted">Public EN App Store screenshot (Jul 2025 set).</span></figcaption>
-      </figure>
-      <figure class="shot">
-        <a class="imglink" href="./screens/07-ostrom-appstore-2-usage.webp"><img src="./screens/07-ostrom-appstore-2-usage.webp" alt="Ostrom app App Store screenshot: usage tracking" loading="lazy"></a>
-        <figcaption data-i18n-html="research.shot2"><strong>Ostrom — usage tracking</strong><span class="pill pub">public screenshot</span> <span class="muted">Consumption vs. payments context; meter readings keep usage updated.</span></figcaption>
-      </figure>
-      <figure class="shot">
-        <a class="imglink" href="./screens/07-ostrom-appstore-3-payments.webp"><img src="./screens/07-ostrom-appstore-3-payments.webp" alt="Ostrom app App Store screenshot: payments/billing management" loading="lazy"></a>
-        <figcaption data-i18n-html="research.shot3"><strong>Ostrom — payments / deposit</strong><span class="pill pub">public screenshot</span> <span class="muted">Adjust monthly deposit, view invoices/payments.</span></figcaption>
-      </figure>
-      <figure class="shot">
-        <a class="imglink" href="./screens/07-ostrom-appstore-7-dynamic.webp"><img src="./screens/07-ostrom-appstore-7-dynamic.webp" alt="Ostrom app App Store screenshot: dynamic tariff / smart meter" loading="lazy"></a>
-        <figcaption data-i18n-html="research.shot4"><strong>Ostrom — smart meter / dynamic tariff</strong><span class="pill pub">public screenshot</span> <span class="muted">Hourly consumption/pricing for smart-meter dynamic tariff.</span></figcaption>
-      </figure>
-      <figure class="shot">
-        <a class="imglink" href="./screens/07-ostrom-appstore-4-devices.webp"><img src="./screens/07-ostrom-appstore-4-devices.webp" alt="Ostrom app App Store screenshot: smart devices" loading="lazy"></a>
-        <figcaption data-i18n-html="research.shot5"><strong>Ostrom — smart devices</strong><span class="pill pub">public screenshot</span> <span class="muted">EV/heat pump/solar controls (adjacent, not core reading task).</span></figcaption>
-      </figure>
-      <figure class="shot">
-        <a class="imglink" href="./screens/07-ostrom-appstore-8-co2.webp"><img src="./screens/07-ostrom-appstore-8-co2.webp" alt="Ostrom app App Store screenshot: CO2 savings" loading="lazy"></a>
-        <figcaption data-i18n-html="research.shot6"><strong>Ostrom — CO₂ / green energy</strong><span class="pill pub">public screenshot</span> <span class="muted">Value messaging; secondary to the billing/reading task.</span></figcaption>
-      </figure>
-    </div>
-
+    <h3 id="common-patterns" data-i18n="research.commonTitle">Common patterns</h3>
     <div class="grid">
       <div class="card">
-        <h4 data-i18n-html="research.pattern1Title"><span class="n">P1</span>Common pattern: the form is small &amp; the same</h4>
-        <p data-i18n-html="research.pattern1Body">Meter + date + one whole number, same hints (<q lang="de">Ziffern vor dem Komma</q>, “higher than last”). Plausibility warns but lets you continue (Yello <q lang="de">unplausibel</q>, zähler. <q lang="de">einfach speichern</q>). The form is not the differentiator — the result is.</p>
+        <h4 data-i18n-html="research.pattern1Title"><span class="n">P1</span>The form is small and the same</h4>
+        <p data-i18n-html="research.pattern1Body">Meter + date + one whole number, with the same hints (<q lang="de">Ziffern vor dem Komma</q>, “higher than last”). The plausibility check warns, but lets you continue (Yello <q lang="de">unplausibel</q>, zähler. <q lang="de">einfach speichern</q>). The form does not make a product different. The result does.</p>
       </div>
       <div class="card">
-        <h4 data-i18n-html="research.pattern2Title"><span class="n">P2</span>Common pattern: reading → Abschlag verdict</h4>
-        <p data-i18n="research.pattern2Body">“Does your Abschlag still fit?” + a recommended amount to apply (Yello, zähler., Rabot). Forecast-and-adjust is the standard, not a confirmed bill.</p>
+        <h4 data-i18n-html="research.pattern2Title"><span class="n">P2</span>A reading gives an Abschlag verdict</h4>
+        <p data-i18n="research.pattern2Body">“Does your Abschlag (monthly advance payment) still fit?” + a recommended new amount (Yello, zähler., Rabot). The standard is a forecast and an adjustment, not a confirmed bill.</p>
       </div>
       <div class="card">
-        <h4 data-i18n-html="research.pattern3Title"><span class="n">P3</span>Common pattern: no clear supplier acceptance</h4>
-        <p data-i18n="research.pattern3Body">Nobody shows a clear “accepted by supplier” status. “Processing” for hours, “saved” clarified late, forwarding contradictory, or nothing sent. This is the open gap Electro Depo fills.</p>
+        <h4 data-i18n-html="research.pattern3Title"><span class="n">P3</span>No clear supplier acceptance</h4>
+        <p data-i18n-html="research.pattern3Body">No product shows a clear “accepted by supplier” status. Some show “processing” for hours. Some say “saved” too late. Some give contradictory forwarding rules or send nothing. This is the main gap: see <a href="#g1">G1</a>.</p>
       </div>
     </div>
 
-    <h3 data-i18n="research.diffTitle">Points of differentiation (our opportunity)</h3>
+    <h3 id="differentiation" data-i18n="research.diffTitle">Points of differentiation</h3>
     <ul class="clean">
-      <li data-i18n-html="research.diff1"><strong>Where the money sits.</strong> <span class="muted">Only zähler. puts the forecast € on the first screen (but no “by when” / no payment status). Supplier apps hide it behind a reading/tile; Wechselpilot shows only savings. → Electro Depo can answer “how much, by when, what status” on home.</span></li>
-      <li data-i18n-html="research.diff2"><strong>Ostrom (added): EN/DE self-service, but deposit-centric.</strong> <span class="muted">Ostrom’s public mobile app (EN/DE) makes reading submission and deposit adjustment easy (<code>Home → Add meter reading</code>; adjust deposit; invoices). But the outcome is framed as “consumption vs. monthly deposit”, not an explicit supplier-accepted reading status or a single “amount due by date” answer. The no-app fallback form gives an email confirmation — useful, but still not an in-app acceptance lifecycle.</span></li>
-      <li data-i18n-html="research.diff3"><strong>What a reading produces.</strong> <span class="muted">Forecast (Yello/zähler.), or a choice “bill now vs yearly settlement” (Rabot), or always an immediate bill (YASNO). → Electro Depo supports both DE billing models per contract in one product.</span></li>
-      <li data-i18n-html="research.diff4"><strong>Who carries the reading to the supplier.</strong> <span class="muted">Suppliers own the channel; independents don’t deliver (zähler.) or are unclear (Wechselpilot). → Electro Depo combines “independent” with “delivered, with status” (direct for connected; ready-to-send confirmation for others).</span></li>
+      <li id="d1" data-i18n-html="research.diff1"><strong>D1. Where the money is.</strong> <span class="muted">Only zähler. shows the forecast in € on the first screen, but with no due date and no payment status. Supplier apps put the amount behind a reading or a tile. Wechselpilot shows only savings. → <a href="#g2">G2</a></span></li>
+      <li id="d2" data-i18n-html="research.diff3"><strong>D2. What a reading gives.</strong> <span class="muted">A forecast (Yello, zähler.), a choice “bill now or yearly settlement” (Rabot), or always an immediate bill (YASNO). → Electro Depo supports both German billing models, per contract, in one product.</span></li>
+      <li id="d3" data-i18n-html="research.diff4"><strong>D3. Who sends the reading to the supplier.</strong> <span class="muted">Suppliers own the channel. Independent tools do not send the reading (zähler.) or are unclear (Wechselpilot). → Electro Depo is independent and sends the reading with a status. → <a href="#g3">G3</a></span></li>
     </ul>
     <!-- BENCHMARK -->
     <h2 id="benchmark" data-i18n="research.benchmarkTitle">Benchmark</h2>
-    <p class="meta" data-i18n-html="research.benchmarkMeta">Dimension: the market’s weakest point against what matters most (clarity and peace of mind). Cross-niche exemplars, scored on public evidence. <a href="https://github.com/kazakov-anton/electricity-dashboard/blob/main/research/notes/05-benchmark.md">Full benchmark (05)</a>.</p>
+    <p data-i18n-html="research.benchmarkMeta">We score four products from other markets on eight criteria (1–5). Full benchmark: <a href="https://github.com/kazakov-anton/electricity-dashboard/blob/main/research/notes/05-benchmark.md">05-benchmark.md</a>.</p>
 
     <div class="note">
-      <strong data-i18n="research.benchmarkNoteTitle">Dimension: submission-to-acceptance status transparency.</strong> <span data-i18n-html="research.benchmarkNoteBody">What the user is missing: after submitting a meter reading, there is no clear, persistent confirmation that the supplier received and accepted it, no honest timeline for what happens next, and no concrete fix when a reading is rejected. <span class="muted">(04 axis 4 + pattern #3.)</span></span>
+      <strong data-i18n="research.benchmarkNoteTitle">Dimension: status of a reading, from submission to acceptance.</strong> <span data-i18n-html="research.benchmarkNoteBody">This is the weakest point of the market (axis 4 and <a href="#common-patterns">P3</a>). After a user submits a reading, no product clearly shows that the supplier accepted it. No product says when the next step occurs. No product gives a fix for a rejected reading.</span>
     </div>
 
     <div class="table-wrap">
@@ -257,35 +216,31 @@
         </tbody>
       </table>
     </div>
-    <p class="src" data-i18n-html="research.scoresNote">Scores reflect cited public evidence (5 Dec 2026). Domino’s official tracker page is gated by locale/order flow, so its row uses Wikipedia’s documented feature summary and is scored conservatively (<em>data unverified</em> for live UI details).</p>
+    <p class="src" data-i18n-html="research.scoresNote">Scores use the cited sources as of 5 Dec 2026. The Domino’s row uses a Wikipedia summary and has conservative scores: see <a href="#open">Open questions</a>.</p>
 
-    <h3 data-i18n="research.top3Title">Top 3 mechanisms for our MVP (and why)</h3>
+    <h3 data-i18n="research.top3Title">Top 3 mechanisms for the MVP</h3>
     <div class="grid">
       <div class="card">
         <h4 data-i18n-html="research.mech1Title"><span class="n">1</span>Named, persistent status lifecycle</h4>
-        <p data-i18n-html="research.mech1Body">Show explicit stages per reading — e.g. <code>Saved → Sent to supplier → Accepted / Rejected — fix it</code> (connected) and <code>Saved → Confirmation ready → Marked as submitted by you</code> (non-connected) — on the result, in history, and on home. <br><span class="muted">Why: closes the #1 gap (no one shows supplier acceptance) and satisfies “Always confirm” (§5.1, §6.2). Modeled on Wise/DHL named stages.</span></p>
+        <p data-i18n-html="research.mech1Body">Show clear stages for each reading: <code>Saved → Sent to supplier → Accepted / Rejected — fix it</code> (connected) and <code>Saved → Confirmation ready → Marked as submitted by you</code> (not connected). Show them on the result, in the history and on home. <br><span class="muted">Why: closes <a href="#g1">G1</a> and meets “Always confirm” (§5.1, §6.2). Model: the named stages of Wise and DHL.</span></p>
       </div>
       <div class="card">
-        <h4 data-i18n-html="research.mech2Title"><span class="n">2</span>Plain meaning + honest time expectation</h4>
-        <p data-i18n-html="research.mech2Body">For every state: one calm line — what it means, what happens next, and when (e.g. “Sent to your supplier. Most suppliers confirm within 2 business days.”). <br><span class="muted">Why: removes the “processing for hours / when?” anxiety (Yello/YASNO). Borrows IRS plain 3-stage model + explicit timing; supports clarity and peace of mind (§2, §6.3–4).</span></p>
+        <h4 data-i18n-html="research.mech2Title"><span class="n">2</span>Plain meaning and an honest time</h4>
+        <p data-i18n-html="research.mech2Body">For each state, show one calm line: what it means, what occurs next, and when. Example: “Sent to your supplier. Most suppliers confirm within 2 business days.” <br><span class="muted">Why: removes the “processing for hours — when?” worry (Yello, YASNO). Model: the plain IRS stages with clear times (§2, §6.3–4).</span></p>
       </div>
       <div class="card">
-        <h4 data-i18n-html="research.mech3Title"><span class="n">3</span>Rejection/fix path + proof artifact</h4>
-        <p data-i18n-html="research.mech3Body">On rejection/flag show the specific reason and one concrete action (“Correct the reading” / “Send the confirmation”), no dead end. Keep a reference/confirmation (PDF/email for non-connected) as proof. <br><span class="muted">Why: makes the flow forgiving (§6.6) and completes the hybrid model (§5.1). Mirrors Wise recovery + receipt and DHL actionable meanings.</span></p>
+        <h4 data-i18n-html="research.mech3Title"><span class="n">3</span>Fix path for a rejection, and proof</h4>
+        <p data-i18n-html="research.mech3Body">For a rejection or a flag, show the specific reason and one action (“Correct the reading” or “Send the confirmation”). Do not stop the user. Keep a reference or confirmation (PDF or email for not-connected suppliers) as proof. <br><span class="muted">Why: closes <a href="#g4">G4</a>, makes the flow forgiving (§6.6) and completes the hybrid model (§5.1). Model: Wise recovery and receipts, DHL status meanings.</span></p>
       </div>
     </div>
 
     <div class="note note-warn">
-      <strong data-i18n="research.notWorkTitle">Would NOT work: a real-time, minute-by-minute progress tracker (fake live movement).</strong>
-      <span data-i18n-html="research.notWorkBody">A meter reading isn’t fulfilled in minutes: connected suppliers may take hours/days to confirm, and non-connected suppliers may never confirm. Granular live steps we cannot observe would create false precision and anxiety — breaking “calm and trustworthy” (§7), honest “Always confirm” (§6.2), and no-dead-ends. <span class="muted">Honest named states with a time window beat animated progress.</span></span>
+      <strong data-i18n="research.notWorkTitle">Will not work: a live, minute-by-minute progress tracker.</strong>
+      <span data-i18n-html="research.notWorkBody">A supplier does not process a reading in minutes. Connected suppliers can take hours or days to confirm. Not-connected suppliers can never confirm. Live steps that we cannot see give false precision and worry. They break “calm and trustworthy” (§7) and “Always confirm” (§6.2). <span class="muted">Honest named states with a time window are better than animated progress.</span></span>
     </div>
     <!-- PATTERNS -->
     <h2 id="patterns" data-i18n="research.patternsTitle">Patterns</h2>
-    <p class="meta" data-i18n-html="research.patternsMeta">Five fundamentally different interaction models for the key task (not variations of one). <a href="https://github.com/kazakov-anton/electricity-dashboard/blob/main/research/notes/06-patterns.md">Full note (06)</a>.</p>
-
-    <div class="note">
-      <strong data-i18n="research.keyTaskTitle">Key task:</strong> <span data-i18n-html="research.keyTaskBody">A returning residential customer submits a meter reading and immediately sees that it was accepted and how much they owe (or are forecast to owe). <span class="muted">(brief §1)</span></span>
-    </div>
+    <p data-i18n-html="research.patternsMeta">Five different interaction models for the key task. Full note: <a href="https://github.com/kazakov-anton/electricity-dashboard/blob/main/research/notes/06-patterns.md">06-patterns.md</a>.</p>
 
     <div class="table-wrap">
       <table>
@@ -338,24 +293,25 @@
       </table>
     </div>
 
+    <h3 id="recommendation" data-i18n="research.recoTitle">Recommendation</h3>
     <div class="grid">
       <div class="card">
         <h4 data-i18n-html="research.bestFitTitle"><span class="n">✓</span>Best fit: A — inline home-card action</h4>
-        <p data-i18n-html="research.bestFitBody"><strong>Why (3 reasons):</strong> (1) Delivers “one minute, one answer” on home — action, status and amount in one place (§6.1, §1/§9). (2) Makes “Always confirm” + “Explain every number” immediate and persistent (§6.2, §5.1, §6.3). (3) Fits real usage: 1–3 values, monthly, desktop-first, clarity-seeking audience (§2, §4, §8) — no wizard overhead.</p>
+        <p data-i18n-html="research.bestFitBody"><strong>Why:</strong> (1) It gives “one minute, one answer” on home: action, status and amount in one place (§6.1, §1, §9). (2) It makes “Always confirm” and “Explain every number” immediate and persistent (§6.2, §5.1, §6.3). (3) It fits real use: 1–3 values, monthly, desktop first, users who want clarity (§2, §4, §8). It has no wizard overhead.</p>
       </div>
       <div class="card">
         <h4 data-i18n-html="research.secondaryTitle"><span class="n">~</span>Secondary: C as an optional mode inside A</h4>
-        <p data-i18n-html="research.secondaryBody">Scan/OCR only as an input accelerator (mobile, at the meter, legible), with the recognized value always explicitly confirmed/corrected before submit. Manual entry remains primary on desktop MVP. <span class="muted">(§4, §5.4, §6.6, §8)</span></p>
+        <p data-i18n-html="research.secondaryBody">Use scan (OCR) only to make input faster: on mobile, at the meter, with legible digits. The user always confirms or corrects the value before sending. Manual entry stays primary on the desktop MVP. <span class="muted">(§4, §5.4, §6.6, §8)</span></p>
       </div>
       <div class="card">
-        <h4 data-i18n-html="research.unsuitableTitle"><span class="n">✕</span>Unsuitable as primary: D — conversational</h4>
-        <p data-i18n-html="research.unsuitableBody">Hides the one answer off home, buries persistent status and explainable amount breakdown, slows a precise numeric routine below 60 s, and makes corrections/confirmations ambiguous. <span class="muted">At most a help layer — not the task surface.</span></p>
+        <h4 data-i18n-html="research.unsuitableTitle"><span class="n">✕</span>Not suitable as primary: D — conversational</h4>
+        <p data-i18n-html="research.unsuitableBody">It moves the answer off home. It hides the persistent status and the amount breakdown. It makes a precise numeric routine slower than 60 s. It makes corrections and confirmations ambiguous. <span class="muted">Use it only as a help layer, not as the task surface.</span></p>
       </div>
     </div>
-    <p class="src" data-i18n="research.patternENote">Note: Pattern E is not optional. It is the mandated completion branch of A for non-connected suppliers (brief §5.1). It must use honest wording: “submitted by you, not confirmed by the supplier” (05).</p>
+    <p class="src" data-i18n="research.patternENote">Pattern E is not optional. It is the required end of A for not-connected suppliers (brief §5.1). Its wording must be honest: “submitted by you, not confirmed by the supplier” (05).</p>
     <!-- CONCLUSIONS -->
     <h2 id="conclusions" data-i18n="research.conclusionsTitle">Conclusions</h2>
-    <p class="meta" data-i18n-html="research.conclusionsMeta">Each gap becomes a hypothesis to test, traced back to the sections above. <span class="muted">Unverified items are labeled.</span></p>
+    <p data-i18n="research.conclusionsMeta">Each observed gap gives a hypothesis to test. The last column shows the source of the gap on this page.</p>
 
     <div class="table-wrap">
       <table>
@@ -367,51 +323,51 @@
           </tr>
         </thead>
         <tbody>
-          <tr>
+          <tr id="g1">
             <td class="axis" data-i18n="research.gapG11">G1. No clear supplier acceptance</td>
-            <td data-i18n-html="research.gapG12">If every submission ends in a named, persistent status with a plain meaning and a time expectation (<code>Sent → Accepted / Rejected</code> for connected; <code>Submitted by you, not confirmed</code> for non-connected), users will trust the result and stop re-checking — easing “Was my reading accepted?” and supporting the ≤60 s goal.</td>
+            <td data-i18n-html="research.gapG12">Each submission ends in a named, persistent status with a plain meaning and a time (<code>Sent → Accepted / Rejected</code> for connected; <code>Submitted by you, not confirmed</code> for not connected). Then users trust the result and stop checking again. This answers “Was my reading accepted?” and helps the ≤60 s goal.</td>
             <td data-i18n="research.gapG13">Competitors (P3, axis 4) · Benchmark (dimension, mechanisms 1–2) · Patterns (A)</td>
           </tr>
-          <tr>
+          <tr id="g2">
             <td class="axis" data-i18n="research.gapG21">G2. “Amount due” not visible at once</td>
-            <td data-i18n-html="research.gapG22">If home leads with one amount-due answer (next Abschlag / amount + due date + status) and shows the year-end forecast as the supporting, explainable figure, users will answer both “what do I pay now?” and “am I heading for a Nachzahlung?” without scrolling. <span class="muted">(Which figure leads for Abschlag contracts needs validation.)</span></td>
-            <td data-i18n="research.gapG23">Competitors (axis 3, diff #1) · Patterns (A) · brief §5.2/§6.1</td>
+            <td data-i18n-html="research.gapG22">Home starts with one amount-due answer: next Abschlag or amount, due date and status. The year-end forecast is the supporting figure, with an explanation. Then users can answer “what do I pay now?” and “will I get a Nachzahlung (back-payment)?” without scrolling. <span class="muted">(Which figure comes first for Abschlag contracts needs a check.)</span></td>
+            <td data-i18n="research.gapG23">Competitors (axis 3, D1) · Patterns (A) · brief §5.2/§6.1</td>
           </tr>
-          <tr>
+          <tr id="g3">
             <td class="axis" data-i18n="research.gapG31">G3. Non-connected delivery is unclear</td>
-            <td data-i18n="research.gapG32">If the non-connected path generates a ready-to-send confirmation (PDF/prefilled email with Vertragskonto/Zählernummer/date/reading) and records an honest “submitted by you” status with a reference, users will complete submission in one routine without being misled about supplier acceptance.</td>
-            <td data-i18n="research.gapG33">Competitors (diff #3, axis 4) · Benchmark (mechanism 3) · Patterns (E as branch of A)</td>
+            <td data-i18n-html="research.gapG32">For not-connected suppliers, the app makes a ready-to-send confirmation: PDF or pre-filled email with Vertragskonto, Zählernummer, date and reading. It records an honest “submitted by you” status with a reference. Then users finish the submission in one routine, and nobody tells them the supplier accepted it.</td>
+            <td data-i18n="research.gapG33">Competitors (D3, axis 4) · Benchmark (mechanism 3) · Patterns (E as branch of A)</td>
           </tr>
-          <tr>
+          <tr id="g4">
             <td class="axis" data-i18n="research.gapG41">G4. Rejections can be dead ends</td>
-            <td data-i18n="research.gapG42">If every rejection/flag states a specific reason and one concrete fix (correct/resend/confirm “yes, correct”) with no dead end, users will recover without abandoning the task and plausibility checks will catch typos without blocking legitimate readings.</td>
+            <td data-i18n-html="research.gapG42">Each rejection or flag gives a specific reason and one fix: correct, send again, or confirm “Yes, this is correct”. Then users recover and do not stop the task. Plausibility checks catch typing errors but do not block correct readings.</td>
             <td data-i18n="research.gapG43">Competitors (axis 2/4, P1) · Benchmark (mechanism 3) · Patterns (A) · brief §4/§6.6</td>
           </tr>
-          <tr>
+          <tr id="g5">
             <td class="axis" data-i18n="research.gapG51">G5. Language default unclear</td>
-            <td data-i18n-html="research.gapG52">If the UI defaults to locale (German for DE browsers, English otherwise) with an explicit EN/DE switch, it serves expats without confusing the core DE audience. <span class="muted">Market signal: Ostrom ships a full EN/DE product/app for Germany (H6), so EN is a real segment. <strong>Still data-unverified</strong> as a preference (no user research).</span></td>
+            <td data-i18n-html="research.gapG52">The UI language follows the browser (German for DE browsers, English for others), with a clear EN/DE switch. This serves expats and does not confuse the main German audience. <span class="muted">Market signal: Ostrom has a full EN/DE app for Germany (H6), so English users are a real segment. As a user preference, this is <strong>data unverified</strong> (no user research).</span></td>
             <td data-i18n="research.gapG53">Competitors (axis 5) · Ostrom (H6) · 04 open question #3</td>
           </tr>
-          <tr>
+          <tr id="g6">
             <td class="axis" data-i18n="research.gapG61">G6. Real logged-in homes unverified</td>
-            <td data-i18n-html="research.gapG62">A home card combining (due window + reading entry + amount/forecast + persistent status) will outperform a reading-only or savings-only home for the key task — but must be validated with a clickable prototype at 1280 px and 360 px. <span class="muted"><strong>Data unverified</strong> for real logged-in supplier homes (access restricted).</span></td>
+            <td data-i18n-html="research.gapG62">A home card with the due window, reading entry, amount or forecast, and persistent status works better for the key task than a home with only a reading or only savings. Test this with a clickable prototype at 1280 px and 360 px. <span class="muted"><strong>Data unverified</strong>: we did not see real logged-in supplier homes (see <a href="#open">Open questions</a>).</span></td>
             <td data-i18n="research.gapG63">Competitors (axis 1/3, access-restricted) · Patterns (A)</td>
           </tr>
         </tbody>
       </table>
     </div>
 
-    <h3 data-i18n="research.openTitle">Open / unverified (carried forward)</h3>
+    <h3 id="open" data-i18n="research.openTitle">Open questions</h3>
     <ul class="clean">
-      <li data-i18n-html="research.open1"><span class="muted">YASNO: “consumption shown before saving” and “reading source shown in history” — <strong>data unverified</strong> (source page HTTP 503 on re-check; 04 caveat).</span></li>
-      <li data-i18n-html="research.open2"><span class="muted">Domino’s Tracker live UI details — <strong>data unverified</strong> (locale/order-flow gated; secondary summary only).</span></li>
-      <li data-i18n-html="research.open3"><span class="muted">Logged-in home/amount-due screens for Yello, Rabot, Wechselpilot, YASNO — access restricted / not confirmed (public descriptions only).</span></li>
-      <li data-i18n-html="research.open4"><span class="muted">Only redacted own-account screenshots are shown (E.ON, Rabot dashboard). The Rabot meter-reading capture is not shown: it is not redacted.</span></li>
+      <li data-i18n-html="research.open1"><span class="muted">YASNO: “consumption shows before saving” and “reading source shows in history” — <strong>data unverified</strong>. The source page gave HTTP 503 on the second check (04 caveat).</span></li>
+      <li data-i18n-html="research.open2"><span class="muted">Domino’s Tracker live UI details — <strong>data unverified</strong>. The official page needs a locale and an order, so we used a secondary summary only.</span></li>
+      <li data-i18n-html="research.open3"><span class="muted">Logged-in home and amount-due screens of Yello, Rabot, Wechselpilot and YASNO — access restricted. We have public descriptions only.</span></li>
     </ul>
     <!-- SCREENS -->
     <h2 id="screens" data-i18n="research.screensTitle">Screens</h2>
+    <p data-i18n-html="research.screensMeta">Click a screen to open the full capture. Each caption gives the competitor code (H1, S2 …) and a source code from <a href="#resources">Resources</a>.</p>
     <h3 data-i18n="research.publicTitle">Public pages</h3>
-    <p class="meta" data-i18n-html="research.publicMeta"><span class="pill pub">Public</span> Captured with Playwright (1280 px desktop + 390 px mobile viewport) on 5–10 Dec 2026. Click a thumbnail to open the full capture. These are competitors’ public/marketing/help/demo pages — not logged-in personal accounts. Ostrom mobile app screens below are public Apple App Store screenshots (real app UI).</p>
+    <p data-i18n="research.publicMeta">Public, marketing, help and demo pages of competitors, not logged-in accounts. We captured them with Playwright on 5–10 Dec 2026, at 1280 px (desktop) and 390 px (mobile).</p>
 
     <div class="screens">
       <figure class="shot">
@@ -489,42 +445,50 @@
       </figure>
     </div>
 
-    <h3 data-i18n="research.ostromAppTitle">Ostrom mobile app (public App Store screenshots)</h3>
-    <p class="meta" data-i18n-html="research.ostromAppMeta"><span class="pill pub">Public</span> Real Ostrom iOS app screens from the public Apple App Store listing (EN). Downloaded from Apple CDN; see App Store source. These show the actual mobile app UI (not a marketing mock-up).</p>
+    <h3 id="ostrom-app" data-i18n="research.ostromAppTitle">Ostrom mobile app</h3>
+    <p data-i18n="research.ostromAppMeta">Screens of the Ostrom iOS app from the public App Store listing (EN, Jul 2025 set). They show the real app, not a marketing mock-up.</p>
 
     <div class="screens">
       <figure class="shot">
         <a class="imglink" href="./screens/07-ostrom-appstore-1-home.webp"><img src="./screens/07-ostrom-appstore-1-home.webp" alt="Ostrom mobile app screenshot: home" loading="lazy"></a>
-        <figcaption data-i18n-html="research.shot24"><strong>Ostrom app — home / overview</strong>H6. Public App Store screenshot (EN). <a href="https://apps.apple.com/in/app/ostrom-energy-smart-green/id1566216511">source</a> <a class="ref" href="#s-o4" aria-label="Source o4 in Resources">o4</a></figcaption>
+        <figcaption data-i18n-html="research.shot24"><strong>Ostrom app — home</strong>H6. Overview screen. <a href="https://apps.apple.com/in/app/ostrom-energy-smart-green/id1566216511">source</a> <a class="ref" href="#s-o4" aria-label="Source o4 in Resources">o4</a></figcaption>
       </figure>
       <figure class="shot">
         <a class="imglink" href="./screens/07-ostrom-appstore-2-usage.webp"><img src="./screens/07-ostrom-appstore-2-usage.webp" alt="Ostrom mobile app screenshot: usage tracking" loading="lazy"></a>
-        <figcaption data-i18n-html="research.shot25"><strong>Ostrom app — usage / meter reading context</strong>H6. Public App Store screenshot (EN). <a href="https://apps.apple.com/in/app/ostrom-energy-smart-green/id1566216511">source</a> <a class="ref" href="#s-o4" aria-label="Source o4 in Resources">o4</a></figcaption>
+        <figcaption data-i18n-html="research.shot25"><strong>Ostrom app — usage and readings</strong>H6. Consumption against payments. Meter readings keep the usage up to date. <a href="https://apps.apple.com/in/app/ostrom-energy-smart-green/id1566216511">source</a> <a class="ref" href="#s-o4" aria-label="Source o4 in Resources">o4</a></figcaption>
       </figure>
       <figure class="shot">
         <a class="imglink" href="./screens/07-ostrom-appstore-3-payments.webp"><img src="./screens/07-ostrom-appstore-3-payments.webp" alt="Ostrom mobile app screenshot: payments and deposit" loading="lazy"></a>
-        <figcaption data-i18n-html="research.shot26"><strong>Ostrom app — payments / deposit</strong>H6. Public App Store screenshot (EN). <a href="https://apps.apple.com/in/app/ostrom-energy-smart-green/id1566216511">source</a> <a class="ref" href="#s-o4" aria-label="Source o4 in Resources">o4</a></figcaption>
+        <figcaption data-i18n-html="research.shot26"><strong>Ostrom app — payments and deposit</strong>H6. Change the monthly deposit. See invoices and payments. <a href="https://apps.apple.com/in/app/ostrom-energy-smart-green/id1566216511">source</a> <a class="ref" href="#s-o4" aria-label="Source o4 in Resources">o4</a></figcaption>
       </figure>
       <figure class="shot">
         <a class="imglink" href="./screens/07-ostrom-appstore-7-dynamic.webp"><img src="./screens/07-ostrom-appstore-7-dynamic.webp" alt="Ostrom mobile app screenshot: dynamic tariff" loading="lazy"></a>
-        <figcaption data-i18n-html="research.shot27"><strong>Ostrom app — smart meter / dynamic tariff</strong>H6. Public App Store screenshot (EN). <a href="https://apps.apple.com/in/app/ostrom-energy-smart-green/id1566216511">source</a> <a class="ref" href="#s-o4" aria-label="Source o4 in Resources">o4</a></figcaption>
+        <figcaption data-i18n-html="research.shot27"><strong>Ostrom app — smart meter, dynamic tariff</strong>H6. Hourly consumption and prices for the dynamic tariff. <a href="https://apps.apple.com/in/app/ostrom-energy-smart-green/id1566216511">source</a> <a class="ref" href="#s-o4" aria-label="Source o4 in Resources">o4</a></figcaption>
+      </figure>
+      <figure class="shot">
+        <a class="imglink" href="./screens/07-ostrom-appstore-4-devices.webp"><img src="./screens/07-ostrom-appstore-4-devices.webp" alt="Ostrom mobile app screenshot: smart devices" loading="lazy"></a>
+        <figcaption data-i18n-html="research.shot5"><strong>Ostrom app — smart devices</strong>H6. EV, heat pump and solar controls. Not part of the reading task. <a href="https://apps.apple.com/in/app/ostrom-energy-smart-green/id1566216511">source</a> <a class="ref" href="#s-o4" aria-label="Source o4 in Resources">o4</a></figcaption>
+      </figure>
+      <figure class="shot">
+        <a class="imglink" href="./screens/07-ostrom-appstore-8-co2.webp"><img src="./screens/07-ostrom-appstore-8-co2.webp" alt="Ostrom mobile app screenshot: CO2 savings" loading="lazy"></a>
+        <figcaption data-i18n-html="research.shot6"><strong>Ostrom app — CO₂ and green energy</strong>H6. Value message. Less important than billing and readings. <a href="https://apps.apple.com/in/app/ostrom-energy-smart-green/id1566216511">source</a> <a class="ref" href="#s-o4" aria-label="Source o4 in Resources">o4</a></figcaption>
       </figure>
       <figure class="shot">
         <a class="imglink" href="./screens/07-ostrom-appstore-5-support.webp"><img src="./screens/07-ostrom-appstore-5-support.webp" alt="Ostrom mobile app screenshot: support/chat" loading="lazy"></a>
-        <figcaption data-i18n-html="research.shot28"><strong>Ostrom app — support</strong>H6. Public App Store screenshot (EN). <a href="https://apps.apple.com/in/app/ostrom-energy-smart-green/id1566216511">source</a> <a class="ref" href="#s-o4" aria-label="Source o4 in Resources">o4</a></figcaption>
+        <figcaption data-i18n-html="research.shot28"><strong>Ostrom app — support</strong>H6. Support chat. <a href="https://apps.apple.com/in/app/ostrom-energy-smart-green/id1566216511">source</a> <a class="ref" href="#s-o4" aria-label="Source o4 in Resources">o4</a></figcaption>
       </figure>
       <figure class="shot">
         <a class="imglink" href="./screens/07-ostrom-appstore-6-ev.webp"><img src="./screens/07-ostrom-appstore-6-ev.webp" alt="Ostrom mobile app screenshot: EV charging" loading="lazy"></a>
-        <figcaption data-i18n-html="research.shot29"><strong>Ostrom app — EV / smart devices</strong>H6. Public App Store screenshot (EN). <a href="https://apps.apple.com/in/app/ostrom-energy-smart-green/id1566216511">source</a> <a class="ref" href="#s-o4" aria-label="Source o4 in Resources">o4</a></figcaption>
+        <figcaption data-i18n-html="research.shot29"><strong>Ostrom app — EV / smart devices</strong>H6. EV charging. <a href="https://apps.apple.com/in/app/ostrom-energy-smart-green/id1566216511">source</a> <a class="ref" href="#s-o4" aria-label="Source o4 in Resources">o4</a></figcaption>
       </figure>
       <figure class="shot">
         <a class="imglink" href="./screens/07-ostrom-appstore-page-playwright.png"><img src="./screens/07-ostrom-appstore-page-playwright.png" alt="Ostrom App Store listing page captured with Playwright" loading="lazy"></a>
-        <figcaption data-i18n-html="research.shot30"><strong>Ostrom — App Store listing (captured)</strong>H6. Public App Store page captured with Playwright (shows real mobile app screenshots). <a href="https://apps.apple.com/in/app/ostrom-energy-smart-green/id1566216511">source</a> <a class="ref" href="#s-o4" aria-label="Source o4 in Resources">o4</a></figcaption>
+        <figcaption data-i18n-html="research.shot30"><strong>Ostrom — App Store listing (capture)</strong>H6. The App Store page, captured with Playwright. <a href="https://apps.apple.com/in/app/ostrom-energy-smart-green/id1566216511">source</a> <a class="ref" href="#s-o4" aria-label="Source o4 in Resources">o4</a></figcaption>
       </figure>
     </div>
 
     <h3 data-i18n="research.ownTitle">Own-account captures</h3>
-    <p class="meta" data-i18n-html="research.ownMeta"><span class="pill own">Own account</span> Logged-in screens from our own supplier accounts, 5 Dec 2026. Name, address and all account identifiers are redacted (red boxes). Click a thumbnail to open the full capture.</p>
+    <p data-i18n="research.ownMeta">Logged-in screens from our own supplier accounts, 5 Dec 2026. Red boxes hide the name, the address and all account identifiers. We do not show the Rabot reading capture, because it is not redacted.</p>
 
     <div class="screens">
       <figure class="shot">
@@ -539,10 +503,10 @@
 
     <!-- RESOURCES -->
     <h2 id="resources" data-i18n="research.resourcesTitle">Resources</h2>
-    <p class="meta" data-i18n-html="research.resourcesMeta">Every source behind the research, with a code. A screen caption links to its code; the code row links to the page and to the capture. Sources come from notes <a href="https://github.com/kazakov-anton/electricity-dashboard/blob/main/research/notes/03-competitors.md">03</a>, <a href="https://github.com/kazakov-anton/electricity-dashboard/blob/main/research/notes/04-matrix.md">04</a> and <a href="https://github.com/kazakov-anton/electricity-dashboard/blob/main/research/notes/05-benchmark.md">05</a>.</p>
+    <p data-i18n="research.resourcesMeta">All sources, each with a code. A screen caption links to its code. The code row links to the page and to the capture.</p>
 
     <h3 data-i18n="research.capturedTitle">Captured screens</h3>
-    <p class="meta" data-i18n-html="research.capturedMeta">One row per screenshot shown in <a href="#screens">Screens</a>.</p>
+    <p data-i18n-html="research.capturedMeta">One row for each capture in <a href="#screens">Screens</a>.</p>
     <div class="table-wrap"><table class="refs">
       <thead><tr><th data-i18n="research.refCol1">Code</th><th data-i18n="research.refCol2">What</th><th data-i18n="research.refCol3">Link</th><th data-i18n="research.refCol4">Screen</th></tr></thead>
       <tbody>
@@ -569,7 +533,7 @@
     </table></div>
 
     <h3 data-i18n="research.supportingTitle">Supporting sources</h3>
-    <p class="meta" data-i18n="research.supportingMeta">Pages we read but did not capture. “Page text” means the facts come from the text only.</p>
+    <p data-i18n="research.supportingMeta">Pages that we read but did not capture. “Page text” means that the facts come only from the text.</p>
     <div class="table-wrap"><table class="refs">
       <thead><tr><th data-i18n="research.refCol1">Code</th><th data-i18n="research.refCol2">What</th><th data-i18n="research.refCol3">Link</th><th data-i18n="research.refCol4">Screen</th></tr></thead>
       <tbody>
@@ -598,10 +562,10 @@
         <tr id="s-sa1"><td>sa1</td><td data-i18n="research.refSup_sa1">störungsauskunft.de</td><td class="url" data-i18n-skip><a href="https://xn--strungsauskunft-9sb.de/">störungsauskunft.de</a></td><td class="muted" data-i18n="research.refPageText">— page text</td></tr>
         <tr id="s-sa2"><td>sa2</td><td data-i18n="research.refSup_sa2">PC-WELT — störungsauskunft.de article</td><td class="url" data-i18n-skip><a href="https://www.pcwelt.de/article/1487211/storungsauskunft-de-wo-warum-und-wie-lange-der-strom-ausfallt.html">pcwelt.de/article/1487211</a></td><td class="muted" data-i18n="research.refPageText">— page text</td></tr>
         <tr id="s-sa3"><td>sa3</td><td data-i18n="research.refSup_sa3">stromausfallheute.com</td><td class="url" data-i18n-skip><a href="https://stromausfallheute.com/">stromausfallheute.com</a></td><td class="muted" data-i18n="research.refPageText">— page text</td></tr>
-        <tr id="s-o1"><td>o1</td><td data-i18n="research.refSup_o1">Octopus — How do I read my meter?</td><td class="url" data-i18n-skip><a href="https://octopus.energy/help-and-faqs/articles/how-do-i-read-my-meter/">octopus.energy/…/how-do-i-read-my-meter/</a></td><td class="muted" data-i18n="research.refPageText">— page text</td></tr>
-        <tr id="s-o2"><td>o2</td><td data-i18n="research.refSup_o2">Octopus — Reading your bill</td><td class="url" data-i18n-skip><a href="https://octopus.energy/blog/statement-questions/">octopus.energy/blog/statement-questions/</a></td><td class="muted" data-i18n="research.refPageText">— page text</td></tr>
-        <tr id="s-o3"><td>o3</td><td data-i18n="research.refSup_o3">Octopus app walkthrough (third party)</td><td class="url" data-i18n-skip><a href="https://switchtooctopus.co.uk/docs/the-octopus-app/app-walkthrough/">switchtooctopus.co.uk/…/app-walkthrough/</a></td><td class="muted" data-i18n="research.refPageText">— page text</td></tr>
-        <tr id="s-o4"><td>o4</td><td data-i18n="research.refSup_o4">Octopus DE — Abschlag FAQ</td><td class="url" data-i18n-skip><a href="https://octopusenergy.de/faq/abschlag/wie-hoch-ist-mein-monatlicher-abschlag">octopusenergy.de/faq/abschlag/…</a></td><td class="muted" data-i18n="research.refPageText">— page text</td></tr>
+        <tr id="s-oc1"><td>oc1</td><td data-i18n="research.refSup_o1">Octopus — How do I read my meter?</td><td class="url" data-i18n-skip><a href="https://octopus.energy/help-and-faqs/articles/how-do-i-read-my-meter/">octopus.energy/…/how-do-i-read-my-meter/</a></td><td class="muted" data-i18n="research.refPageText">— page text</td></tr>
+        <tr id="s-oc2"><td>oc2</td><td data-i18n="research.refSup_o2">Octopus — Reading your bill</td><td class="url" data-i18n-skip><a href="https://octopus.energy/blog/statement-questions/">octopus.energy/blog/statement-questions/</a></td><td class="muted" data-i18n="research.refPageText">— page text</td></tr>
+        <tr id="s-oc3"><td>oc3</td><td data-i18n="research.refSup_o3">Octopus app walkthrough (third party)</td><td class="url" data-i18n-skip><a href="https://switchtooctopus.co.uk/docs/the-octopus-app/app-walkthrough/">switchtooctopus.co.uk/…/app-walkthrough/</a></td><td class="muted" data-i18n="research.refPageText">— page text</td></tr>
+        <tr id="s-oc4"><td>oc4</td><td data-i18n="research.refSup_o4">Octopus DE — Abschlag FAQ</td><td class="url" data-i18n-skip><a href="https://octopusenergy.de/faq/abschlag/wie-hoch-ist-mein-monatlicher-abschlag">octopusenergy.de/faq/abschlag/…</a></td><td class="muted" data-i18n="research.refPageText">— page text</td></tr>
         <tr id="s-wi1"><td>wi1</td><td data-i18n="research.refSup_wi1">Wise — large amounts / fee comparison</td><td class="url" data-i18n-skip><a href="https://wise.com/us/large-amounts/">wise.com/us/large-amounts/</a></td><td class="muted" data-i18n="research.refPageText">— page text</td></tr>
         <tr id="s-wi2"><td>wi2</td><td data-i18n="research.refSup_wi2">Wise — send money online</td><td class="url" data-i18n-skip><a href="https://wise.com/au/send-money/send-money-online">wise.com/au/send-money/send-money-online</a></td><td class="muted" data-i18n="research.refPageText">— page text</td></tr>
         <tr id="s-wi3"><td>wi3</td><td data-i18n="research.refSup_wi3">Wise Help — How do I check my transfer’s status?</td><td class="url" data-i18n-skip><a href="https://wise.com/help/articles/2452305/how-can-i-check-the-status-of-my-transfer">wise.com/help/articles/2452305</a></td><td class="muted" data-i18n="research.refPageText">— page text</td></tr>
@@ -627,9 +591,15 @@
       </tbody>
     </table></div>
 
-    <footer>
-      <p data-i18n-html="research.footer">Electro Depo · research synthesis (03–06). Full narrative: <a href="https://github.com/kazakov-anton/electricity-dashboard/blob/main/research/research.md">research.md</a>. Brief: <a href="https://github.com/kazakov-anton/electricity-dashboard/blob/main/CLAUDE.md">CLAUDE.md</a>.</p>
-    </footer>
+    <section class="related" aria-labelledby="related">
+      <h2 id="related" data-i18n="common.related">Related</h2>
+      <ul>
+        <li data-i18n-html="research.rel1"><a href="../personas.html">Personas and jobs</a> — who uses the product and what they need to do</li>
+        <li data-i18n-html="research.rel2"><a href="../ia.html">Information architecture</a> — screens and user routes</li>
+        <li data-i18n-html="research.rel3"><a href="index.html">Research index</a> — all research artifacts</li>
+        <li data-i18n-html="research.rel4"><a href="https://github.com/kazakov-anton/electricity-dashboard/blob/main/research/research.md">research.md</a> — source file of this page</li>
+      </ul>
+    </section>
   </main>
 
   <script src="../assets/i18n-data.js"></script>

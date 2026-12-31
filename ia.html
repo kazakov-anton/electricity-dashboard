@@ -59,7 +59,6 @@
     @media (prefers-reduced-motion: reduce) {
       .flow-block svg .node, .flow-block svg .edge, .flow-block svg .edge-label { transition:none; }
     }
-    footer { margin-top:40px; padding-top:16px; border-top:1px solid var(--border); color:var(--text-muted); font-size:13px; }
     @media (max-width:980px) { .tree-wrap { grid-template-columns:1fr; } }
     @media (max-width:700px) { .flow-block { padding:14px; } }
     @media (max-width:1279px) { .flow-canvas svg { min-width:960px; max-width:none; } }
@@ -67,16 +66,10 @@
 </head>
 <body data-root="./">
   <main class="page-main page-shell">
-    <p class="meta"><span class="pill" data-i18n="ia.kicker">IA preview</span> &nbsp;<span data-i18n="ia.metaDate">13 Dec 2026 · assembled from sitemap.md + flows.md</span></p>
-    <h1 data-i18n="ia.title">Electro Depo — information architecture</h1>
-    <p class="lede" data-i18n-html="ia.lede">A preview of the product structure: which screens exist, which jobs each screen serves, how users move through the key flows, and where the tracing matrix shows gaps. Sources: <a href="https://github.com/kazakov-anton/electricity-dashboard/blob/main/sitemap.md">sitemap.md</a> and <a href="https://github.com/kazakov-anton/electricity-dashboard/blob/main/flows.md">flows.md</a>.</p>
-
-    <div class="note">
-      <strong data-i18n="ia.scopeTitle">Scope.</strong> <span data-i18n="ia.scopeBody">MVP screens only in the active structure. Orphan screens/jobs found during tracing are shown as defects (highlighted) and resolved by delete/defer decisions in sitemap.md. Sign-in is pre-product access outside the sitemap.</span>
-    </div>
+    <h1 data-i18n="ia.title">Information architecture</h1>
+    <p class="lede" data-i18n-html="ia.lede">This page shows the MVP screens, the jobs that each screen serves, the key user flows and the wireframe scope. Sources: <a href="https://github.com/kazakov-anton/electricity-dashboard/blob/main/sitemap.md">sitemap.md</a> and <a href="https://github.com/kazakov-anton/electricity-dashboard/blob/main/flows.md">flows.md</a>.</p>
 
     <h2 id="structure" data-i18n="ia.structureTitle">Sitemap / job map</h2>
-    <p class="meta" data-i18n="ia.structureMeta">Screen tree with the jobs each screen serves (from sitemap.md). Priority order follows JTBD: P1 J2/E1/E3, P2 J0, P3 J3, P4 J1, P5 J4/E2, P6 J5/E4.</p>
 
     <div class="tree-wrap">
       <div class="tree-card">
@@ -135,15 +128,13 @@
             <tr><td><strong data-i18n="ia.n1Item">Global nav</strong></td><td data-i18n-html="ia.n1Dec">Home (<code>home.html</code>), Readings (<code>readings.html</code>), Money (<code>forecast.html</code> or <code>bill.html</code> by billing model). Contract is a deep/account area.</td></tr>
             <tr><td><strong data-i18n="ia.n2Item">Main job path</strong></td><td data-i18n="ia.n2Dec">J0 takes 1 click in the usual case (due window open, plausible value, connected supplier): type value → Send → see status + amount/forecast.</td></tr>
             <tr><td><strong data-i18n="ia.n3Item">Not a separate screen</strong></td><td data-i18n-html="ia.n3Dec">Reading submission is a panel/state on <code>home.html</code>. Payment is a panel/state on <code>bill.html</code>.</td></tr>
-            <tr><td><strong data-i18n="ia.n4Item">Pre-product access</strong></td><td data-i18n-html="ia.n4Dec">Sign-in happens before <code>home.html</code>; it is outside the sitemap (orphan removed).</td></tr>
-            <tr><td><strong data-i18n="ia.n5Item">Deferred / orphans</strong></td><td data-i18n-html="ia.n5Dec"><code>bills.html</code> is deleted (no job). <code>login.html</code> is removed from the product sitemap. H1/H2 are deferred to the backlog.</td></tr>
           </tbody>
         </table>
       </div>
     </div>
 
     <h2 id="flows" data-i18n="ia.flowsTitle">User flows</h2>
-    <p class="meta" data-i18n-html="ia.flowsMeta">Flows are ordered by priority. Each diagram is a simplified overview of 6–9 steps; the full branch set, including loading, empty and error states, stays in <a href="https://github.com/kazakov-anton/electricity-dashboard/blob/main/flows.md">flows.md</a>. Every screen node uses a screen from sitemap.md. No dead ends; unresolved external cases return to a visible status/screen. Diagrams use the shared page tokens; a paper (light) variant can be produced on request.</p>
+    <p class="meta" data-i18n-html="ia.flowsMeta">Each diagram is a simplified flow of 6–9 steps. <a href="https://github.com/kazakov-anton/electricity-dashboard/blob/main/flows.md">flows.md</a> has all branches, with loading, empty and error states. Each screen node is a screen from sitemap.md.</p>
 
     <div class="flow-legend" role="group" aria-label="Diagram legend">
       <span><span class="sw sw-happy" aria-hidden="true"></span><span data-i18n="ia.legendHappy">Happy path (main scenario)</span></span>
@@ -392,7 +383,7 @@
     </div>
 
     <h2 id="matrix" data-i18n="ia.matrixTitle">Tracing matrix</h2>
-    <p class="meta" data-i18n-html="ia.matrixMeta">Jobs (rows) × screens (columns). <code>x</code> = screen is actually involved in completing the job. Orphan columns/rows are highlighted as defects; the MVP matrix below resolves them.</p>
+    <p class="meta" data-i18n-html="ia.matrixMeta">Rows are jobs and columns are screens. <code>x</code> means that the job uses the screen. Highlighted rows and columns are orphans (defects).</p>
 
     <div class="table-wrap">
       <table>
@@ -429,17 +420,17 @@
 
     <div class="tree-wrap">
       <div class="detail-card">
-        <h3 data-i18n="ia.orphanScreensTitle">Orphan screens (empty columns) — defects</h3>
+        <h3 data-i18n="ia.orphanScreensTitle">Orphan screens (empty columns)</h3>
         <table style="min-width:0;">
           <thead><tr><th data-i18n="ia.tableScreen">Screen</th><th data-i18n="ia.tableAction">Action</th><th data-i18n="ia.tableResult">Result</th></tr></thead>
           <tbody>
-            <tr class="orphan-row"><td><code data-i18n-skip>bills.html</code></td><td data-i18n="ia.orphanBillsAct">Delete from MVP registry</td><td data-i18n="ia.orphanBillsRes">Removed. No JTBD asks for a bills/payments list. Revisit only with evidence.</td></tr>
-            <tr class="orphan-row"><td><code data-i18n-skip>login.html</code></td><td data-i18n="ia.orphanLoginAct">Delete from product sitemap</td><td data-i18n="ia.orphanLoginRes">Removed from the sitemap. Keep it as a pre-product access concern.</td></tr>
+            <tr class="orphan-row"><td><code data-i18n-skip>bills.html</code></td><td data-i18n="ia.orphanBillsAct">Delete from MVP registry</td><td data-i18n="ia.orphanBillsRes">Removed. No job needs a list of bills or payments. Add it again only with evidence.</td></tr>
+            <tr class="orphan-row"><td><code data-i18n-skip>login.html</code></td><td data-i18n="ia.orphanLoginAct">Delete from product sitemap</td><td data-i18n-html="ia.orphanLoginRes">Removed from the sitemap. Sign-in occurs before <code>home.html</code>, outside the product.</td></tr>
           </tbody>
         </table>
       </div>
       <div class="detail-card">
-        <h3 data-i18n="ia.orphanJobsTitle">Orphan jobs (empty rows) — defects</h3>
+        <h3 data-i18n="ia.orphanJobsTitle">Orphan jobs (empty rows)</h3>
         <table style="min-width:0;">
           <thead><tr><th data-i18n="ia.tableJob">Job</th><th data-i18n="ia.tableAction">Action</th><th data-i18n="ia.tableResult">Result</th></tr></thead>
           <tbody>
@@ -472,14 +463,9 @@
         </tbody>
       </table>
     </div>
-    <p class="meta" data-i18n-html="ia.resultMeta">Result: no empty rows and no empty columns in the MVP matrix. MVP screens: <code>home.html</code>, <code>reading.html</code>, <code>readings.html</code>, <code>forecast.html</code>, <code>bill.html</code>, <code>contract.html</code>. Deferred: H1, H2.</p>
 
     <h2 id="wireframes" data-i18n="ia.wireframesTitle">Wireframe scope</h2>
-    <p class="meta" data-i18n-html="ia.wireframesMeta">Grayscale structural screens for every MVP screen and named state in <a href="sitemap.md">sitemap.md</a>, wired to the scenarios in <a href="flows.md">flows.md</a>. Start at <a href="wireframes/home.html">home.html</a>, or use the live preview and full index in <a href="review.html">review.html</a>.</p>
-
-    <div class="note">
-      <strong data-i18n="ia.wfScopeTitle">Scope.</strong> <span data-i18n-html="ia.wfScopeBody">Structure, hierarchy and zones only, inside a 1280 px desktop <code>.device</code> frame. Shared rules: <a href="wireframes/_conventions.md">_conventions.md</a> and <a href="wireframes/_frame.css">_frame.css</a>. No colour, branding, icons or final UI — that comes with the design system.</span>
-    </div>
+    <p class="meta" data-i18n-html="ia.wireframesMeta">Grayscale wireframes show each MVP screen and named state from <a href="sitemap.md">sitemap.md</a>, linked by the flows in <a href="flows.md">flows.md</a>. Start at <a href="wireframes/home.html">home.html</a>, or open <a href="review.html">review.html</a> for the full index with a live preview.</p>
 
     <div class="table-wrap">
       <table style="min-width:760px;">
@@ -501,37 +487,31 @@
         </tbody>
       </table>
     </div>
-    <p class="meta" data-i18n-html="ia.wfResultMeta">Total: <strong>53 pages</strong> (6 base screens + 47 states). Every state has a visible exit path; every action label links to the page that performs that action. Full index with live preview: <a href="review.html">review.html</a>.</p>
+    <p class="meta" data-i18n-html="ia.wfResultMeta">Total: <strong>53 pages</strong> (6 base screens and 47 states).</p>
 
-    <div class="tree-wrap">
-      <div class="detail-card">
-        <h3 data-i18n="ia.wfPrinciplesTitle">Wireframe principles</h3>
+    <h3 data-i18n="ia.wfPrinciplesTitle">Wireframe principles</h3>
+    <div class="table-wrap">
         <table style="min-width:0;">
           <thead><tr><th data-i18n="ia.tableItem">Item</th><th data-i18n="ia.tableDecision">Decision</th></tr></thead>
           <tbody>
-            <tr><td data-i18n="ia.wfP1T">Frame and nav</td><td data-i18n-html="ia.wfP1B">1280 px desktop <code>.device</code>; identical product sidebar (Home / Readings / Money) on every screen, plus the repo navigator.</td></tr>
+            <tr><td data-i18n="ia.wfP0T">Scope</td><td data-i18n-html="ia.wfP0B">Structure, hierarchy and zones only. No colour, branding, icons or final UI: these come with the design system. Shared rules: <a href="wireframes/_conventions.md">_conventions.md</a> and <a href="wireframes/_frame.css">_frame.css</a>.</td></tr>
+            <tr><td data-i18n="ia.wfP1T">Frame and nav</td><td data-i18n-html="ia.wfP1B">1280 px desktop <code>.device</code> frame. The same product sidebar (Home / Readings / Money) on each screen, plus the repo navigator.</td></tr>
             <tr><td data-i18n="ia.wfP2T">Content</td><td data-i18n-html="ia.wfP2B">Real domain data for both personas: Lena Fischer / Stadtwerke Berlin (connected, single-rate Abschlag) and Markus Weber / GrünStrom AG (non-connected, 2-zone monthly bill), with 2+ years of readings.</td></tr>
-            <tr><td data-i18n="ia.wfP3T">Flow links</td><td data-i18n-html="ia.wfP3B">Primary actions lead to the next screen or result; loading, error, empty and success states are separate pages with exits — no dead ends.</td></tr>
+            <tr><td data-i18n="ia.wfP3T">Flow links</td><td data-i18n-html="ia.wfP3B">Primary actions go to the next screen or result. Each action label links to the page that does that action. Loading, error, empty and success states are separate pages, each with an exit (no dead ends).</td></tr>
           </tbody>
         </table>
-      </div>
-      <div class="detail-card">
-        <h3 data-i18n="ia.wfFixesTitle">Audit fixes (priority order)</h3>
-        <table style="min-width:0;">
-          <thead><tr><th data-i18n="ia.wfFixFile">File</th><th data-i18n="ia.wfFixChange">Fix</th></tr></thead>
-          <tbody>
-            <tr><td><code>wireframes/_frame.css</code></td><td data-i18n-html="ia.wfFixFrame">Fieldset border moved from inline colour to a grayscale token; page layout aligned with the shared navigator.</td></tr>
-            <tr><td><code>wireframes/bill-pay-panel.html</code></td><td data-i18n-html="ia.wfFixBill">Replaced the QR placeholder with concrete GiroCode/EPC details (amount, IBAN, Verwendungszweck).</td></tr>
-            <tr><td><code>wireframes/home-confirmation-ready.html</code></td><td data-i18n-html="ia.wfFixHome">“Download PDF confirmation” now links to <code>reading-proof.html</code>, matching J0/J2.</td></tr>
-            <tr><td data-i18n="ia.wfFixAll">All 53 pages</td><td data-i18n="ia.wfFixVerified">Verified no dead ends, missing states or broken local links.</td></tr>
-          </tbody>
-        </table>
-      </div>
     </div>
 
-    <footer>
-      <p data-i18n-html="ia.footer">Electro Depo IA preview. Built from <a href="https://github.com/kazakov-anton/electricity-dashboard/blob/main/sitemap.md">sitemap.md</a> and <a href="https://github.com/kazakov-anton/electricity-dashboard/blob/main/flows.md">flows.md</a>. See also <a href="personas.html">Personas &amp; JTBD</a> and <a href="research/research.html">Research synthesis</a>.</p>
-    </footer>
+    <section class="related" aria-labelledby="related">
+      <h2 id="related" data-i18n="common.related">Related</h2>
+      <ul>
+        <li data-i18n-html="ia.relPersonas"><a href="personas.html">Personas and jobs</a> — personas, jobs and the JTBD matrix</li>
+        <li data-i18n-html="ia.relReview"><a href="review.html">Wireframes overview</a> — all 53 wireframe pages with a live preview</li>
+        <li data-i18n-html="ia.relResearch"><a href="research/research.html">Research synthesis</a> — conclusions from the research steps</li>
+        <li data-i18n-html="ia.relSitemap"><a href="https://github.com/kazakov-anton/electricity-dashboard/blob/main/sitemap.md">sitemap.md</a> — source of the screen tree and the matrix</li>
+        <li data-i18n-html="ia.relFlows"><a href="https://github.com/kazakov-anton/electricity-dashboard/blob/main/flows.md">flows.md</a> — source of the flows, with all branches</li>
+      </ul>
+    </section>
   </main>
 
   <script src="./assets/i18n-data.js"></script>

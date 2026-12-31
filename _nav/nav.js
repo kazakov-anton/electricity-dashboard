@@ -157,7 +157,7 @@
       "research/research.html#resources": "Джерела",
       "personas.html": "Персони",
       "personas.html#personas": "Персони",
-      "personas.html#jobs": "Завдання",
+      "personas.html#jobs": "Задачі",
       "personas.html#matrix": "Матриця JTBD",
       "personas.html#mvp": "Ядро MVP",
       "ia.html": "Структура",
