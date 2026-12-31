@@ -17,26 +17,37 @@
     .m-c { border-color: var(--accent); color: var(--accent); }
     .m-h { border-style: solid; }
     .m-q { border-style: solid; opacity: .75; }
-    .note { padding: 12px 14px; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
-      color: var(--text-muted); font-size: 14px; }
-    .note strong { color: var(--text); }
-    .legend { display: flex; flex-wrap: wrap; gap: 10px 18px; margin-top: 10px; }
-    .personas, .core, .cols2, .grid { display: grid; gap: 16px; margin: 14px 0; }
-    .personas, .core { grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+    .legend { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 18px; margin: 12px 0 0; }
+    .legend strong { color: var(--text); font-weight: 600; }
+    .core, .cols2 { display: grid; gap: 16px; margin: 14px 0; }
+    .core { grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
     .cols2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .persona, .card, .main-job, .job { min-width: 0; padding-top: 12px; border-top: 1px solid var(--border); }
-    .persona.primary, .main-job { border-top: 2px solid var(--accent); }
-    .role { display: inline-block; font-size: 11px; font-weight: 600; letter-spacing: .06em;
-      text-transform: uppercase; color: var(--text-muted); }
-    .persona.primary .role, .id, .axis, .n { color: var(--accent); font-weight: 600; }
-    .persona h3 { margin: 4px 0 2px; font-size: 18px; color: var(--text); }
+    .card, .main-job, .job { min-width: 0; padding-top: 12px; border-top: 1px solid var(--border); }
+    .main-job { border-top: 2px solid var(--accent); }
+    .role { display: block; font-size: 11px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--text-muted); }
+    .id, .n { color: var(--accent); font-weight: 600; }
     h4 { font-size: 13px; margin: 14px 0 4px; text-transform: uppercase; letter-spacing: .05em; color: var(--text-muted); }
-    .one { font-size: 14px; color: var(--text); }
-    .persona ul { margin: 4px 0 0; padding-left: 18px; font-size: 13.5px; }
-    .persona li { margin: 5px 0; }
-    .persona blockquote { margin: 8px 0 0; padding: 0 0 0 12px; border-left: 2px solid var(--accent);
-      font-size: 14px; color: var(--text); }
-    .persona blockquote cite { display: block; font-style: normal; font-size: 12px; color: var(--text-muted); margin-top: 4px; }
+    /* Persona table: one column per persona, one row per attribute. */
+    table.ptable { width: 100%; min-width: 880px; border-collapse: collapse; table-layout: fixed; font-size: 14px; line-height: 1.55; }
+    .ptable col.c-row { width: 132px; }
+    .ptable th, .ptable td { padding: 12px 14px; vertical-align: top; text-align: left; border-bottom: 1px solid var(--border); }
+    .ptable thead th, .ptable thead td { vertical-align: bottom; background: var(--surface-soft); }
+    .ptable thead th.primary { box-shadow: inset 0 3px 0 var(--accent); }
+    .ptable thead th.primary .role { color: var(--accent); }
+    .ptable .pname { display: block; margin: 4px 0 2px; font-size: 17px; font-weight: 600; color: var(--text); }
+    .ptable .who { display: block; font-weight: 400; }
+    .ptable tbody th[scope="row"] { font-size: 12px; font-weight: 600; letter-spacing: .05em; text-transform: uppercase; color: var(--text-muted); }
+    .ptable th[scope="row"], .ptable thead td { position: sticky; left: 0; z-index: 1; background: var(--surface); }
+    .ptable thead td { background: var(--surface-soft); }
+    .ptable td.primary { background: var(--surface-soft); }
+    .ptable tr.group th { padding-top: 18px; font-size: 13px; font-weight: 600; color: var(--text); background: var(--surface); }
+    .ptable ul { margin: 0; padding-left: 16px; }
+    .ptable li + li { margin-top: 6px; }
+    .ptable .one { margin: 0; color: var(--text); }
+    .ptable blockquote { margin: 0; padding-left: 12px; border-left: 2px solid var(--accent); color: var(--text); }
+    .ptable blockquote cite { display: block; margin-top: 4px; font-style: normal; font-size: 12px; color: var(--text-muted); }
+    .ptable .src-row td { font-size: 13px; color: var(--text-muted); overflow-wrap: anywhere; }
+    .ptable tbody tr:last-child th, .ptable tbody tr:last-child td { border-bottom: 0; }
     .src { margin-top: auto; padding-top: 12px; }
     .stmt { font-size: 17px; line-height: 1.5; margin: 4px 0 8px; color: var(--text); }
     .tree { border-left: 1px solid var(--border); margin: 6px 0 0 18px; padding-left: 18px; }
@@ -49,7 +60,7 @@
     .matrix thead th { font-size: 11px; color: var(--text-muted); font-weight: 700; text-transform: uppercase; letter-spacing: .04em; background: var(--surface-soft); border-bottom: 1px solid var(--border); position: sticky; top: 0; }
     .matrix thead th.primary { color: var(--accent); }
     .matrix tbody tr:last-child td { border-bottom: 0; }
-    .matrix tbody tr:hover td { background: rgba(125, 200, 159, 0.04); }
+    .matrix tbody tr:hover td { background: var(--surface-soft); }
     .matrix .col-job { width: 18%; }
     .matrix .col-persona { width: 14%; }
     .matrix .col-function { width: 22%; }
@@ -61,134 +72,49 @@
     .score.s2, .score.s1 { color: var(--text-muted); }
     .yes { color: var(--text); font-weight: 600; }
     .partly, .no { color: var(--text-muted); }
-    .hyp-row td { color: var(--text-muted); background: rgba(255,255,255,0.015); }
+    .hyp-row td { color: var(--text-muted); }
     .core .card .n { margin-right: 6px; }
     ul.clean { margin: 8px 0 0; padding-left: 18px; }
-    footer { margin-top: 28px; padding-top: 16px; border-top: 1px solid var(--border); font-size: 13px; color: var(--text-muted); }
-    @media (max-width: 980px) { .personas, .core, .cols2 { grid-template-columns: 1fr; } }
+    @media (max-width: 980px) { .core, .cols2 { grid-template-columns: 1fr; } }
+    @media (max-width: 640px) { table.ptable { min-width: 760px; } .ptable col.c-row { width: 104px; } }
   </style>
 </head>
 <body data-root="./">
   <main class="page-main page-shell">
-    <p class="meta"><span class="pill" data-i18n="personas.kicker">Personas &amp; JTBD</span> &nbsp;<span data-i18n="personas.metaDate">10–11 Dec 2026 · built from research.md, updated after follow-up review research</span></p>
-    <h1 data-i18n="personas.title">Electro Depo — personas and jobs</h1>
-    <p class="lede" data-i18n-html="personas.lede">Who does the monthly electricity routine, what they are trying to get done, and which jobs the MVP must serve first. Sources: <a href="https://github.com/kazakov-anton/electricity-dashboard/blob/main/personas.md">personas.md</a> (persona registry) and <a href="https://github.com/kazakov-anton/electricity-dashboard/blob/main/jtbd.md">jtbd.md</a>.</p>
+    <h1 data-i18n="personas.title">Personas and jobs</h1>
+    <p class="lede" data-i18n="personas.lede">Three personas, grouped by behaviour, and the jobs that the MVP must do first. Names and ages are mock values, and all user quotes come from public reviews.</p>
+    <p class="legend"><strong data-i18n="personas.legendTitle">Markers:</strong>
+      <span><span class="m m-c" data-i18n="personas.tagReview">Review</span> <span data-i18n="personas.legendReview">users say it</span></span>
+      <span><span class="m m-h" data-i18n="personas.tagHypothesis">Hypothesis</span> <span data-i18n="personas.legendHypothesis">company view or inference, not confirmed by users</span></span>
+      <span><span class="m m-q">[?]</span> <span data-i18n="personas.legendNoData">no data</span></span>
+      <span><span class="m m-n" data-i18n="personas.tagChanged">Changed 11 Dec</span> <span data-i18n="personas.legendChanged">updated after follow-up research</span></span>
+    </p>
 
-    <div class="note">
-      <strong data-i18n="personas.evidenceTitle">How to read the evidence.</strong> <span data-i18n-html="personas.evidenceBody">Personas are grouped by <strong>behaviour</strong> (how people handle the reading and payment), not by age. Names and ages are mock values for the prototype, not research data. We have no interviews or surveys yet. All user voice comes from public app-store and Trustpilot reviews (<a href="research/research.html#conclusions">research synthesis</a>; follow-up in <a href="https://github.com/kazakov-anton/electricity-dashboard/blob/main/research/research.md#follow-up-research-after-persona-review">research.md</a>). Critique: <a href="https://github.com/kazakov-anton/electricity-dashboard/blob/main/research/notes/personas-review.md">personas-review.md</a>.</span>
-      <div class="legend">
-        <span><span class="m m-c" data-i18n="personas.tagReview">Review</span> <span data-i18n="personas.legendReview">users say it</span></span>
-        <span><span class="m m-h" data-i18n="personas.tagHypothesis">Hypothesis</span> <span data-i18n="personas.legendHypothesis">company view or inference, not confirmed by users</span></span>
-        <span><span class="m m-q">[?]</span> <span data-i18n="personas.legendNoData">no data</span></span>
-        <span><span class="m m-n" data-i18n="personas.tagChanged">Changed 11 Dec</span> <span data-i18n="personas.legendChanged">updated after follow-up research</span></span>
-      </div>
-    </div>
-
-    <!-- PERSONAS -->
+    <!-- PERSONAS: one column per persona, one row per attribute -->
     <h2 id="personas" data-i18n="personas.sectionPersonasTitle">Personas</h2>
-    <div class="personas">
-
-      <article class="persona primary">
-        <span class="role" data-i18n="personas.primaryRole">★ Primary persona</span>
-        <h3 data-i18n-skip>The Confirmer</h3>
-        <div class="who" data-i18n-html="personas.confirmerWho"><span data-i18n-skip>Lena Fischer</span>, 34 · <span class="small" data-i18n="personas.mockProfile">mock profile</span></div>
-        <p class="one" data-i18n="personas.confirmerOne">She submits the reading herself in the supplier app every month. She pays a fixed Abschlag and wants proof that the reading arrived.</p>
-
-        <h4 data-i18n="personas.context">Context</h4>
-        <ul>
-          <li data-i18n-html="personas.confirmerCtx1">Abschlag plus yearly settlement; the bank debits the Abschlag automatically.</li>
-          <li data-i18n="personas.confirmerCtx2">Uses Yello, Rabot Energy, Ostrom or zähler.</li>
-          <li data-i18n-html="personas.confirmerCtx3">Submits monthly <span class="m m-c" data-i18n="personas.tagReview">Review</span> <span class="m m-n" data-i18n="personas.tagChanged">Changed 11 Dec</span> — how many do so: <span class="m m-q">[?]</span></li>
-        </ul>
-        <h4 data-i18n="personas.jobs">Jobs</h4>
-        <ul>
-          <li data-i18n-html="personas.confirmerJob1">Submit the reading quickly and correctly <span class="m m-h" data-i18n="personas.tagHypothesis">Hypothesis</span></li>
-          <li data-i18n-html="personas.confirmerJob2">Know that the supplier received and accepted the reading, and keep proof <span class="m m-c" data-i18n="personas.tagReview">Review</span></li>
-          <li data-i18n-html="personas.confirmerJob3">Know if the Abschlag is still enough <span class="m m-c" data-i18n="personas.tagReview">Review</span></li>
-        </ul>
-        <h4 data-i18n="personas.painPoints">Pain points</h4>
-        <ul>
-          <li data-i18n-html="personas.confirmerPain1">The status after submission is unclear (<q lang="de">Daten werden verarbeitet</q> for hours) <span class="m m-c" data-i18n="personas.tagReview">Review</span></li>
-          <li data-i18n-html="personas.confirmerPain2">Readings disappear from the app (Rabot, Yello) <span class="m m-c" data-i18n="personas.tagReview">Review</span></li>
-          <li data-i18n-html="personas.confirmerPain3">The app flags or refuses readings, but the reason is unclear <span class="m m-c" data-i18n="personas.tagReview">Review</span></li>
-          <li data-i18n-html="personas.confirmerPain4">There is no proof of what was sent when the bill ignores it <span class="m m-c" data-i18n="personas.tagReview">Review</span> <span class="m m-n" data-i18n="personas.tagNew">New</span></li>
-          <li data-i18n-html="personas.confirmerPain5">The amount due is not clearly visible <span class="m m-h" data-i18n="personas.tagHypothesis">Hypothesis</span> (screens access-restricted)</li>
-          <li data-i18n-html="personas.confirmerPain6">The entry point is hard to find <span class="m m-c" data-i18n="personas.tagReview">Review</span></li>
-        </ul>
-        <h4 data-i18n="personas.trustTitle">Trust: clarity and peace of mind</h4>
-        <ul>
-          <li data-i18n-html="personas.confirmerTrust1"><strong>Reassures:</strong> a clear “saved” message, an immediate result, and an explicit “accepted” status <span class="m m-h" data-i18n="personas.tagHypothesis">Hypothesis</span></li>
-          <li data-i18n-html="personas.confirmerTrust2"><strong>Concerns:</strong> open-ended “processing”, a vanished reading, or a supplier that says the reading is missing <span class="m m-c" data-i18n="personas.tagReview">Review</span></li>
-          <li data-i18n-html="personas.confirmerTrust3">A named status can stop re-checking <span class="m m-h" data-i18n="personas.tagHypothesis">Hypothesis</span> <span class="m m-q">[?]</span></li>
-        </ul>
-        <h4 data-i18n="personas.quote">Quote</h4>
-        <blockquote data-i18n-html="personas.confirmerQuoteBlock"><q lang="de">stundenlang ‘Daten werden verarbeitet’</q><cite data-i18n-html="personas.confirmerQuoteCite">Yello app review (fragment) · full text <span class="m m-q">[?]</span></cite></blockquote>
-        <p class="src" data-i18n-html="personas.confirmerSrc">Sources: research.md § Matrix axes 2–4, § Market pattern 3, § Follow-up F1–F3 · <a href="https://justuseapp.com/de/app/1019478181/yello-app-dein-energie-check/reviews">Yello reviews</a> · <a href="https://de.trustpilot.com/review/rabot.energy?search=Z%C3%A4hlerstand">Rabot Trustpilot</a> · <a href="https://de.trustpilot.com/review/ostrom.de?search=Z%C3%A4hlerstand">Ostrom Trustpilot</a></p>
-      </article>
-
-      <article class="persona">
-        <span class="role" data-i18n="personas.secondaryRole">Secondary persona</span>
-        <h3 data-i18n-skip>The Delegator</h3>
-        <div class="who"><span data-i18n-skip>Thomas Berger</span>, 52 · <span class="small" data-i18n="personas.mockProfile">mock profile</span></div>
-        <p class="one" data-i18n="personas.delegatorOne">He hands the meter and supplier routine to a third-party service (Wechselpilot). He expects the service to send readings to the supplier.</p>
-
-        <h4 data-i18n="personas.context">Context</h4>
-        <ul>
-          <li data-i18n="personas.delegatorCtx1">The service collects readings across suppliers and handles supplier emails. He pays a service fee.</li>
-        </ul>
-        <h4 data-i18n="personas.jobs">Jobs</h4>
-        <ul>
-          <li data-i18n-html="personas.delegatorJob1">Spend little time and money on electricity <span class="m m-h" data-i18n="personas.tagHypothesis">Hypothesis</span></li>
-          <li data-i18n-html="personas.delegatorJob2">Submit once, in one place, and not deal with the supplier <span class="m m-c" data-i18n="personas.tagReview">Review</span> <span class="m m-n" data-i18n="personas.tagChanged">Changed 11 Dec</span></li>
-        </ul>
-        <h4 data-i18n="personas.painPoints">Pain points</h4>
-        <ul>
-          <li data-i18n-html="personas.delegatorPain1">He does not know if the reading reaches the supplier; the service shows estimates after he enters a reading <span class="m m-c" data-i18n="personas.tagReview">Review</span></li>
-          <li data-i18n-html="personas.delegatorPain2">He cannot reach the supplier directly <span class="m m-c" data-i18n="personas.tagReview">Review</span> <span class="m m-n" data-i18n="personas.tagNew">New</span></li>
-          <li data-i18n-html="personas.delegatorPain3">A refused reading means he must email a photo <span class="m m-h" data-i18n="personas.tagHypothesis">Hypothesis</span></li>
-          <li data-i18n-html="personas.delegatorPain4">No amount due is shown <span class="m m-h" data-i18n="personas.tagHypothesis">Hypothesis</span></li>
-        </ul>
-        <h4 data-i18n="personas.trustTitle">Trust: clarity and peace of mind</h4>
-        <ul>
-          <li data-i18n-html="personas.delegatorTrust1"><strong>Reassures:</strong> little effort and reminders <span class="m m-c" data-i18n="personas.tagReview">Review</span>; savings figures <span class="m m-q">[?]</span></li>
-          <li data-i18n-html="personas.delegatorTrust2"><strong>Concerns:</strong> readings not passed on, no proof <span class="m m-c" data-i18n="personas.tagReview">Review</span></li>
-        </ul>
-        <h4 data-i18n="personas.quote">Quote</h4>
-        <blockquote data-i18n-html="personas.delegatorQuoteBlock"><q lang="de">Wenn du keinen zeitnahen Nachweis hast, stehst du doof da</q><cite data-i18n="personas.delegatorQuoteCite">Jan, Wechselpilot on Trustpilot, 12 Feb 2026, 1★</cite></blockquote>
-        <p class="src" data-i18n-html="personas.delegatorSrc">Sources: research.md § Matrix axes 1–4, § Follow-up F1–F3 · <a href="https://de.trustpilot.com/review/www.wechselpilot.com?search=Z%C3%A4hlerstand">Wechselpilot Trustpilot</a> · <a href="https://www.wechselpilot.com/faq/wie-uebermittle-ich-meine-zaehlerstaende-richtig/">Wechselpilot FAQ</a></p>
-      </article>
-
-      <article class="persona">
-        <span class="role" data-i18n="personas.secondaryRole">Secondary persona</span>
-        <h3 data-i18n-skip>The Pay-per-reading customer</h3>
-        <div class="who"><span data-i18n-skip>Mira Schumann</span>, 29 · <span class="small" data-i18n="personas.mockProfile">mock profile</span></div>
-        <p class="one" data-i18n="personas.payOne">She gets a bill after each reading and pays it right away.</p>
-
-        <h4 data-i18n="personas.context">Context</h4>
-        <ul>
-          <li data-i18n-html="personas.payCtx1">Rabot <q lang="de">direkt abrechnen</q> in Germany; the fullest loop is at YASNO (Ukraine).</li>
-          <li data-i18n-html="personas.payCtx2">This model exists in Germany <span class="m m-c" data-i18n="personas.tagReview">Review</span> <span class="m m-n" data-i18n="personas.tagChanged">Changed 11 Dec</span> — share of customers <span class="m m-q">[?]</span></li>
-        </ul>
-        <h4 data-i18n="personas.jobs">Jobs</h4>
-        <ul>
-          <li data-i18n-html="personas.payJob1">Submit inside the allowed window, see the exact bill, and pay at once in one step <span class="m m-h" data-i18n="personas.tagHypothesis">Hypothesis</span></li>
-        </ul>
-        <h4 data-i18n="personas.painPoints">Pain points</h4>
-        <ul>
-          <li data-i18n-html="personas.payPain1">The bill comes later than promised (YASNO) or not at all (Rabot) <span class="m m-c" data-i18n="personas.tagReview">Review</span></li>
-          <li data-i18n-html="personas.payPain2">The submission window is short. The system confirms “accepted” only by phone. Identifiers are required <span class="m m-h" data-i18n="personas.tagHypothesis">Hypothesis</span></li>
-        </ul>
-        <h4 data-i18n="personas.trustTitle">Trust: clarity and peace of mind</h4>
-        <ul>
-          <li data-i18n-html="personas.payTrust1"><strong>Reassures:</strong> a bill right after the reading and one-click payment <span class="m m-h" data-i18n="personas.tagHypothesis">Hypothesis</span></li>
-          <li data-i18n-html="personas.payTrust2"><strong>Concerns:</strong> promised timing differs from real timing <span class="m m-c" data-i18n="personas.tagReview">Review</span></li>
-          <li data-i18n-html="personas.payTrust3">Same triggers for German customers <span class="m m-q">[?]</span></li>
-        </ul>
-        <h4 data-i18n="personas.quote">Quote</h4>
-        <blockquote data-i18n-html="personas.payQuoteBlock"><q lang="de">der Verbrauch monatlich abgerechnet, wenn der Zählerstand rechtzeitig übermittelt wird</q><cite data-i18n="personas.payQuoteCite">Gerhard Dittrich, Rabot on Trustpilot, 19 Aug 2026, 5★</cite></blockquote>
-        <p class="src" data-i18n-html="personas.paySrc">Sources: research.md § Matrix axes 2–4, § Follow-up F2–F3 · <a href="https://yasno.ua/news/yak_peredavaty_pokazannya_za_elektroenerghiyu">YASNO how-to</a> · <a href="https://kiev.informator.ua/uk/osobistiy-kabinet-ta-zastosunok-yasno-zlamalisya-kiyani-skarzhatsya-shcho-peredati-pokazniki-nemozhlivo">informator.ua</a> · <a href="https://de.trustpilot.com/review/rabot.energy?search=Z%C3%A4hlerstand">Rabot Trustpilot</a></p>
-      </article>
+    <div class="table-wrap">
+      <table class="ptable">
+        <colgroup><col class="c-row"><col><col><col></colgroup>
+        <thead><tr><td></td>
+          <th scope="col" class="primary"><span class="role" data-i18n="personas.primaryRole">★ Primary persona</span><span class="pname" data-i18n-skip>The Confirmer</span><span class="who"><span data-i18n-skip>Lena Fischer</span>, 34 · <span data-i18n="personas.mockProfile">mock profile</span></span></th>
+          <th scope="col"><span class="role" data-i18n="personas.secondaryRole">Secondary persona</span><span class="pname" data-i18n-skip>The Delegator</span><span class="who"><span data-i18n-skip>Thomas Berger</span>, 52 · <span data-i18n="personas.mockProfile">mock profile</span></span></th>
+          <th scope="col"><span class="role" data-i18n="personas.secondaryRole">Secondary persona</span><span class="pname" data-i18n-skip>The Pay-per-reading customer</span><span class="who"><span data-i18n-skip>Mira Schumann</span>, 29 · <span data-i18n="personas.mockProfile">mock profile</span></span></th>
+        </tr></thead>
+        <tbody>
+          <tr><th scope="row" data-i18n="personas.rowSummary">Summary</th><td class="primary"><p class="one" data-i18n="personas.confirmerOne">She submits the reading herself in the supplier app every month. She pays a fixed Abschlag and wants proof that the reading arrived.</p></td><td><p class="one" data-i18n="personas.delegatorOne">He hands the meter and supplier routine to a third-party service (Wechselpilot). He expects the service to send readings to the supplier.</p></td><td><p class="one" data-i18n="personas.payOne">She gets a bill after each reading and pays it right away.</p></td></tr>
+          <tr><th scope="row" data-i18n="personas.context">Context</th><td class="primary"><ul><li data-i18n="personas.confirmerCtx1">Abschlag plus yearly settlement; the bank debits the Abschlag automatically.</li><li data-i18n="personas.confirmerCtx2">Uses Yello, Rabot Energy, Ostrom or zähler.</li><li data-i18n-html="personas.confirmerCtx3">Submits monthly <span class="m m-c">Review</span> <span class="m m-n">Changed 11 Dec</span> — how many do so: <span class="m m-q">[?]</span></li></ul></td><td><ul><li data-i18n="personas.delegatorCtx1">The service collects readings across suppliers and handles supplier emails. He pays a service fee.</li></ul></td><td><ul><li data-i18n-html="personas.payCtx1">Rabot <q lang="de">direkt abrechnen</q> in Germany; the fullest loop is at YASNO (Ukraine).</li><li data-i18n-html="personas.payCtx2">This model exists in Germany <span class="m m-c">Review</span> <span class="m m-n">Changed 11 Dec</span> — share of customers <span class="m m-q">[?]</span></li></ul></td></tr>
+          <tr><th scope="row" data-i18n="personas.jobs">Jobs</th><td class="primary"><ul><li data-i18n-html="personas.confirmerJob1">Submit the reading quickly and correctly <span class="m m-h">Hypothesis</span></li><li data-i18n-html="personas.confirmerJob2">Know that the supplier received and accepted the reading, and keep proof <span class="m m-c">Review</span></li><li data-i18n-html="personas.confirmerJob3">Know if the Abschlag is still enough <span class="m m-c">Review</span></li></ul></td><td><ul><li data-i18n-html="personas.delegatorJob1">Spend little time and money on electricity <span class="m m-h">Hypothesis</span></li><li data-i18n-html="personas.delegatorJob2">Submit once, in one place, and not deal with the supplier <span class="m m-c">Review</span> <span class="m m-n">Changed 11 Dec</span></li></ul></td><td><ul><li data-i18n-html="personas.payJob1">Submit inside the allowed window, see the exact bill, and pay at once in one step <span class="m m-h">Hypothesis</span></li></ul></td></tr>
+          <tr><th scope="row" data-i18n="personas.painPoints">Pain points</th><td class="primary"><ul><li data-i18n-html="personas.confirmerPain1">The status after submission is unclear (<q lang="de">Daten werden verarbeitet</q> for hours) <span class="m m-c">Review</span></li><li data-i18n-html="personas.confirmerPain2">Readings disappear from the app (Rabot, Yello) <span class="m m-c">Review</span></li><li data-i18n-html="personas.confirmerPain3">The app flags or refuses readings, but the reason is unclear <span class="m m-c">Review</span></li><li data-i18n-html="personas.confirmerPain4">There is no proof of what was sent when the bill ignores it <span class="m m-c">Review</span> <span class="m m-n">New</span></li><li data-i18n-html="personas.confirmerPain5">The amount due is not clearly visible <span class="m m-h">Hypothesis</span> (screens access-restricted)</li><li data-i18n-html="personas.confirmerPain6">The entry point is hard to find <span class="m m-c">Review</span></li></ul></td><td><ul><li data-i18n-html="personas.delegatorPain1">He does not know if the reading reaches the supplier; the service shows estimates after he enters a reading <span class="m m-c">Review</span></li><li data-i18n-html="personas.delegatorPain2">He cannot reach the supplier directly <span class="m m-c">Review</span> <span class="m m-n">New</span></li><li data-i18n-html="personas.delegatorPain3">A refused reading means he must email a photo <span class="m m-h">Hypothesis</span></li><li data-i18n-html="personas.delegatorPain4">No amount due is shown <span class="m m-h">Hypothesis</span></li></ul></td><td><ul><li data-i18n-html="personas.payPain1">The bill comes later than promised (YASNO) or not at all (Rabot) <span class="m m-c">Review</span></li><li data-i18n-html="personas.payPain2">The submission window is short. The system confirms “accepted” only by phone. Identifiers are required <span class="m m-h">Hypothesis</span></li></ul></td></tr>
+          <tr class="group"><th scope="rowgroup" colspan="4" data-i18n="personas.trustTitle">Trust: clarity and peace of mind</th></tr>
+          <tr><th scope="row" data-i18n="personas.rowReassures">Reassures</th><td class="primary"><ul><li data-i18n-html="personas.confirmerReassure">a clear “saved” message, an immediate result, and an explicit “accepted” status <span class="m m-h">Hypothesis</span></li><li data-i18n-html="personas.confirmerTrust3">A named status can stop re-checking <span class="m m-h">Hypothesis</span> <span class="m m-q">[?]</span></li></ul></td><td><ul><li data-i18n-html="personas.delegatorReassure">little effort and reminders <span class="m m-c">Review</span>; savings figures <span class="m m-q">[?]</span></li></ul></td><td><ul><li data-i18n-html="personas.payReassure">a bill right after the reading and one-click payment <span class="m m-h">Hypothesis</span></li><li data-i18n-html="personas.payTrust3">Same triggers for German customers <span class="m m-q">[?]</span></li></ul></td></tr>
+          <tr><th scope="row" data-i18n="personas.rowConcerns">Causes concern</th><td class="primary"><ul><li data-i18n-html="personas.confirmerConcern">open-ended “processing”, a vanished reading, or a supplier that says the reading is missing <span class="m m-c">Review</span></li></ul></td><td><ul><li data-i18n-html="personas.delegatorConcern">readings not passed on, no proof <span class="m m-c">Review</span></li></ul></td><td><ul><li data-i18n-html="personas.payConcern">promised timing differs from real timing <span class="m m-c">Review</span></li></ul></td></tr>
+          <tr><th scope="row" data-i18n="personas.quote">Quote</th><td class="primary"><blockquote data-i18n-html="personas.confirmerQuoteBlock"><q lang="de">stundenlang ‘Daten werden verarbeitet’</q><cite>Yello app review (fragment) · full text <span class="m m-q">[?]</span></cite></blockquote></td><td><blockquote data-i18n-html="personas.delegatorQuoteBlock"><q lang="de">Wenn du keinen zeitnahen Nachweis hast, stehst du doof da</q><cite>Jan, Wechselpilot on Trustpilot, 12 Feb 2026, 1★</cite></blockquote></td><td><blockquote data-i18n-html="personas.payQuoteBlock"><q lang="de">der Verbrauch monatlich abgerechnet, wenn der Zählerstand rechtzeitig übermittelt wird</q><cite>Gerhard Dittrich, Rabot on Trustpilot, 19 Aug 2026, 5★</cite></blockquote></td></tr>
+          <tr class="src-row"><th scope="row" data-i18n="personas.rowSources">Sources</th><td class="primary" data-i18n-html="personas.confirmerSources">research.md § Matrix axes 2–4, § Market pattern 3, § Follow-up F1–F3 · <a href="https://justuseapp.com/de/app/1019478181/yello-app-dein-energie-check/reviews">Yello reviews</a> · <a href="https://de.trustpilot.com/review/rabot.energy?search=Z%C3%A4hlerstand">Rabot Trustpilot</a> · <a href="https://de.trustpilot.com/review/ostrom.de?search=Z%C3%A4hlerstand">Ostrom Trustpilot</a></td><td data-i18n-html="personas.delegatorSources">research.md § Matrix axes 1–4, § Follow-up F1–F3 · <a href="https://de.trustpilot.com/review/www.wechselpilot.com?search=Z%C3%A4hlerstand">Wechselpilot Trustpilot</a> · <a href="https://www.wechselpilot.com/faq/wie-uebermittle-ich-meine-zaehlerstaende-richtig/">Wechselpilot FAQ</a></td><td data-i18n-html="personas.paySources">research.md § Matrix axes 2–4, § Follow-up F2–F3 · <a href="https://yasno.ua/news/yak_peredavaty_pokazannya_za_elektroenerghiyu">YASNO how-to</a> · <a href="https://kiev.informator.ua/uk/osobistiy-kabinet-ta-zastosunok-yasno-zlamalisya-kiyani-skarzhatsya-shcho-peredati-pokazniki-nemozhlivo">informator.ua</a> · <a href="https://de.trustpilot.com/review/rabot.energy?search=Z%C3%A4hlerstand">Rabot Trustpilot</a></td></tr>
+        </tbody>
+      </table>
     </div>
+    <p class="src" data-i18n-html="personas.unknownAll">Not known yet for any persona: demographics <span class="m m-q">[?]</span> · market share <span class="m m-q">[?]</span> · how often submissions fail <span class="m m-q">[?]</span> · support volume <span class="m m-q">[?]</span>. We did no interviews or usability tests <span class="m m-q">[?]</span>.</p>
+
 
     <h3 data-i18n="personas.whyPrimaryTitle">Why The Confirmer is primary</h3>
     <ul class="clean">
@@ -197,11 +123,10 @@
       <li data-i18n-html="personas.why3">This persona uses the usual German model, Abschlag plus yearly settlement (brief §3) <span class="m m-h" data-i18n="personas.tagHypothesis">Hypothesis</span> — no market-share data.</li>
       <li data-i18n-html="personas.why4">This persona's main pain is the gap we target. No competitor gives a lasting acceptance status <strong>and</strong> proof. Some show a check or refusal state (Yello, Ostrom) <span class="m m-n" data-i18n="personas.tagChanged">Changed 11 Dec</span></li>
     </ul>
-    <p class="src" data-i18n-html="personas.openAll">Open for all personas: demographics <span class="m m-q">[?]</span> · market share <span class="m m-q">[?]</span> · how often submissions fail <span class="m m-q">[?]</span> · support volume <span class="m m-q">[?]</span> · validation with interviews or usability tests <span class="m m-q">[?]</span></p>
 
     <!-- JOBS -->
     <h2 id="jobs" data-i18n="personas.sectionJobsTitle">Jobs to be done</h2>
-    <p class="lede" data-i18n="personas.sectionJobsLead">Format: “When [situation], I want to [motivation], so that [outcome].” Job statements name the user's progress, not product features.</p>
+    <p data-i18n="personas.sectionJobsLead">Each job uses the format “When [situation], I want to [motivation], so that [outcome].” A job tells the progress of the user, not a product function.</p>
 
     <div class="main-job">
       <span class="id" data-i18n="personas.mainJobLabel">MAIN JOB · J0</span>
@@ -263,7 +188,7 @@
 
     <!-- MATRIX -->
     <h2 id="matrix" data-i18n="personas.sectionMatrixTitle">JTBD matrix</h2>
-    <p class="lede" data-i18n-html="personas.matrixLegend">Importance per persona: <span class="score s3">3</span> reviews show harm when the job fails · <span class="score s2">2</span> company view only · <span class="score s1">1</span> a small part of the routine · <span class="m m-q">[?]</span> no source. No averages.</p>
+    <p class="small" data-i18n-html="personas.matrixLegend">Importance per persona: <span class="score s3">3</span> reviews show harm when the job fails · <span class="score s2">2</span> company view only · <span class="score s1">1</span> a small part of the routine · <span class="m m-q">[?]</span> no source. No averages.</p>
     <div class="table-wrap">
       <table class="matrix">
         <colgroup>
@@ -365,7 +290,7 @@
     </div>
 
     <h3 id="mvp" data-i18n="personas.mvpCoreTitle">MVP core</h3>
-    <p class="small" data-i18n-html="personas.mvpRule">Rule: importance 3 for The Confirmer, and not addressed by competitors. <span class="m m-n" data-i18n="personas.tagChanged">Changed 11 Dec</span> After follow-up research, no Confirmer job is fully unaddressed. The core now holds the jobs with the largest <strong>unaddressed part</strong>. J2 also serves E1 (same evidence, same function).</p>
+    <p class="small" data-i18n-html="personas.mvpRule">Rule: the job has importance 3 for The Confirmer, and competitors do not do it. <span class="m m-n" data-i18n="personas.tagChanged">Changed 11 Dec</span> After the follow-up research, competitors do each Confirmer job at least partly. Thus the core holds the jobs with the largest <strong>gap</strong>. J2 also serves E1: same evidence, same function.</p>
     <div class="core">
       <div class="card"><h4><span class="n">1</span><span data-i18n="personas.mvp1Title">J2 — accepted, with proof</span></h4><p data-i18n="personas.mvp1Body">Confirmer 3, Delegator 3. Competitors partly: check states exist, but no lasting status and no proof.</p></div>
       <div class="card"><h4><span class="n">2</span><span data-i18n="personas.mvp2Title">J0 — know at once what I owe</span></h4><p data-i18n="personas.mvp2Body">Confirmer 3. Competitors partly: forecast exists; “what to pay, by when, status” is not confirmed in Germany.</p></div>
@@ -384,9 +309,15 @@
       <li data-i18n="personas.rem6">Outages, native apps, several homes (post-MVP §5.4) — keep the multi-home data model.</li>
     </ul>
 
-    <footer data-i18n-html="personas.footer">
-      Sources: <a href="https://github.com/kazakov-anton/electricity-dashboard/blob/main/personas.md">personas.md</a> · <a href="https://github.com/kazakov-anton/electricity-dashboard/blob/main/jtbd.md">jtbd.md</a> · <a href="https://github.com/kazakov-anton/electricity-dashboard/blob/main/research/notes/personas-review.md">personas-review.md</a> · <a href="research/research.html">research synthesis</a>. The markdown files are the source of truth; this page is a view of them.
-    </footer>
+    <section class="related" aria-labelledby="related">
+      <h2 id="related" data-i18n="common.related">Related</h2>
+      <ul>
+        <li data-i18n-html="personas.relPersonas"><a href="https://github.com/kazakov-anton/electricity-dashboard/blob/main/personas.md">personas.md</a> — persona registry</li>
+        <li data-i18n-html="personas.relJtbd"><a href="https://github.com/kazakov-anton/electricity-dashboard/blob/main/jtbd.md">jtbd.md</a> — jobs, matrix and MVP core</li>
+        <li data-i18n-html="personas.relReview"><a href="https://github.com/kazakov-anton/electricity-dashboard/blob/main/research/notes/personas-review.md">personas-review.md</a> — critique of the personas and jobs</li>
+        <li data-i18n-html="personas.relResearch"><a href="research/research.html">Research synthesis</a> — evidence for each persona</li>
+      </ul>
+    </section>
   </main>
 
   <script src="./assets/i18n-data.js"></script>
