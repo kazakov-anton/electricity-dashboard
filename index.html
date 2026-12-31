@@ -7,59 +7,37 @@
   <script src="./assets/theme-init.js"></script>
   <link rel="stylesheet" href="./_nav/nav.css">
   <link rel="stylesheet" href="./assets/site.css">
-  <style>
-    /* Page-specific layout only. All colours come from the shared tokens. */
-    .section-rule { border: 0; border-top: 1px solid var(--border); margin: 28px 0 16px; }
-  </style>
 </head>
 <body data-root="./">
   <main class="page-main page-shell">
     <h1 data-i18n="home.title">Electro Depo</h1>
-    <p class="lead" data-i18n="home.lead">An independent personal account for residential electricity customers in Germany.</p>
-    <p data-i18n="home.goal">Submit a meter reading, see it accepted, know what to pay — in about a minute, with no lingering questions: “Was my reading accepted?”, “How much do I pay, and by when?”, “Why is the amount this high?”</p>
+    <p class="lede" data-i18n="home.lede">Electro Depo is an independent personal account for residential electricity customers in Germany, for any supplier. Users submit a meter reading, see that the supplier accepted it, and know the amount due in about one minute.</p>
 
-    <section class="section">
-      <div class="section-header">
-        <h2 data-i18n="home.whoTitle">Who it’s for</h2>
-        <p data-i18n="home.who">Owners and tenants of apartments and houses, aged 25–65, who value clarity and peace of mind. Some also look after a parent’s home or a holiday home.</p>
-      </div>
-    </section>
+    <h2 id="who" data-i18n="home.whoTitle">Who it’s for</h2>
+    <p data-i18n-html="home.who">Owners and tenants of apartments and houses in Germany, aged 25–65. They want clarity and peace of mind, not energy expertise. Some also manage a home for their parents or a holiday home. The primary persona is <a href="./personas.html">The Confirmer</a>.</p>
 
-    <section class="section">
-      <div class="section-header">
-        <h2 data-i18n="home.mvpTitle">MVP</h2>
-      </div>
+    <h2 id="mvp" data-i18n="home.mvpTitle">MVP</h2>
+    <ul>
+      <li data-i18n-html="home.mvp1"><strong>Meter readings</strong> — single-rate and multi-zone meters with plausibility checks. Connected suppliers get the reading directly, and the app shows the status <em>Sent → Accepted</em>. For other suppliers, the app makes a ready-to-send confirmation.</li>
+      <li data-i18n-html="home.mvp2"><strong>Amount due and payments</strong> — both German contract models: a monthly Abschlag (advance payment) with a year-end forecast, or a monthly bill. Payment by SEPA direct debit, bank, card, PayPal, Apple Pay / Google Pay, or bank transfer with GiroCode.</li>
+      <li data-i18n-html="home.mvp3"><strong>Consumption insights</strong> — consumption by month and year, comparison with last year, and a plain answer to “Why is it higher?”</li>
+    </ul>
+    <p data-i18n="home.later">After the MVP: scheduled power outages and several homes per account.</p>
+
+    <h2 id="status" data-i18n="home.statusTitle">Status</h2>
+    <p data-i18n="home.status">Research, personas, the site structure and the wireframes are ready. The next step is a clickable prototype for desktop (React + TypeScript + Vite, mock data, English and German).</p>
+
+    <section class="related" aria-labelledby="related">
+      <h2 id="related" data-i18n="common.related">Related</h2>
       <ul>
-        <li data-i18n-html="home.mvp1"><strong>Meter readings</strong> — single-rate and multi-zone meters, plausibility checks, direct submission to connected suppliers with a visible <em>Sent → Accepted</em> status, and a ready-to-send confirmation for the rest.</li>
-        <li data-i18n-html="home.mvp2"><strong>Amount due &amp; payments</strong> — both German contract models (monthly Abschlag with a live year-end forecast, or a monthly bill); SEPA direct debit, bank payment, card, PayPal, Apple/Google Pay, or transfer with GiroCode.</li>
-        <li data-i18n-html="home.mvp3"><strong>Consumption insights</strong> — monthly and yearly trends, comparison with last year, and a plain-language answer to “why is it higher?”</li>
-      </ul>
-      <p data-i18n="home.later">Later: scheduled outages and several homes per account.</p>
-    </section>
-
-    <section class="section">
-      <div class="section-header">
-        <h2 data-i18n="home.statusTitle">Status</h2>
-        <p data-i18n="home.status">Research stage. Desktop-first clickable prototype (React + TypeScript + Vite, mock data, English / German) comes next.</p>
-      </div>
-    </section>
-
-    <section class="section">
-      <div class="section-header">
-        <h2 data-i18n="home.researchTitle">Research</h2>
-      </div>
-      <ul>
-        <li><a href="./research/research.html" data-i18n="home.research1">Research synthesis</a> <span class="small muted" data-i18n-html="home.research1Desc">— competitors, benchmark, patterns, conclusions (03–06) · <a href="https://github.com/kazakov-anton/electricity-dashboard/blob/main/research/research.md">md</a>.</span></li>
-        <li><a href="https://github.com/kazakov-anton/electricity-dashboard/blob/main/research/notes/03-competitors.md" data-i18n="home.research2">03 — Competitors</a> <span class="small muted" data-i18n="home.research2Desc">— landscape, what’s visible without login.</span></li>
-        <li><a href="https://github.com/kazakov-anton/electricity-dashboard/blob/main/research/notes/04-matrix.md" data-i18n="home.research3">04 — Competitor matrix</a> <span class="small muted" data-i18n="home.research3Desc">— first screen, key task, amount due, completion, language.</span></li>
-        <li><a href="https://github.com/kazakov-anton/electricity-dashboard/blob/main/research/notes/05-benchmark.md" data-i18n="home.research4">05 — Benchmark</a> <span class="small muted" data-i18n="home.research4Desc">— submission-status transparency: criteria, benchmarks, MVP takeaways.</span></li>
-        <li><a href="https://github.com/kazakov-anton/electricity-dashboard/blob/main/research/notes/06-patterns.md" data-i18n="home.research5">06 — UX patterns</a> <span class="small muted" data-i18n="home.research5Desc">— five patterns for the key task and the recommended fit.</span></li>
-        <li><a href="https://github.com/kazakov-anton/electricity-dashboard/tree/main/research/screens" data-i18n="home.research6">Screen captures</a> <span class="small muted" data-i18n-html="home.research6Desc">— Playwright public-page shots (<code>04-*.png</code>).</span></li>
+        <li data-i18n-html="home.related1"><a href="./research/index.html">Research</a> — competitors, benchmark, UX patterns and conclusions.</li>
+        <li data-i18n-html="home.related2"><a href="./personas.html">Personas</a> — personas, jobs to be done and the JTBD matrix.</li>
+        <li data-i18n-html="home.related3"><a href="./ia.html">Structure</a> — sitemap, user flows and wireframe scope.</li>
+        <li data-i18n-html="home.related4"><a href="./review.html">Wireframes</a> — all wireframe pages with a live preview.</li>
+        <li data-i18n-html="home.related5"><a href="https://github.com/kazakov-anton/electricity-dashboard/blob/main/CLAUDE.md">Product brief (CLAUDE.md)</a> — the full product description.</li>
+        <li data-i18n-html="home.related6"><a href="https://github.com/kazakov-anton/electricity-dashboard">Repository</a> — the source files on GitHub.</li>
       </ul>
     </section>
-
-    <hr class="section-rule">
-    <p class="small muted" data-i18n-html="home.footer">Full brief: <a href="https://github.com/kazakov-anton/electricity-dashboard/blob/main/CLAUDE.md">CLAUDE.md</a> · Repository: <a href="https://github.com/kazakov-anton/electricity-dashboard">kazakov-anton/electricity-dashboard</a></p>
   </main>
 
   <script src="./assets/i18n-data.js"></script>

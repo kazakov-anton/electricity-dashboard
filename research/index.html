@@ -10,51 +10,33 @@
 </head>
 <body data-root="../">
   <main class="page-main page-shell">
-    <header class="page-header">
-      <h1 data-i18n="researchIndex.title">Research</h1>
-      <p class="lead" data-i18n="researchIndex.lead">Desk-research artifacts for Electro Depo. Notes are Markdown files (best viewed on GitHub); screen captures are PNGs.</p>
-    </header>
+    <h1 data-i18n="researchIndex.title">Research</h1>
+    <p class="lede" data-i18n="researchIndex.lede">This page lists the desk research for Electro Depo: the synthesis, the step notes and the screen captures. Notes are Markdown files on GitHub, and screen captures are PNG files.</p>
 
-    <section class="section">
-      <div class="section-header"><h2 data-i18n="researchIndex.synthesisTitle">Synthesis</h2></div>
-      <ul class="meta-list">
-        <li>
-          <a href="./research.html" data-i18n="researchIndex.synthesisLink">Research synthesis (steps 03–06)</a>
-          <span class="small muted" data-i18n-html="researchIndex.synthesisMeta">· <a href="https://github.com/kazakov-anton/electricity-dashboard/blob/main/research/research.md">markdown</a></span>
-          <div class="small muted" data-i18n="researchIndex.synthesisDesc">Competitors, benchmark, patterns, and conclusions — with sources and provenance.</div>
-        </li>
-      </ul>
-    </section>
+    <h2 id="synthesis" data-i18n="researchIndex.synthesisTitle">Synthesis</h2>
+    <ul>
+      <li data-i18n-html="researchIndex.synthesis"><a href="./research.html">Research synthesis</a> — competitors, benchmark, UX patterns and conclusions from steps 03–06, with sources (<a href="https://github.com/kazakov-anton/electricity-dashboard/blob/main/research/research.md">Markdown</a>).</li>
+    </ul>
 
-    <section class="section">
-      <div class="section-header"><h2 data-i18n="researchIndex.notesTitle">Notes</h2></div>
-      <ul class="meta-list">
-        <li>
-          <a href="https://github.com/kazakov-anton/electricity-dashboard/blob/main/research/notes/03-competitors.md" data-i18n="researchIndex.note03Link">03 — Competitors</a>
-          <div class="small muted" data-i18n="researchIndex.note03Desc">Competitor landscape: hard, soft and aspirational; what’s visible without login.</div>
-        </li>
-        <li>
-          <a href="https://github.com/kazakov-anton/electricity-dashboard/blob/main/research/notes/04-matrix.md" data-i18n="researchIndex.note04Link">04 — Competitor matrix</a>
-          <div class="small muted" data-i18n="researchIndex.note04Desc">Five competitors compared on first screen, key task, amount due, completion and language.</div>
-        </li>
-        <li>
-          <a href="https://github.com/kazakov-anton/electricity-dashboard/blob/main/research/notes/05-benchmark.md" data-i18n="researchIndex.note05Link">05 — Benchmark: reading submission status transparency</a>
-          <div class="small muted" data-i18n="researchIndex.note05Desc">Weakest market dimension vs. “clarity and peace of mind”: criteria, cross-niche benchmarks, and MVP takeaways.</div>
-        </li>
-        <li>
-          <a href="https://github.com/kazakov-anton/electricity-dashboard/blob/main/research/notes/06-patterns.md" data-i18n="researchIndex.note06Link">06 — UX patterns for the key task</a>
-          <div class="small muted" data-i18n="researchIndex.note06Desc">Five fundamentally different interaction patterns, the best fit for Electro Depo (and why), and what not to use.</div>
-        </li>
-      </ul>
-    </section>
+    <h2 id="notes" data-i18n="researchIndex.notesTitle">Notes</h2>
+    <ul>
+      <li data-i18n-html="researchIndex.note03"><a href="https://github.com/kazakov-anton/electricity-dashboard/blob/main/research/notes/03-competitors.md">03 — Competitors</a> — hard, soft and aspirational competitors, and what you can see without login.</li>
+      <li data-i18n-html="researchIndex.note04"><a href="https://github.com/kazakov-anton/electricity-dashboard/blob/main/research/notes/04-matrix.md">04 — Competitor matrix</a> — five competitors compared by first screen, key task, amount due, completion and language.</li>
+      <li data-i18n-html="researchIndex.note05"><a href="https://github.com/kazakov-anton/electricity-dashboard/blob/main/research/notes/05-benchmark.md">05 — Benchmark</a> — how clearly services show the status of a submitted reading: criteria, benchmarks from other markets and MVP takeaways.</li>
+      <li data-i18n-html="researchIndex.note06"><a href="https://github.com/kazakov-anton/electricity-dashboard/blob/main/research/notes/06-patterns.md">06 — UX patterns</a> — five patterns for the key task, the best fit for Electro Depo and what not to use.</li>
+    </ul>
 
-    <section class="section">
-      <div class="section-header"><h2 data-i18n="researchIndex.screensTitle">Screen captures</h2></div>
-      <ul class="meta-list">
-        <li>
-          <a href="https://github.com/kazakov-anton/electricity-dashboard/tree/main/research/screens" data-i18n="researchIndex.screensLink">research/screens/</a>
-          <div class="small muted" data-i18n-html="researchIndex.screensDesc">Public-page captures taken with Playwright (the <code>04-*.png</code> set used in the matrix). <code>own/</code> is reserved for redacted own-account captures.</div>
-        </li>
+    <h2 id="screens" data-i18n="researchIndex.screensTitle">Screen captures</h2>
+    <ul>
+      <li data-i18n-html="researchIndex.screens"><a href="https://github.com/kazakov-anton/electricity-dashboard/tree/main/research/screens">research/screens/</a> — public-page captures made with Playwright (<code>04-*.png</code>, used in the matrix). The <code>own/</code> folder is for redacted captures of own accounts.</li>
+    </ul>
+
+    <section class="related" aria-labelledby="related">
+      <h2 id="related" data-i18n="common.related">Related</h2>
+      <ul>
+        <li data-i18n-html="researchIndex.related1"><a href="../index.html">Electro Depo</a> — the product summary.</li>
+        <li data-i18n-html="researchIndex.related2"><a href="../personas.html">Personas</a> — personas and jobs that use this research.</li>
+        <li data-i18n-html="researchIndex.related3"><a href="../ia.html">Structure</a> — sitemap and user flows.</li>
       </ul>
     </section>
   </main>
